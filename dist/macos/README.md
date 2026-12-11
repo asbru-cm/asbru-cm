@@ -48,14 +48,14 @@ Tested on macOS 27 (Apple Silicon) against OpenSSH servers in Docker:
 - Connections do not add a "perl" icon to the Dock
 - Clusters (typing in one terminal goes to all terminals of the cluster)
 - Telnet
-- RDP: live session through sdl-freerdp against an xrdp server; VNC and Windows App:
-  generated commands checked only
+- RDP: live session through sdl-freerdp against an xrdp server; Windows App: generated command checked
+- VNC embedded in the tab (gtk-vnc) against an x11vnc server: password authentication, remote screen shown
 
 - Keyboard (real key presses): Cmd+C/V, Cmd+T, Cmd+W, Cmd+Option+←/→, unbound Cmd keys ignored,
   Ctrl+C sent to the shell, Option+ò/à/è typing @ # [ on the Italian layout
 
 Not tested yet: Mosh (could not be tested: mosh itself failed against the Docker test server,
-outside Ásbrú too), VNC live session, Intel Macs.
+outside Ásbrú too), keyboard input inside the embedded VNC view, Intel Macs.
 
 ## Keyboard shortcuts
 
@@ -81,18 +81,21 @@ Existing configurations keep the shortcuts they already have.
 
 ## RDP and VNC
 
-Embedding RDP/VNC windows inside Ásbrú (GtkSocket/XEmbed) is X11-only, so on macOS
-they open in their own window:
-
-- **RDP (xfreerdp)** uses, in this order:
+- **VNC opens inside the tab**, drawn by the gtk-vnc widget (`brew install gtk-vnc`, done by
+  `install.sh`). The remote screen is scaled to the tab and keeps its aspect ratio; the saved
+  password (Keychain or KeePassXC) is used. "Show messages" switches to the connection log.
+  To use an external viewer instead, set `macos vnc embed: 0` in the `defaults` section of
+  `asbru.yml` (or uninstall gtk-vnc): RealVNC Viewer or TigerVNC are then used when installed
+  (also as app bundles in /Applications), otherwise the built-in **Screen Sharing** app.
+- **RDP (xfreerdp)** opens in its own window, because windows of other applications cannot be
+  embedded on macOS (GtkSocket/XEmbed is X11-only). It uses, in this order:
   1. the native FreeRDP client `sdl-freerdp` (`brew install freerdp`), with user and password
      filled in and the usual xfreerdp options;
   2. Microsoft **Windows App** (App Store), through a temporary `.rdp` file readable only by you.
      Windows App does not accept passwords from `.rdp` files: it asks once and can remember it.
-- **VNC** uses RealVNC Viewer or TigerVNC when installed (also as app bundles in /Applications),
-  otherwise the built-in **Screen Sharing** app (`vnc://` URL with user and password).
+  The "Embed in TAB" option is ignored on macOS.
 
-The tab stays "connected" until the external application is closed.
+With an external application, the tab stays "connected" until that application is closed.
 
 ## Passwords in the macOS Keychain
 
@@ -129,6 +132,7 @@ they are now created readable by the owner only (this also applies to Linux).
 - `lib/PACMacOS.pm`: macOS helpers (RDP/VNC clients, Keychain, single instance socket).
 - `PACKeyBindings.pm`: Cmd modifier and macOS default shortcuts; `PACTerminal.pm` swallows unbound Cmd keys.
 - `asbru_conn`: deferred GTK initialization on macOS (no Dock icon per connection), external RDP/VNC clients.
+- `PACTerminal.pm`: embedded VNC viewer with gtk-vnc (`_macVncConnect`); `asbru_conn` keeps the session alive.
 - `PACUtils.pm` / `PACConfig.pm`: Keychain storage of secrets (`_cipherCFG($cfg, $local)`), never for exports.
 - `PACTerminal.pm`: per-connection temporary config file created with mode 0600.
 

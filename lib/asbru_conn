@@ -1290,14 +1290,22 @@ if (defined $METHOD) {
     }
     elsif (($METHOD =~ /^.*vncviewer$/) || ($METHOD eq 'VNC')) {
         $METHOD = 'vncviewer';
-        if (($PASS eq '<<ASK_PASS>>') || ($MANUAL)) {
+        # (embedded macOS viewer: the tab asks for the password itself)
+        if ((($PASS eq '<<ASK_PASS>>') || ($MANUAL)) && !(PACMacOS::isMac() && $$CFG{'tmp'}{'macembed'})) {
             ctrl("PASSWORD:Asking user for password...");
             $PASS = wEnterValue('<b>Manual Password requested</b>', "Enter Password for '$NAME'", '', 0) // '';
         }
         my $method = 'VNC';
         my $vncviewer_cmd = "LC_ALL=C $METHOD";
         $CONNECT_OPTS =~ s/\s*-embed//go;
-        if (PACMacOS::isMac() && system("which vncviewer >/dev/null 2>&1") != 0) {
+        if (PACMacOS::isMac() && $$CFG{'tmp'}{'macembed'}) {
+            # macOS: the VNC session is drawn inside the tab by gtk-vnc (main process).
+            # Only keep this connection alive until the tab ends it.
+            $method = 'macopen';
+            $METHOD = 'macopen';
+            $connection_cmd = "exec /bin/sleep 2147483647";
+            $connection_txt = "embedded VNC viewer ($IP:$PORT)";
+        } elsif (PACMacOS::isMac() && system("which vncviewer >/dev/null 2>&1") != 0) {
             # macOS without a vncviewer: use the built-in Screen Sharing application
             $method = 'macopen';
             $METHOD = 'macopen';

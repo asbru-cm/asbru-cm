@@ -18,7 +18,7 @@ fi
 BREW_PREFIX="$(brew --prefix)"
 
 echo "==> Installing Homebrew dependencies"
-brew install perl gtk+3 vte3 gobject-introspection cpanminus pkgconf adwaita-icon-theme
+brew install perl gtk+3 vte3 gobject-introspection cpanminus pkgconf adwaita-icon-theme gtk-vnc
 
 # A full Xcode that is older than the Command Line Tools SDK makes the linker
 # fail with "tapi error: malformed file / unknown architecture". The Command

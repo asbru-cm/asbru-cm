@@ -208,4 +208,25 @@ sub macKeychainDelete {
     return $rc == 0;
 }
 
+# Embedded VNC viewer: GtkSocket/XEmbed does not exist on macOS, so VNC sessions are
+# drawn inside the tab by the gtk-vnc widget (brew install gtk-vnc), loaded through
+# GObject Introspection in the main process.
+my $GTKVNC;
+sub macGtkVncAvailable {
+    if (!isMac()) {
+        return 0;
+    }
+    if (!defined $GTKVNC) {
+        $GTKVNC = eval {
+            require Glib::Object::Introspection;
+            Glib::Object::Introspection->setup(basename => 'GtkVnc', version => '2.0', package => 'GtkVnc');
+            1;
+        } ? 1 : 0;
+        if (!$GTKVNC) {
+            print STDERR "INFO: gtk-vnc not available, VNC sessions open in an external viewer ($@)\n";
+        }
+    }
+    return $GTKVNC;
+}
+
 1;
