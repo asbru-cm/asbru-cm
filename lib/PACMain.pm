@@ -3385,8 +3385,8 @@ sub _quitProgram {
     $$self{_GUI}{statistics}->purge($$self{_CFG});    # Purge trash statistics
     $$self{_GUI}{statistics}->saveStats();            # Save statistics
     unless (grep(/^--no-backup$/, @{ $$self{_OPTS} })) {
-        $$self{_CONFIG}->_exporter('yaml', $CFG_FILE);        # Export as YAML file
-        $$self{_CONFIG}->_exporter('perl', $CFG_FILE_DUMPER); # Export as Perl data
+        $$self{_CONFIG}->_exporter('yaml', $CFG_FILE, 1);      # Export as YAML file
+        $$self{_CONFIG}->_exporter('perl', $CFG_FILE_DUMPER, 1); # Export as Perl data
     };
     chdir(${CFG_DIR}) and system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} rm -rf sockets/* tmp/*");  # Delete temporal files
 
@@ -3410,7 +3410,7 @@ sub _saveConfiguration {
     # Cleanup the configuration before saving (sanityu check + remove of temporary sessions)
     _cfgSanityCheck($cfg);
     # Do not keep passwords in plain text in the configuration
-    _cipherCFG($cfg);
+    _cipherCFG($cfg, 1);
     # Do store the configuration on disk
     nstore($cfg, $CFG_FILE_NFREEZE) or _wMessage($$self{_GUI}{main}, "ERROR: Could not save config file '$CFG_FILE_NFREEZE':\n\n$!");
     if ($R_CFG_FILE) {
@@ -4859,14 +4859,8 @@ sub _sendAppMessage {
 # macOS single instance support (no D-Bus session bus on macOS)
 
 sub _macInstanceSocketPath {
-    my $path = "$CFG_DIR/tmp/asbru-instance.sock";
-    if (length($path) > 100) {
-        # sun_path is limited to 104 bytes on macOS
-        require Digest::SHA;
-        $path = ($ENV{'TMPDIR'} // '/tmp/') . "asbru-$<-" . substr(Digest::SHA::sha1_hex($CFG_DIR), 0, 12) . '.sock';
-        $path =~ s#//#/#g;
-    }
-    return $path;
+    require PACMacOS;
+    return PACMacOS::macInstanceSocketPath($CFG_DIR);
 }
 
 sub _isRemoteInstance {

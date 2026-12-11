@@ -32,24 +32,83 @@ To uninstall: delete the app, the checkout and, if you want, `~/.config/asbru`.
 
 ## Status
 
-Tested on macOS 27 (Apple Silicon):
+Tested on macOS 27 (Apple Silicon) against OpenSSH servers in Docker:
 
 - Main window, connection tree, native rendering with light theme
 - Integrated VTE terminal, local shell
-- SSH with saved password: host key prompt and password are answered automatically
-- Single instance: `--start-uuid` / `--start-shell` from a second launch go to the running app
+- SSH with saved password (host key prompt and password answered automatically)
+- SSH with key authentication
+- Jump host (target reachable only through the jump server)
+- SFTP
+- Expect scripts (command sent after login)
+- KeePassXC integration (`<username|entry>` / `<password|entry>` resolved through keepassxc-cli)
+- Passwords stored in and read back from the Keychain
+- Single instance: `--start-uuid` / `--start-shell` from a second launch go to the running app,
+  without starting GTK (no extra Dock icon)
+- Connections do not add a "perl" icon to the Dock
+- RDP/VNC: generated commands checked (sdl-freerdp, Windows App, Screen Sharing);
+  no live session against a real RDP/VNC server yet
 
-Not tested yet (should work, same code as Linux): key authentication, jump hosts,
-Expect scripts, clusters, KeePassXC integration, SFTP/Telnet/Mosh methods.
+Not tested yet: clusters, Telnet/Mosh, real key presses for every Cmd shortcut, Intel Macs.
+
+## Keyboard shortcuts
+
+On macOS the default shortcuts use **Cmd** instead of Ctrl, and **Ctrl goes to the remote
+shell untouched** (Ctrl+C, Ctrl+D, Ctrl+R, Ctrl+W work as in any terminal).
+
+| Action                         | Shortcut              |
+|--------------------------------|-----------------------|
+| Copy / paste in the terminal   | Cmd+C / Cmd+V         |
+| New local shell                | Cmd+T                 |
+| Close terminal tab             | Cmd+W                 |
+| Previous / next tab            | Cmd+Option+← / →      |
+| Find in connection tree        | Cmd+F                 |
+| Zoom in / out / reset          | Cmd+= / Cmd+- / Cmd+0 |
+| Edit current connection        | Cmd+E                 |
+| Quit                           | Cmd+Q                 |
+
+Option is never used alone in the terminal, so characters typed with Option
+(for example `@ # [ ] { }` on Italian keyboards) reach the shell.
+Unbound Cmd shortcuts are ignored instead of typing their letter.
+Shortcuts can still be changed in Preferences › Keybindings.
+Existing configurations keep the shortcuts they already have.
+
+## RDP and VNC
+
+Embedding RDP/VNC windows inside Ásbrú (GtkSocket/XEmbed) is X11-only, so on macOS
+they open in their own window:
+
+- **RDP (xfreerdp)** uses, in this order:
+  1. the native FreeRDP client `sdl-freerdp` (`brew install freerdp`), with user and password
+     filled in and the usual xfreerdp options;
+  2. Microsoft **Windows App** (App Store), through a temporary `.rdp` file readable only by you.
+     Windows App does not accept passwords from `.rdp` files: it asks once and can remember it.
+- **VNC** uses RealVNC Viewer or TigerVNC when installed (also as app bundles in /Applications),
+  otherwise the built-in **Screen Sharing** app (`vnc://` URL with user and password).
+
+The tab stays "connected" until the external application is closed.
+
+## Passwords in the macOS Keychain
+
+On macOS the secrets are not stored in the configuration files: connection passwords and
+passphrases, jump host and proxy passwords, the sudo password and the KeePassXC master password
+are kept in a single item of the login Keychain (service "Ásbrú Connection Manager",
+account "secrets"). `asbru.yml`, `asbru.nfreeze` and `asbru.dumper` only contain a
+`<<KEYCHAIN>>` marker.
+
+- Existing configurations are migrated at the next save.
+- **Exports** (Preferences › Export) still contain the passwords (obfuscated as on Linux),
+  so that they can be imported on another machine.
+- To keep the old behaviour, set `macos keychain: 0` in the `defaults` section of `asbru.yml`.
+
+The temporary files used to start a connection contain the deciphered passwords:
+they are now created readable by the owner only (this also applies to Linux).
 
 ## Known limitations
 
-- **RDP/VNC embedding** (GtkSocket/XEmbed) is X11-only. Use external viewers.
 - **Tray icon**: there is no AppIndicator on macOS.
 - **"Start at login"** writes a Linux `.desktop` file. Use System Settings › General › Login Items instead.
 - **PCC syntax highlighting** needs GtkSourceView 2, which is not packaged for macOS. Everything else in PCC works.
-- Saved passwords are stored in `asbru.yml` the same way as on Linux: obfuscated with a fixed
-  key, **not** strongly encrypted. For real protection, use the KeePassXC integration.
 
 ## Changes made for macOS
 
@@ -61,6 +120,11 @@ Expect scripts, clusters, KeePassXC integration, SFTP/Telnet/Mosh methods.
   `--start-shell`, `--quick-conn`, etc. reach the running instance and a second copy never starts.
 - `asbru-cm`: on macOS, set Homebrew paths, `GDK_BACKEND=quartz` and an `xdg-open` → `open` shim.
 - Hard-coded `/usr/bin/xdg-open` and `/bin/grep` replaced with `PATH` lookups.
+- `lib/PACMacOS.pm`: macOS helpers (RDP/VNC clients, Keychain, single instance socket).
+- `PACKeyBindings.pm`: Cmd modifier and macOS default shortcuts; `PACTerminal.pm` swallows unbound Cmd keys.
+- `asbru_conn`: deferred GTK initialization on macOS (no Dock icon per connection), external RDP/VNC clients.
+- `PACUtils.pm` / `PACConfig.pm`: Keychain storage of secrets (`_cipherCFG($cfg, $local)`), never for exports.
+- `PACTerminal.pm`: per-connection temporary config file created with mode 0600.
 
 ### Build note
 

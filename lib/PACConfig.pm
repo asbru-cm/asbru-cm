@@ -581,6 +581,8 @@ sub _exporter {
     my $self = shift;
     my $format = shift // 'dumper';
     my $file = shift // '';
+    # Local configuration files (not user exports): secrets may go to the macOS Keychain
+    my $local = shift // 0;
     my $name = 'asbru';
 
     my $suffix = '';
@@ -630,7 +632,7 @@ sub _exporter {
     }
 
     _cfgSanityCheck($$self{_CFG});
-    _cipherCFG($$self{_CFG});
+    _cipherCFG($$self{_CFG}, $local);
 
     $$self{_CFG}{'__PAC__EXPORTED__FULL__'} = 1;
     eval "$func";

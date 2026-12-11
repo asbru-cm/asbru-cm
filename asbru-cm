@@ -95,10 +95,32 @@ BEGIN {
     if ($^O eq 'darwin') {
         require FindBin;
         my $bin = $FindBin::RealBin;
-        $ENV{'PATH'} = "$bin/utils/macos:/opt/homebrew/bin:/usr/local/bin:$ENV{'PATH'}";
+        # VNC viewers installed as app bundles (RealVNC "VNC Viewer", TigerVNC cask)
+        my @vnc = grep { -x "$_/vncviewer" } map { "$_/Contents/MacOS" }
+            ('/Applications/VNC Viewer.app', glob('/Applications/TigerVNC*.app'));
+        # keepassxc-cli lives inside the KeePassXC app bundle
+        push(@vnc, '/Applications/KeePassXC.app/Contents/MacOS') if -x '/Applications/KeePassXC.app/Contents/MacOS/keepassxc-cli';
+        $ENV{'PATH'} = join(':', "$bin/utils/macos", '/opt/homebrew/bin', '/usr/local/bin', $ENV{'PATH'}, @vnc);
         $ENV{'GDK_BACKEND'} //= 'quartz';
         $ENV{'GI_TYPELIB_PATH'} //= '/opt/homebrew/lib/girepository-1.0:/usr/local/lib/girepository-1.0';
         $ENV{'XDG_DATA_DIRS'} //= '/opt/homebrew/share:/usr/local/share';
+
+        # Hand commands to an already running instance BEFORE any GTK module is
+        # loaded: initializing GTK would show a "perl" icon in the Dock
+        my $msg;
+        foreach my $arg (@ARGV) {
+            if    ($arg eq '--start-shell')        { $msg = 'start-shell|'; }
+            elsif ($arg eq '--quick-conn')         { $msg = 'quick-conn|'; }
+            elsif ($arg =~ /^--start-uuid=(.+)$/)  { $msg = "start-uuid|$1"; }
+            elsif ($arg =~ /^--edit-uuid=(.+)$/)   { $msg = "edit-uuid|$1"; }
+        }
+        if ($msg) {
+            require "$bin/lib/PACMacOS.pm";
+            if (PACMacOS::macSendToInstance($ENV{'ASBRU_CFG'}, $msg)) {
+                print "INFO: Ásbrú is already running, message sent.\n";
+                exit 0;
+            }
+        }
     }
 }
 

@@ -413,7 +413,13 @@ sub start {
         $PACMain::SOCKS5PORTS{$$self{_UUID_TMP}} = $SOCKS5PORT;
         $new_cfg{'tmp'}{'randomSocksTunnel'} = $SOCKS5PORT;
     }
-    nstore(\%new_cfg, $$self{_TMPCFG}) or die"ERROR: Could not save Ásbrú config file '$$self{_TMPCFG}': $!";
+    # This file holds the deciphered passwords of the connection: only the user may read it
+    {
+        my $old_umask = umask(077);
+        nstore(\%new_cfg, $$self{_TMPCFG}) or die"ERROR: Could not save Ásbrú config file '$$self{_TMPCFG}': $!";
+        umask($old_umask);
+        chmod(0600, $$self{_TMPCFG});
+    }
     undef %new_cfg;
 
     # Delete the oldest auto-saved session log
@@ -1090,6 +1096,10 @@ sub _setupCallbacks {
         ($action, $keymask) = $PACMain::FUNCS{_KEYBINDS}->GetAction('terminal', $widget, $event, $$self{_UUID}, $$self{VTE_EMULATION});
         if ($$self{VTE_EMULATION} && $action eq 'fkey') {
             _vteFeedChild($$self{_GUI}{_VTE}, $keymask);
+            return 1;
+        }
+        # macOS: an unbound Cmd shortcut must not type its letter into the remote shell
+        if ($^O eq 'darwin' && !$keymask && ($event->get_state() * ['meta-mask'] || $event->get_state() * ['mod2-mask'])) {
             return 1;
         }
         if (!$action) {

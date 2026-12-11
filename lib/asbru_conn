@@ -40,8 +40,30 @@ use POSIX qw (strftime);
 use Encode qw (encode decode);
 use IO::Socket::INET;
 use Encode;
+
+# macOS: a process that initializes GTK becomes a GUI application with its own
+# Dock icon ("perl"). asbru_conn only needs GTK for occasional dialogs, so defer
+# the initialization until the first dialog (see _gtkLazyInit).
+our $GTK_REAL_INIT;
+our $GTK_INITIALIZED = 0;
+BEGIN {
+    if ($^O eq 'darwin') {
+        require Gtk3;
+        no warnings 'redefine';
+        $GTK_REAL_INIT = \&Gtk3::init;
+        *Gtk3::init = sub { return; };
+    }
+}
+sub _gtkLazyInit {
+    return 1 if !$GTK_REAL_INIT || $GTK_INITIALIZED;
+    $GTK_INITIALIZED = 1;
+    $GTK_REAL_INIT->();
+    return 1;
+}
+
 use PACKeePass;
 use PACUtils;
+use PACMacOS;
 use POSIX qw(strftime);
 
 use Gtk3 '-init';
@@ -458,6 +480,7 @@ sub subst {
 }
 
 sub wEnterValue {
+    _gtkLazyInit();
     my $lblup = shift // '';
     my $lbldown = shift // '';
     my $default = shift // '';
@@ -744,6 +767,7 @@ sub _execScript {
                 $_W{window}{data}->destroy;
             }
             undef %_W;
+            _gtkLazyInit();
             while (Gtk3::events_pending) {
                 Gtk3::main_iteration;
             }
@@ -1202,7 +1226,24 @@ if (defined $METHOD) {
         $HIDE_TERMINAL = 1;
         $METHOD = $1;
         _setProxy('RDP');
-        if ((defined $$CFG{'tmp'}{'xid'}) && ($METHOD eq 'rdesktop')) {
+        if (PACMacOS::isMac() && $METHOD eq 'xfreerdp') {
+            # macOS: no X11 xfreerdp, use the native FreeRDP SDL client or Windows App
+            my ($client, $path) = PACMacOS::macRDPClient();
+            if (($client // '') eq 'freerdp') {
+                $METHOD = $path;
+            } elsif (($client // '') eq 'windowsapp') {
+                my $fullscreen = ($CONNECT_OPTS =~ m{/f\b}) ? 1 : 0;
+                my ($w, $h) = $CONNECT_OPTS =~ m{/size:(\d+)x(\d+)};
+                my $rdp = PACMacOS::macWriteRDPFile(file => "$CFG_DIR/tmp/asbru_${UUID}.rdp", host => $IP, port => $PORT,
+                    user => $MANUAL ? '' : $USER, fullscreen => $fullscreen, width => $w, height => $h);
+                $METHOD = 'macopen';
+                $connection_cmd = "open -W -a \"$path\" \"$rdp\"";
+                $connection_txt = $connection_cmd;
+            }
+        }
+        if ($METHOD eq 'macopen') {
+            # Command already prepared above
+        } elsif ((defined $$CFG{'tmp'}{'xid'}) && ($METHOD eq 'rdesktop')) {
             if ($module_guitest eq 'Y') {
                 my ($xpos, $ypos, $Xwidth, $Xheight, $borderWidth, $_screen) = GetWindowPos($$CFG{'tmp'}{'xid'});
                 if ($Xwidth > 3 && $Xheight > 1) {
@@ -1256,13 +1297,22 @@ if (defined $METHOD) {
         my $method = 'VNC';
         my $vncviewer_cmd = "LC_ALL=C $METHOD";
         $CONNECT_OPTS =~ s/\s*-embed//go;
-        if (`$ENV{'ASBRU_ENV_FOR_EXTERNAL'} vncviewer --help 2>&1 | $ENV{'ASBRU_ENV_FOR_EXTERNAL'} grep RealVNC`) {
+        if (PACMacOS::isMac() && system("which vncviewer >/dev/null 2>&1") != 0) {
+            # macOS without a vncviewer: use the built-in Screen Sharing application
+            $method = 'macopen';
+            $METHOD = 'macopen';
+            my $url = PACMacOS::macVNCURL(host => $IP, port => $PORT, user => $USER, pass => $PASS);
+            $connection_cmd = "open -W \"$url\"";
+            $connection_txt = "open -W \"" . PACMacOS::macVNCURL(host => $IP, port => $PORT, user => $USER, pass => ($PASS ne '' ? '<<hidden_password>>' : '')) . "\"";
+        } elsif (`$ENV{'ASBRU_ENV_FOR_EXTERNAL'} vncviewer --help 2>&1 | $ENV{'ASBRU_ENV_FOR_EXTERNAL'} grep RealVNC`) {
             $method = 'RealVNC';
         } elsif (`$ENV{'ASBRU_ENV_FOR_EXTERNAL'} vncviewer --help 2>&1 | $ENV{'ASBRU_ENV_FOR_EXTERNAL'} grep TigerVNC`) {
             $method = 'TigerVNC';
         }
         _setProxy($method);
-        if ($method eq 'TigerVNC') {
+        if ($method eq 'macopen') {
+            # Command already prepared above
+        } elsif ($method eq 'TigerVNC') {
             my $pfile = "$CFG_DIR/tmp/asbru_conn_{$$}_$UUID";
             system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} echo \"" . _doShellEscape($PASS) . "\" | vncpasswd -f > \"$pfile\"");
             if (defined $$CFG{'tmp'}{'xid'}) {
@@ -1396,7 +1446,21 @@ ctrl("SPAWNED:'$connection_txt' (PID:$$)");
 
 $EXP->exp_internal($DEBUG); # EXPECT DEBUG!!
 
-if (($METHOD =~ /^.*rdesktop$/) || ($METHOD =~ /^.*freerdp.*/) || ($METHOD eq 'RDP (Windows)')) {
+if ($METHOD eq 'macopen') {
+    # macOS external application (Windows App, Screen Sharing) started with `open -W`:
+    # the session lasts until the user quits that application
+    $CONNECTED = 1;
+    ctrl("CONNECTED");
+    $EXP->expect(undef,
+        [eof => sub {
+            $CONNECTED = 0;
+            unlink("$CFG_DIR/tmp/asbru_${UUID}.rdp");
+            ctrl("CLOSE:External application closed");
+            _hardClose($EXP, $UUID);
+        }],
+    );
+}
+elsif (($METHOD =~ /^.*rdesktop$/) || ($METHOD =~ /^.*freerdp.*/) || ($METHOD eq 'RDP (Windows)')) {
     $CONNECTED = 1;
     ctrl("CONNECTED");
 
