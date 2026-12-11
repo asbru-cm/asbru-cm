@@ -49,7 +49,10 @@ Tested on macOS 27 (Apple Silicon) against OpenSSH servers in Docker:
 - RDP/VNC: generated commands checked (sdl-freerdp, Windows App, Screen Sharing);
   no live session against a real RDP/VNC server yet
 
-Not tested yet: clusters, Telnet/Mosh, real key presses for every Cmd shortcut, Intel Macs.
+- Keyboard (real key presses): Cmd+C/V, Cmd+T, Cmd+W, Cmd+Option+←/→, unbound Cmd keys ignored,
+  Ctrl+C sent to the shell, Option+ò/à/è typing @ # [ on the Italian layout
+
+Not tested yet: clusters, Telnet/Mosh, Intel Macs.
 
 ## Keyboard shortcuts
 
