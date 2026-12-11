@@ -49,13 +49,14 @@ Tested on macOS 27 (Apple Silicon) against OpenSSH servers in Docker:
 - Clusters (typing in one terminal goes to all terminals of the cluster)
 - Telnet
 - RDP: live session through sdl-freerdp against an xrdp server; Windows App: generated command checked
-- VNC embedded in the tab (gtk-vnc) against an x11vnc server: password authentication, remote screen shown
+- VNC embedded in the tab (gtk-vnc) against an x11vnc server: password authentication, remote screen,
+  keyboard and mouse, disconnection
 
 - Keyboard (real key presses): Cmd+C/V, Cmd+T, Cmd+W, Cmd+Option+←/→, unbound Cmd keys ignored,
   Ctrl+C sent to the shell, Option+ò/à/è typing @ # [ on the Italian layout
 
 Not tested yet: Mosh (could not be tested: mosh itself failed against the Docker test server,
-outside Ásbrú too), keyboard input inside the embedded VNC view, Intel Macs.
+outside Ásbrú too), Intel Macs.
 
 ## Keyboard shortcuts
 
