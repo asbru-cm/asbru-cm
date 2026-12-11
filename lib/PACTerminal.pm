@@ -413,7 +413,13 @@ sub start {
         $PACMain::SOCKS5PORTS{$$self{_UUID_TMP}} = $SOCKS5PORT;
         $new_cfg{'tmp'}{'randomSocksTunnel'} = $SOCKS5PORT;
     }
-    nstore(\%new_cfg, $$self{_TMPCFG}) or die"ERROR: Could not save Ásbrú config file '$$self{_TMPCFG}': $!";
+    # This file holds the deciphered passwords of the connection: only the user may read it
+    {
+        my $old_umask = umask(077);
+        nstore(\%new_cfg, $$self{_TMPCFG}) or die"ERROR: Could not save Ásbrú config file '$$self{_TMPCFG}': $!";
+        umask($old_umask);
+        chmod(0600, $$self{_TMPCFG});
+    }
     undef %new_cfg;
 
     # Delete the oldest auto-saved session log
