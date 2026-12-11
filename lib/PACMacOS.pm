@@ -208,6 +208,57 @@ sub macKeychainDelete {
     return $rc == 0;
 }
 
+# "Start at login": a per-user LaunchAgent that opens the application bundle
+# (found by its bundle identifier, so it keeps working if the app is moved).
+our $MAC_BUNDLE_ID = 'org.asbru-cm.asbru';
+sub macLoginItemPath {
+    return "$ENV{HOME}/Library/LaunchAgents/$MAC_BUNDLE_ID.plist";
+}
+
+sub macLoginItemEnabled {
+    return isMac() && -f macLoginItemPath();
+}
+
+sub macSetLoginItem {
+    my ($enable) = @_;
+    my $plist = macLoginItemPath();
+
+    if (!$enable) {
+        unlink($plist) if -f $plist;
+        return 1;
+    }
+    my $dir = "$ENV{HOME}/Library/LaunchAgents";
+    if (!-d $dir) {
+        require File::Path;
+        File::Path::make_path($dir);
+    }
+    open(my $fh, '>', $plist) or return 0;
+    print $fh <<"PLIST";
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>$MAC_BUNDLE_ID</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/open</string>
+        <string>-b</string>
+        <string>$MAC_BUNDLE_ID</string>
+        <string>--args</string>
+        <string>--no-splash</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>LimitLoadToSessionType</key>
+    <string>Aqua</string>
+</dict>
+</plist>
+PLIST
+    close($fh);
+    return 1;
+}
+
 # Embedded VNC viewer: GtkSocket/XEmbed does not exist on macOS, so VNC sessions are
 # drawn inside the tab by the gtk-vnc widget (brew install gtk-vnc), loaded through
 # GObject Introspection in the main process.

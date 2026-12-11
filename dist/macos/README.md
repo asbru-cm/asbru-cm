@@ -40,6 +40,8 @@ Tested on macOS 27 (Apple Silicon) against OpenSSH servers in Docker:
 - SSH with key authentication
 - Jump host (target reachable only through the jump server)
 - SFTP
+- FTP (tnftp, installed by `install.sh` when no `ftp` command exists): login with the saved password, listing, download
+- "Start at login" (Preferences): LaunchAgent created and removed
 - Expect scripts (command sent after login)
 - KeePassXC integration (`<username|entry>` / `<password|entry>` resolved through keepassxc-cli)
 - Passwords stored in and read back from the Keychain
@@ -117,7 +119,6 @@ they are now created readable by the owner only (this also applies to Linux).
 ## Known limitations
 
 - **Tray icon**: there is no AppIndicator on macOS.
-- **"Start at login"** writes a Linux `.desktop` file. Use System Settings › General › Login Items instead.
 - **PCC syntax highlighting** needs GtkSourceView 2, which is not packaged for macOS. Everything else in PCC works.
 
 ## Changes made for macOS
@@ -133,6 +134,7 @@ they are now created readable by the owner only (this also applies to Linux).
 - `lib/PACMacOS.pm`: macOS helpers (RDP/VNC clients, Keychain, single instance socket).
 - `PACKeyBindings.pm`: Cmd modifier and macOS default shortcuts; `PACTerminal.pm` swallows unbound Cmd keys.
 - `asbru_conn`: deferred GTK initialization on macOS (no Dock icon per connection), external RDP/VNC clients.
+- `PACConfig.pm`: "Start at login" creates `~/Library/LaunchAgents/org.asbru-cm.asbru.plist` (opens the app by bundle id).
 - `PACTerminal.pm`: embedded VNC viewer with gtk-vnc (`_macVncConnect`); `asbru_conn` keeps the session alive.
 - `PACUtils.pm` / `PACConfig.pm`: Keychain storage of secrets (`_cipherCFG($cfg, $local)`), never for exports.
 - `PACTerminal.pm`: per-connection temporary config file created with mode 0600.

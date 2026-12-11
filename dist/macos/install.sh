@@ -20,6 +20,12 @@ BREW_PREFIX="$(brew --prefix)"
 echo "==> Installing Homebrew dependencies"
 brew install perl gtk+3 vte3 gobject-introspection cpanminus pkgconf adwaita-icon-theme gtk-vnc
 
+# macOS no longer ships an FTP client: tnftp is the NetBSD ftp that macOS used to include.
+# Skipped when an ftp command already exists (e.g. from inetutils, which conflicts with it).
+if ! command -v ftp >/dev/null 2>&1; then
+    brew install tnftp || echo "WARNING: could not install tnftp, the FTP method will not be available" >&2
+fi
+
 # A full Xcode that is older than the Command Line Tools SDK makes the linker
 # fail with "tapi error: malformed file / unknown architecture". The Command
 # Line Tools always match their own SDK, so prefer them for building XS modules.
