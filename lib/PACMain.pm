@@ -165,7 +165,7 @@ sub new {
     }
 
     $_NO_SPLASH = grep({ /^(--no-splash)|(--list-uuids)|(--dump-uuid)/go } @{ $$self{_OPTS} });
-    $_NO_SPLASH ||= $$self{_APP}->get_is_remote;
+    $_NO_SPLASH ||= _isRemoteInstance($self);
 
     # Show splash-screen while loading
     PACUtils::_splash(1, "Starting $PACUtils::APPNAME (v$PACUtils::APPVERSION)", ++$PAC_START_PROGRESS, $PAC_START_TOTAL);
@@ -261,7 +261,7 @@ sub new {
 
     # Check if only one instance is allowed
 
-    if ($$self{_APP}->get_is_remote()) {
+    if (_isRemoteInstance($self)) {
         print "INFO: Ásbrú is already running.\n";
 
         my $getout = 0;
@@ -1127,7 +1127,7 @@ sub _initGUI {
 sub _setupCallbacks {
     my $self = shift;
 
-    $$self{_APP}->signal_connect('open' , sub {
+    $$self{_OPEN_HANDLER} = sub {
         my ($app, $files, $nfile, $hint) = @_;
         my ($command, $message) = $hint =~ /([^\|]+)\|(.*)?/;
         print "INFO: Received message : [$command]-[$message]\n";
@@ -1151,7 +1151,10 @@ sub _setupCallbacks {
         }
 
         return 'ok';
-    });
+    };
+    $$self{_APP}->signal_connect('open', $$self{_OPEN_HANDLER});
+    # macOS has no D-Bus: receive messages from other instances over a UNIX socket
+    _macStartInstanceListener($self);
 
     ###################################
     # TREECONNECTIONS RELATED CALLBACKS
@@ -4839,8 +4842,84 @@ sub _sendAppMessage {
     my $msg = shift;
     my $text = shift // '';
 
+    if ($^O eq 'darwin') {
+        # macOS: GApplication uniqueness needs D-Bus, use our UNIX socket instead
+        require IO::Socket::UNIX;
+        my $sock = IO::Socket::UNIX->new(Type => Socket::SOCK_STREAM(), Peer => _macInstanceSocketPath()) or return;
+        print $sock "$msg|$text\n";
+        close $sock;
+        return;
+    }
+
     # Do not open any file but pass the message as 'hint'
     $app->open ([], $msg.'|'.$text);
+}
+
+###################################################################
+# macOS single instance support (no D-Bus session bus on macOS)
+
+sub _macInstanceSocketPath {
+    my $path = "$CFG_DIR/tmp/asbru-instance.sock";
+    if (length($path) > 100) {
+        # sun_path is limited to 104 bytes on macOS
+        require Digest::SHA;
+        $path = ($ENV{'TMPDIR'} // '/tmp/') . "asbru-$<-" . substr(Digest::SHA::sha1_hex($CFG_DIR), 0, 12) . '.sock';
+        $path =~ s#//#/#g;
+    }
+    return $path;
+}
+
+sub _isRemoteInstance {
+    my $self = shift;
+
+    return $$self{_APP}->get_is_remote() if $^O ne 'darwin';
+    return $$self{_MAC_IS_REMOTE} if defined $$self{_MAC_IS_REMOTE};
+
+    require IO::Socket::UNIX;
+    my $sock = IO::Socket::UNIX->new(Type => Socket::SOCK_STREAM(), Peer => _macInstanceSocketPath());
+    if ($sock) {
+        close $sock;
+        $$self{_MAC_IS_REMOTE} = 1;
+    } else {
+        $$self{_MAC_IS_REMOTE} = 0;
+    }
+    return $$self{_MAC_IS_REMOTE};
+}
+
+sub _macStartInstanceListener {
+    my $self = shift;
+
+    return if $^O ne 'darwin';
+    return if $$self{_READONLY};
+
+    require IO::Socket::UNIX;
+    my $path = _macInstanceSocketPath();
+    unlink $path;    # stale socket from a previous crash (we know no instance answered)
+    my $server = IO::Socket::UNIX->new(Type => Socket::SOCK_STREAM(), Local => $path, Listen => 5);
+    if (!$server) {
+        print STDERR "WARN: Could not create instance socket '$path': $!\n";
+        return;
+    }
+    chmod 0600, $path;
+    $$self{_MAC_SERVER} = $server;
+    $$self{_MAC_SERVER_PATH} = $path;
+
+    Glib::IO->add_watch(fileno($server), 'in', sub {
+        my $client = $server->accept() or return 1;
+        my $line = <$client> // '';
+        close $client;
+        chomp $line;
+        $$self{_OPEN_HANDLER}->($$self{_APP}, [], 0, $line) if $line ne '';
+        return 1;
+    });
+    return 1;
+}
+
+END {
+    # Remove our instance socket when exiting
+    if ($^O eq 'darwin' && defined $PACMain::FUNCS{_MAIN} && $PACMain::FUNCS{_MAIN}{_MAC_SERVER_PATH}) {
+        unlink $PACMain::FUNCS{_MAIN}{_MAC_SERVER_PATH};
+    }
 }
 
 # Set and recover conflictive options

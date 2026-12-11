@@ -90,6 +90,16 @@ BEGIN {
     if (!defined($ENV{'ASBRU_ENV_FOR_EXTERNAL'})) {
         $ENV{'ASBRU_ENV_FOR_EXTERNAL'} = "";
     }
+
+    # macOS: native Quartz GTK backend, Homebrew paths, xdg-open shim
+    if ($^O eq 'darwin') {
+        require FindBin;
+        my $bin = $FindBin::RealBin;
+        $ENV{'PATH'} = "$bin/utils/macos:/opt/homebrew/bin:/usr/local/bin:$ENV{'PATH'}";
+        $ENV{'GDK_BACKEND'} //= 'quartz';
+        $ENV{'GI_TYPELIB_PATH'} //= '/opt/homebrew/lib/girepository-1.0:/usr/local/lib/girepository-1.0';
+        $ENV{'XDG_DATA_DIRS'} //= '/opt/homebrew/share:/usr/local/share';
+    }
 }
 
 ###################################################################
@@ -141,7 +151,7 @@ foreach my $arg (@ARGV) {
 }
 
 # Detect language
-print STDERR "INFO: Language detected : $ENV{'LANG'}, forcing to ${ASBRU_LANG}\n";
+print STDERR "INFO: Language detected : " . ($ENV{'LANG'} // 'none') . ", forcing to ${ASBRU_LANG}\n";
 $ENV{'LANG'} = $ASBRU_LANG;
 
 # Check for Unity's systray-whitelist presence of 'asbru'

@@ -40,7 +40,8 @@ use Crypt::CBC;
 use Socket;
 use Socket6;
 use Sys::Hostname;
-use Net::ARP;
+# Net::ARP is optional (may not build on macOS): fall back to `arp -n`
+BEGIN { eval { require Net::ARP; 1 } or do { no warnings 'once'; *Net::ARP::arp_lookup = sub { my ($dev, $ip) = @_; my $out = `arp -n $ip 2>/dev/null`; return $out =~ /((?:[0-9a-f]{1,2}:){5}[0-9a-f]{1,2})/i ? $1 : 'unknown'; }; }; }
 use Net::Ping;
 use YAML;
 use OSSP::uuid;
@@ -124,7 +125,7 @@ our $APPNAME = 'Ásbrú Connection Manager';
 our $APPVERSION = '6.4.2';
 our $DEBUG_LEVEL = 1;
 our $ARCH = '';
-my $ARCH_TMP = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} /bin/uname -m 2>&1`;
+my $ARCH_TMP = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} uname -m 2>&1`;
 if ($ARCH_TMP =~ /x86_64/gio) {
     $ARCH = 64;
 } elsif ($ARCH_TMP =~ /ppc64/gio) {
@@ -522,7 +523,7 @@ sub _getMethods {
     };
 
     my $xtightvncviewer = (system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} which vncviewer 1>/dev/null 2>&1") eq 0);
-    my $tigervnc = (system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} vncviewer --help 2>&1 | /bin/grep -q TigerVNC") eq 0);
+    my $tigervnc = (system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} vncviewer --help 2>&1 | grep -q TigerVNC") eq 0);
     $methods{'VNC'} = {
         'installed' => sub {return $xtightvncviewer || $tigervnc ? 1 : "No 'vncviewer' binary found.\nTo use this option, please, install any of:\n'xtightvncviewer' or 'tigervnc'\n'tigervnc' is preferred, since it allows embedding its window into Ásbrú Connection Manager.";},
         'checkCFG' => sub {
@@ -2127,7 +2128,7 @@ sub _cfgSanityCheck {
     $$cfg{'defaults'}{'session log pattern'} //= '<UUID>_<NAME>_<DATE_Y><DATE_M><DATE_D>_<TIME_H><TIME_M><TIME_S>.txt';
     $$cfg{'defaults'}{'session logs folder'} //= "$CFG_DIR/session_logs";
     $$cfg{'defaults'}{'session logs amount'} //= 10;
-    $$cfg{'defaults'}{'screenshots external viewer'} //= '/usr/bin/xdg-open';
+    $$cfg{'defaults'}{'screenshots external viewer'} //= 'xdg-open';
     $$cfg{'defaults'}{'screenshots use external viewer'}//= 0;
     $$cfg{'defaults'}{'sort groups first'} //= 1;
     $$cfg{'defaults'}{'word characters'} //= '-.:_/';
@@ -3408,6 +3409,9 @@ sub _purgeUnusedOrMissingScreenshots {
 
 sub _getXWindowsList {
     my %list;
+
+    # No X11 window list on macOS
+    return \%list if $^O eq 'darwin';
 
     my $s = Wnck::Screen::get_default() or die print $!;
     $s->force_update();
