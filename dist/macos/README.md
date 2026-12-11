@@ -5,7 +5,26 @@ backend from Homebrew. No XQuartz is needed.
 
 ## Install
 
-Requirements: [Homebrew](https://brew.sh) and the Xcode Command Line Tools
+There are three ways to install it:
+
+| Way | For | Command / file |
+|-----|-----|----------------|
+| Disk image | Apple Silicon, macOS 27+ | `Asbru-Connection-Manager-<version>-macOS-arm64.dmg` from the releases |
+| Homebrew   | Apple Silicon and Intel  | `brew install giuliolibrando/asbru/asbru-cm` |
+| Source     | development              | `dist/macos/install.sh` (below) |
+
+**Disk image.** Self-contained: Perl, GTK, VTE and gtk-vnc are inside the app, Homebrew is
+not needed. Drag *Asbru Connection Manager* onto *Applications*. The app is only signed
+ad hoc, so the first launch is blocked: go to *System Settings › Privacy & Security* and click
+*Open Anyway* (or run `xattr -dr com.apple.quarantine "/Applications/Asbru Connection Manager.app"`).
+It runs on the macOS version it was built on or newer, because Homebrew's libraries are built
+for one macOS version.
+
+**Homebrew.** Builds the Perl modules on your Mac, so it works on any macOS that Homebrew
+supports. Then `cp -R "$(brew --prefix asbru-cm)/Asbru Connection Manager.app" ~/Applications/`
+for Launchpad and Spotlight, or just run `asbru-cm`.
+
+**Source.** Requirements: [Homebrew](https://brew.sh) and the Xcode Command Line Tools
 (`xcode-select --install`).
 
 ```sh
@@ -29,6 +48,8 @@ Start it from Launchpad, Spotlight or `~/Applications`.
 
 To update: `git pull && dist/macos/install.sh`.
 To uninstall: delete the app, the checkout and, if you want, `~/.config/asbru`.
+
+To build the disk image: `dist/macos/make-bundle.sh` (after `install.sh`), output in `./build/macos`.
 
 ## Status
 
