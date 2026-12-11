@@ -58,6 +58,7 @@ sub _gtkLazyInit {
     return 1 if !$GTK_REAL_INIT || $GTK_INITIALIZED;
     $GTK_INITIALIZED = 1;
     $GTK_REAL_INIT->();
+    PACMacOS::macGtkKeyBindings();
     return 1;
 }
 

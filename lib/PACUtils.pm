@@ -1739,6 +1739,7 @@ sub _wPopUpMenu {
     } else {
         $WIDGET_POPUP->popup(undef, undef, undef, undef, 0, 0);
     }
+    PACMacOS::macPopdownWhenInactive($WIDGET_POPUP);
 
     sub _buildMenuData {
         my $menu_array = shift;

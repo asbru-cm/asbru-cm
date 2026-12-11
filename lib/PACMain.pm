@@ -161,6 +161,7 @@ sub new {
     $self->{_APP} = Gtk3::Application->new('org.asbru-cm.main', 'handles-open');
     # macOS: the application menu items ("About ...", "Quit ...") take this name
     Glib::set_application_name($APPNAME) if PACMacOS::isMac();
+    PACMacOS::macGtkKeyBindings();
     if (!$self->{_APP}->register()) {
         print("ERROR: Failed to register Gtk3 application.\n");
         exit 0;

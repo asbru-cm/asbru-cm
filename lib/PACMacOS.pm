@@ -263,6 +263,53 @@ PLIST
 # drawn inside the tab by the gtk-vnc widget (brew install gtk-vnc), loaded through
 # GObject Introspection in the main process.
 my $GTKVNC;
+# Cmd+X/C/V/A in text fields. GDK reports the Command key as MOD2 (GTK's
+# "primary" modifier), but the copy/paste bindings of GTK's text widgets only
+# match META, so Cmd+V did nothing in entries. Bind every form. Call after Gtk3::init.
+my $MAC_KEY_CSS = <<'CSS';
+@binding-set asbru-mac-entry {
+  bind "<Meta>x" { "cut-clipboard" () }; bind "<Mod2>x" { "cut-clipboard" () }; bind "<Mod2><Meta>x" { "cut-clipboard" () };
+  bind "<Meta>c" { "copy-clipboard" () }; bind "<Mod2>c" { "copy-clipboard" () }; bind "<Mod2><Meta>c" { "copy-clipboard" () };
+  bind "<Meta>v" { "paste-clipboard" () }; bind "<Mod2>v" { "paste-clipboard" () }; bind "<Mod2><Meta>v" { "paste-clipboard" () };
+  bind "<Meta>a" { "move-cursor" (buffer-ends, -1, 0) "move-cursor" (buffer-ends, 1, 1) };
+  bind "<Mod2>a" { "move-cursor" (buffer-ends, -1, 0) "move-cursor" (buffer-ends, 1, 1) };
+  bind "<Mod2><Meta>a" { "move-cursor" (buffer-ends, -1, 0) "move-cursor" (buffer-ends, 1, 1) };
+}
+@binding-set asbru-mac-textview {
+  bind "<Meta>x" { "cut-clipboard" () }; bind "<Mod2>x" { "cut-clipboard" () }; bind "<Mod2><Meta>x" { "cut-clipboard" () };
+  bind "<Meta>c" { "copy-clipboard" () }; bind "<Mod2>c" { "copy-clipboard" () }; bind "<Mod2><Meta>c" { "copy-clipboard" () };
+  bind "<Meta>v" { "paste-clipboard" () }; bind "<Mod2>v" { "paste-clipboard" () }; bind "<Mod2><Meta>v" { "paste-clipboard" () };
+  bind "<Meta>a" { "select-all" (1) }; bind "<Mod2>a" { "select-all" (1) }; bind "<Mod2><Meta>a" { "select-all" (1) };
+}
+entry { -gtk-key-bindings: asbru-mac-entry; }
+textview { -gtk-key-bindings: asbru-mac-textview; }
+CSS
+my $MAC_KEYS_DONE = 0;
+sub macGtkKeyBindings {
+    return 0 unless isMac();
+    return 1 if $MAC_KEYS_DONE;
+    my $screen = Gtk3::Gdk::Screen::get_default() or return 0;
+    my $css = Gtk3::CssProvider->new();
+    $css->load_from_data($MAC_KEY_CSS);
+    Gtk3::StyleContext::add_provider_for_screen($screen, $css, 600);    # GTK_STYLE_PROVIDER_PRIORITY_APPLICATION
+    $MAC_KEYS_DONE = 1;
+    return 1;
+}
+
+# GTK on macOS leaves a popup menu on screen when the user switches to another
+# application. While the menu is open, close it as soon as no window of ours is active.
+sub macPopdownWhenInactive {
+    my $menu = shift;
+    return 0 unless isMac() && $menu;
+    Glib::Timeout->add(250, sub {
+        return 0 unless $menu->get_visible();
+        return 1 if grep { $_->get_window_type() eq 'toplevel' && $_->is_active() } Gtk3::Window::list_toplevels();
+        $menu->popdown();
+        return 0;
+    });
+    return 1;
+}
+
 sub macGtkVncAvailable {
     if (!isMac()) {
         return 0;
