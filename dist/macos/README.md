@@ -46,13 +46,16 @@ Tested on macOS 27 (Apple Silicon) against OpenSSH servers in Docker:
 - Single instance: `--start-uuid` / `--start-shell` from a second launch go to the running app,
   without starting GTK (no extra Dock icon)
 - Connections do not add a "perl" icon to the Dock
-- RDP/VNC: generated commands checked (sdl-freerdp, Windows App, Screen Sharing);
-  no live session against a real RDP/VNC server yet
+- Clusters (typing in one terminal goes to all terminals of the cluster)
+- Telnet
+- RDP: live session through sdl-freerdp against an xrdp server; VNC and Windows App:
+  generated commands checked only
 
 - Keyboard (real key presses): Cmd+C/V, Cmd+T, Cmd+W, Cmd+Option+←/→, unbound Cmd keys ignored,
   Ctrl+C sent to the shell, Option+ò/à/è typing @ # [ on the Italian layout
 
-Not tested yet: clusters, Telnet/Mosh, Intel Macs.
+Not tested yet: Mosh (could not be tested: mosh itself failed against the Docker test server,
+outside Ásbrú too), VNC live session, Intel Macs.
 
 ## Keyboard shortcuts
 
