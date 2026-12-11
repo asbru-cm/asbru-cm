@@ -3,3 +3,5 @@
 lib/lib
 lib/res
 /out
+/local
+/build

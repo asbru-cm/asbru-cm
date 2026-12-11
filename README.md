@@ -34,8 +34,9 @@
   - password vault
   - reusing connection strings
 - Seamless Gnome/Gtk integration
+- Native macOS support: Keychain, Cmd shortcuts, VNC embedded in the tab
 - Tray icon for 'right button' quick launching of managed connections. Screenshots and statistics.
-- DEB, RPM and .TAR.GZ packages available
+- DEB, RPM and .TAR.GZ packages, macOS disk image and Homebrew formula
 
 ### Installation
 
@@ -87,6 +88,25 @@ To do so, execute the following commands:
   - Windows 10 before Build 19044, or running older WSL
 
     It is possible to run Asbru-CM on Windows 10 by enabling WSL and using the application [Asbru-CM Runner](https://github.com/SegiH/Asbru-CM-Runner). If you do not have [WSLG](https://github.com/microsoft/wslg) support, you will need to install [Xming](http://www.straightrunning.com/XmingNotes/). The GitHub page for [Asbru-CM Runner](https://github.com/SegiH/Asbru-CM-Runner) has detailed instructions on how to do this and allows you to run Asbru-CM on Windows 10 without a console window open in the background.
+- macOS (native, no XQuartz)
+
+  - **Disk image**: download `Asbru-Connection-Manager-<version>-macOS-arm64.dmg` from the
+    [releases](https://github.com/giuliolibrando/asbru-cm/releases) (Apple Silicon, macOS 27 or newer),
+    open it and drag the app onto *Applications*. The app is not signed by Apple: on first launch go to
+    *System Settings › Privacy & Security* and click *Open Anyway*.
+
+  - **Homebrew** (Apple Silicon and Intel, any recent macOS):
+
+    ````
+    brew install giuliolibrando/asbru/asbru-cm
+    ````
+
+  - **From source**: `dist/macos/install.sh` (see [dist/macos/README.md](dist/macos/README.md)).
+
+  On macOS, saved passwords go to the Keychain, shortcuts use Cmd, VNC is shown inside the tab and RDP opens
+  in FreeRDP (`brew install freerdp`) or Microsoft Windows App. Details and current limitations are in
+  [dist/macos/README.md](dist/macos/README.md).
+
   
 Once installed on your system, type ````asbru-cm```` in your terminal.
 

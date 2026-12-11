@@ -90,6 +90,9 @@ sub GetKeyMask {
     my $shift   = $state * ['shift-mask']   ? 'Shift' : '';
     my $ctrl    = $state * ['control-mask'] ? 'Ctrl'  : '';
     my $alt     = $state * ['mod1-mask']    ? 'Alt'   : '';
+    # macOS: GDK Quartz reports Command as META (and MOD2 in older GTK releases)
+    my $cmd     = ($^O eq 'darwin' && ($state * ['meta-mask'] || $state * ['mod2-mask'])) ? 'Cmd' : '';
+    $ctrl .= $cmd;
 
     if ($self->{verbose}) {
         print "INFO: GETKEYMASK: $keyval, $unicode, $ctrl / $shift\n";
@@ -209,6 +212,9 @@ sub GetAccelerator {
             }
             if ($kb =~ /Ctrl/) {
                 $acc .= '<control>';
+            }
+            if ($kb =~ /Cmd/) {
+                $acc .= '<meta>';
             }
             if ($kb =~ /Alt/) {
                 $acc .= '<alt>';
@@ -529,7 +535,61 @@ sub _getDefaultConfig {
     $$cfg{'terminal'}{'Ctrl+ampersand'}= ['Terminal',          'cisco',               'Send Cisco interrupt keypress'];
     $$cfg{'terminal'}{'AltCtrl+s'}     = ['Terminal',          'sftp',                'Open SFTP session'];
 
+    if ($^O eq 'darwin') {
+        $cfg = _macDefaultConfig($cfg);
+    }
+
     return $cfg;
+}
+
+# On macOS application shortcuts use the Command key, and Control must reach the
+# remote shell untouched (Ctrl+C, Ctrl+D, Ctrl+R, Ctrl+W...).
+# Turn every Ctrl based default into its Cmd equivalent and use the usual macOS keys.
+sub _macDefaultConfig {
+    my $cfg = shift;
+    my %mac;
+
+    foreach my $w (keys %$cfg) {
+        foreach my $k (keys %{$$cfg{$w}}) {
+            my $nk = $k;
+            $nk =~ s/Ctrl/Cmd/;
+            # GetKeyMask emits modifiers in the order Alt, Ctrl, Cmd, Shift
+            $nk =~ s/^CmdAlt\+/AltCmd+/;
+            $mac{$w}{$nk} = $$cfg{$w}{$k};
+        }
+    }
+
+    # Option is used to type characters on many layouts (Italian: @ # [ ] { }),
+    # so terminal shortcuts must not use it alone: Alt+x becomes Cmd+x
+    foreach my $k (grep { /^Alt\+/ } keys %{$mac{'terminal'}}) {
+        (my $nk = $k) =~ s/^Alt\+/Cmd+/;
+        $mac{'terminal'}{$nk} = delete $mac{'terminal'}{$k} unless $mac{'terminal'}{$nk};
+    }
+
+    # Copy/paste without Shift, like any macOS application
+    delete $mac{'terminal'}{'Cmd+C'};
+    delete $mac{'terminal'}{'Cmd+V'};
+    delete $mac{'terminal'}{'Cmd+Insert'};
+    $mac{'terminal'}{'Cmd+c'} = ['Terminal', 'copy',  'Copy selection to clipboard'];
+    $mac{'terminal'}{'Cmd+v'} = ['Terminal', 'paste', 'Paste clipboard into terminal'];
+
+    # Cmd+t: new local shell (Cmd+w already closes the terminal tab)
+    delete $mac{'pacmain'}{'Cmd+T'};
+    $mac{'pacmain'}{'Cmd+t'} = ['Main Window', 'localshell', 'Open a local shell'];
+    $mac{'treeConnections'}{'Cmd+T'} = delete $mac{'treeConnections'}{'Cmd+t'};
+
+    # Tabs: Cmd+Option+Right / Left like Safari and Chrome (layout independent,
+    # Mac keyboards have no Page Up/Down keys)
+    delete $mac{'pactabs'}{'Cmd+Page_Down'};
+    delete $mac{'pactabs'}{'Cmd+Page_Up'};
+    $mac{'pactabs'}{'AltCmd+Right'} = ['Tabs', 'next',     'Next Tab'];
+    $mac{'pactabs'}{'AltCmd+Left'}  = ['Tabs', 'previous', 'Previous Tab'];
+
+    # Zoom: Cmd+= is the unshifted key for "Cmd +" on most layouts
+    $mac{'terminal'}{'Cmd+equal'} = $mac{'terminal'}{'Cmd+plus'};
+    delete $mac{'terminal'}{'Cmd+plus'};
+
+    return \%mac;
 }
 
 sub _buildGUI {

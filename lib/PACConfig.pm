@@ -152,7 +152,7 @@ sub _initGUI {
     _($self, 'imgBannerText')->set_text('Preferences');
 
     # Setup the check-button that defined whether PAC is auto-started on session init
-    _($self, 'cbCfgAutoStart')->set_active(-f $ENV{'HOME'} . '/.config/autostart/asbru_start.desktop');
+    _($self, 'cbCfgAutoStart')->set_active(PACMacOS::isMac() ? PACMacOS::macLoginItemEnabled() : -f $ENV{'HOME'} . '/.config/autostart/asbru_start.desktop');
 
     # Initialize main window
     $$self{_WINDOWCONFIG}->set_icon_name('asbru-app-big');
@@ -266,7 +266,7 @@ sub _setupCallbacks {
         _($self, 'hboxWidthHeight')->set_sensitive(_($self, 'cbCfgNewInWindow')->get_active());
     });
     _($self, 'btnCfgOpenSessionLogs')->signal_connect('clicked' => sub {
-        system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} /usr/bin/xdg-open " . (_($self, 'btnCfgSaveSessionLogs')->get_current_folder()));
+        system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} xdg-open " . (_($self, 'btnCfgSaveSessionLogs')->get_current_folder()));
     });
     _($self, 'btnCloseConfig')->signal_connect('clicked' => sub {
         $self->_closeConfiguration();
@@ -581,6 +581,8 @@ sub _exporter {
     my $self = shift;
     my $format = shift // 'dumper';
     my $file = shift // '';
+    # Local configuration files (not user exports): secrets may go to the macOS Keychain
+    my $local = shift // 0;
     my $name = 'asbru';
 
     my $suffix = '';
@@ -630,7 +632,7 @@ sub _exporter {
     }
 
     _cfgSanityCheck($$self{_CFG});
-    _cipherCFG($$self{_CFG});
+    _cipherCFG($$self{_CFG}, $local);
 
     $$self{_CFG}{'__PAC__EXPORTED__FULL__'} = 1;
     eval "$func";
@@ -830,7 +832,7 @@ sub _updateGUIPreferences {
     _($self, 'entryCfgSudoPassword')->set_visibility(_($self, 'cbCfgShowSudoPassword')->get_active());
     _($self, 'entryCfgSelectByWordChars')->set_text($$cfg{'defaults'}{'word characters'});
     _($self, 'cbCfgShowTrayIcon')->set_active($$cfg{'defaults'}{'show tray icon'});
-    _($self, 'cbCfgAutoStart')->set_active(-f "$ENV{'HOME'}/.config/autostart/asbru_start.desktop");
+    _($self, 'cbCfgAutoStart')->set_active(PACMacOS::isMac() ? PACMacOS::macLoginItemEnabled() : -f "$ENV{'HOME'}/.config/autostart/asbru_start.desktop");
     #DevNote: option currently disabled
     #_($self, 'cbCfgCheckVersions')->set_active($$cfg{'defaults'}{'check versions at start'});
     #_($self, 'btnCheckVersion')->set_sensitive(! $PACMain::FUNCS{_MAIN}{_UPDATING});
@@ -1227,7 +1229,16 @@ sub _saveConfiguration {
 
     unlink("$ENV{'HOME'}/.config/autostart/asbru_start.desktop");
     $$self{_CFG}{'defaults'}{'start at session startup'} = 0;
-    if (_($self, 'cbCfgAutoStart')->get_active()) {
+    if (PACMacOS::isMac()) {
+        # macOS: per-user LaunchAgent instead of an XDG autostart .desktop file
+        my $on = _($self, 'cbCfgAutoStart')->get_active() ? 1 : 0;
+        if (PACMacOS::macSetLoginItem($on)) {
+            $$self{_CFG}{'defaults'}{'start at session startup'} = $on;
+        } else {
+            print STDERR "ERROR: Unable to write " . PACMacOS::macLoginItemPath() . ": $!\n";
+        }
+    }
+    if (!PACMacOS::isMac() && _($self, 'cbCfgAutoStart')->get_active()) {
         my $autostart_dir = "$ENV{HOME}/.config/autostart";
 
         $PACUtils::PACDESKTOP[6] = 'Exec=env GDK_BACKEND=x11 /usr/bin/asbru-cm --no-splash' . ($$self{_CFG}{'defaults'}{'start iconified'} ? ' --iconified' : '');

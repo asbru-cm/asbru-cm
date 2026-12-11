@@ -40,7 +40,9 @@ use Crypt::CBC;
 use Socket;
 use Socket6;
 use Sys::Hostname;
-use Net::ARP;
+# Net::ARP is optional (may not build on macOS): fall back to `arp -n`
+BEGIN { eval { require Net::ARP; 1 } or do { no warnings 'once'; *Net::ARP::arp_lookup = sub { my ($dev, $ip) = @_; my $out = `arp -n $ip 2>/dev/null`; return $out =~ /((?:[0-9a-f]{1,2}:){5}[0-9a-f]{1,2})/i ? $1 : 'unknown'; }; }; }
+use PACMacOS;
 use Net::Ping;
 use YAML;
 use OSSP::uuid;
@@ -124,7 +126,7 @@ our $APPNAME = 'Ásbrú Connection Manager';
 our $APPVERSION = '6.4.2';
 our $DEBUG_LEVEL = 1;
 our $ARCH = '';
-my $ARCH_TMP = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} /bin/uname -m 2>&1`;
+my $ARCH_TMP = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} uname -m 2>&1`;
 if ($ARCH_TMP =~ /x86_64/gio) {
     $ARCH = 64;
 } elsif ($ARCH_TMP =~ /ppc64/gio) {
@@ -451,8 +453,12 @@ sub _getMethods {
     };
 
     my $xfreerdp = (system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} which xfreerdp 1>/dev/null 2>&1") eq 0);
+    if (PACMacOS::isMac() && !$xfreerdp) {
+        # macOS: native FreeRDP SDL client or Microsoft Windows App
+        $xfreerdp = scalar(PACMacOS::macRDPClient()) ? 1 : 0;
+    }
     $methods{'RDP (xfreerdp)'} = {
-        'installed' => sub {return $xfreerdp ? 1 : "No 'xfreerdp' binary found.\nTo use this option, please, install:\n'freerdp2-x11'";},
+        'installed' => sub {return $xfreerdp ? 1 : (PACMacOS::isMac() ? "No RDP client found.\nTo use this option, please, install Microsoft 'Windows App' from the App Store\nor FreeRDP with:  brew install freerdp" : "No 'xfreerdp' binary found.\nTo use this option, please, install:\n'freerdp2-x11'");},
         'checkCFG' => sub {
             my $cfg = shift;
 
@@ -522,7 +528,9 @@ sub _getMethods {
     };
 
     my $xtightvncviewer = (system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} which vncviewer 1>/dev/null 2>&1") eq 0);
-    my $tigervnc = (system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} vncviewer --help 2>&1 | /bin/grep -q TigerVNC") eq 0);
+    # macOS: the built-in Screen Sharing application is always available
+    $xtightvncviewer ||= PACMacOS::isMac();
+    my $tigervnc = (system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} vncviewer --help 2>&1 | grep -q TigerVNC") eq 0);
     $methods{'VNC'} = {
         'installed' => sub {return $xtightvncviewer || $tigervnc ? 1 : "No 'vncviewer' binary found.\nTo use this option, please, install any of:\n'xtightvncviewer' or 'tigervnc'\n'tigervnc' is preferred, since it allows embedding its window into Ásbrú Connection Manager.";},
         'checkCFG' => sub {
@@ -1731,6 +1739,7 @@ sub _wPopUpMenu {
     } else {
         $WIDGET_POPUP->popup(undef, undef, undef, undef, 0, 0);
     }
+    PACMacOS::macPopdownWhenInactive($WIDGET_POPUP);
 
     sub _buildMenuData {
         my $menu_array = shift;
@@ -2127,7 +2136,7 @@ sub _cfgSanityCheck {
     $$cfg{'defaults'}{'session log pattern'} //= '<UUID>_<NAME>_<DATE_Y><DATE_M><DATE_D>_<TIME_H><TIME_M><TIME_S>.txt';
     $$cfg{'defaults'}{'session logs folder'} //= "$CFG_DIR/session_logs";
     $$cfg{'defaults'}{'session logs amount'} //= 10;
-    $$cfg{'defaults'}{'screenshots external viewer'} //= '/usr/bin/xdg-open';
+    $$cfg{'defaults'}{'screenshots external viewer'} //= 'xdg-open';
     $$cfg{'defaults'}{'screenshots use external viewer'}//= 0;
     $$cfg{'defaults'}{'sort groups first'} //= 1;
     $$cfg{'defaults'}{'word characters'} //= '-.:_/';
@@ -2711,6 +2720,12 @@ sub _updateSSHToIPv6 {
 
 sub _cipherCFG {
     my $cfg = shift;
+    # macOS: move secrets to the login Keychain (only for the local configuration, never for exports)
+    my $use_keychain = shift // 0;
+
+    if ($use_keychain) {
+        _macSecretsToKeychain($cfg);
+    }
 
     if (!$CIPHER->salt()) {
         $CIPHER->salt(pack('Q',$SALT));
@@ -2808,6 +2823,102 @@ sub _decipherCFG {
         }
     }
 
+    # macOS: secrets stored in the Keychain
+    _macSecretsFromKeychain($cfg);
+
+    return 1;
+}
+
+###################################################################
+# macOS Keychain storage of connection secrets
+#
+# When enabled ('macos keychain' default option, on by default on macOS), the
+# connection passwords/passphrases, the sudo password and the KeePass password
+# are kept in ONE generic password item of the login Keychain (service
+# "Ásbrú Connection Manager", account "secrets"). The configuration files only
+# contain the '<<KEYCHAIN>>' marker. Exports never use the Keychain.
+
+my $KEYCHAIN_MARK = '<<KEYCHAIN>>';
+my $KEYCHAIN_ACCOUNT = 'secrets';
+my $KEYCHAIN_CACHE;    # last secrets read from / written to the Keychain (YAML text)
+
+sub _macKeychainEnabled {
+    my $cfg = shift;
+    return 0 unless PACMacOS::macKeychainAvailable();
+    return 0 if $PACMain::R_CFG_FILE;    # shared remote configuration: keep it self-contained
+    return $$cfg{'defaults'}{'macos keychain'} // 1;
+}
+
+sub _macSecretRefs {
+    my $cfg = shift;
+    my %refs;
+    foreach my $uuid (keys %{$$cfg{'environments'} // {}}) {
+        my $env = $$cfg{'environments'}{$uuid};
+        next if ref($env) ne 'HASH' || $$env{'_is_group'} || $uuid =~ /^HASH/;
+        $refs{"$uuid:pass"}       = \$$env{'pass'};
+        $refs{"$uuid:passphrase"} = \$$env{'passphrase'};
+        $refs{"$uuid:jump pass"}  = \$$env{'jump pass'};
+        $refs{"$uuid:proxy pass"} = \$$env{'proxy pass'};
+    }
+    $refs{'defaults:sudo password'} = \$$cfg{'defaults'}{'sudo password'};
+    if (defined $$cfg{'defaults'}{'keepass'}) {
+        $refs{'defaults:keepass'} = \$$cfg{'defaults'}{'keepass'}{'password'};
+    }
+    return \%refs;
+}
+
+sub _macSecretsToKeychain {
+    my $cfg = shift;
+    return 0 unless _macKeychainEnabled($cfg);
+
+    my $refs = _macSecretRefs($cfg);
+    my $old = defined $KEYCHAIN_CACHE ? (eval { YAML::Load($KEYCHAIN_CACHE) } // {}) : undef;
+    my %secrets;
+    foreach my $k (keys %$refs) {
+        my $v = ${$$refs{$k}};
+        next if !defined $v || $v eq '';
+        if ($v eq $KEYCHAIN_MARK) {
+            # Secret still only in the Keychain (it could not be read at startup):
+            # never rewrite the Keychain item without it
+            return 0 if !defined $old;
+            $secrets{$k} = $$old{$k} if defined $$old{$k};
+            next;
+        }
+        $secrets{$k} = $v;
+    }
+    my $yaml = YAML::Dump(\%secrets);
+    if (!defined $KEYCHAIN_CACHE || $yaml ne $KEYCHAIN_CACHE) {
+        if (!PACMacOS::macKeychainSet($KEYCHAIN_ACCOUNT, $yaml, 'Ásbrú Connection Manager secrets')) {
+            print STDERR "WARN: Could not store secrets in the macOS Keychain, keeping them in the configuration file\n";
+            return 0;
+        }
+        $KEYCHAIN_CACHE = $yaml;
+    }
+    foreach my $k (keys %secrets) {
+        ${$$refs{$k}} = $KEYCHAIN_MARK;
+    }
+    return 1;
+}
+
+sub _macSecretsFromKeychain {
+    my $cfg = shift;
+    return 0 unless PACMacOS::isMac();
+
+    my $refs = _macSecretRefs($cfg);
+    my @marked = grep { defined ${$$refs{$_}} && ${$$refs{$_}} eq $KEYCHAIN_MARK } keys %$refs;
+    return 1 unless @marked;
+
+    if (!defined $KEYCHAIN_CACHE) {
+        $KEYCHAIN_CACHE = PACMacOS::macKeychainGet($KEYCHAIN_ACCOUNT);
+        if (!defined $KEYCHAIN_CACHE) {
+            print STDERR "WARN: Secrets are stored in the macOS Keychain but could not be read\n";
+            return 0;
+        }
+    }
+    my $secrets = eval { YAML::Load($KEYCHAIN_CACHE) } // {};
+    foreach my $k (@marked) {
+        ${$$refs{$k}} = $$secrets{$k} // '';
+    }
     return 1;
 }
 
@@ -3408,6 +3519,9 @@ sub _purgeUnusedOrMissingScreenshots {
 
 sub _getXWindowsList {
     my %list;
+
+    # No X11 window list on macOS
+    return \%list if $^O eq 'darwin';
 
     my $s = Wnck::Screen::get_default() or die print $!;
     $s->force_update();

@@ -146,6 +146,13 @@ sub new {
     $self->{_FOCUSED} = 0;
     $self->{FOCUS} = 0;
     $self->{EMBED} = $self->{_CFG}{'environments'}{$$self{_UUID}}{'embed'};
+    if ($^O eq 'darwin') {
+        # No GtkSocket/XEmbed on macOS: external windows cannot be embedded (RDP opens in its own window).
+        # VNC is drawn inside the tab by gtk-vnc when available (disable with 'macos vnc embed: 0').
+        my $method = $self->{_CFG}{'environments'}{$$self{_UUID}}{'method'} // '';
+        $self->{_MAC_VNC} = ($method eq 'VNC' && ($self->{_CFG}{'defaults'}{'macos vnc embed'} // 1) && PACMacOS::macGtkVncAvailable()) ? 1 : 0;
+        $self->{EMBED} = $self->{_MAC_VNC};
+    }
     $self->{EMBED_CHECK_COUNT} = 0;
     $self->{EMBED_CHECK_TIMEOUT} = 250; # in milliseconds
     $self->{EMBED_CHECK_TIMEOUT_ID} = undef;
@@ -359,7 +366,19 @@ sub start {
     $$self{_CFG}{'tmp'}{'socket exec'} = $$self{_TMPSOCKETEXEC};
     $$self{_CFG}{'tmp'}{'uuid'} = $$self{_UUID_TMP};
 
-    if ($$self{'EMBED'}) {
+    delete $$self{_CFG}{'tmp'}{'macembed'};
+    if ($$self{_MAC_VNC}) {
+        # macOS: the gtk-vnc widget is created once 'asbru_conn' reports the connection as started
+        $self->_macVncClose();
+        $$self{_GUI}{_SOCKET_PARENT_WINDOW}->foreach(sub {
+            $$self{_GUI}{_SOCKET_PARENT_WINDOW}->remove($_[0]);
+        });
+        $$self{_GUI}{_SOCKET_PARENT_WINDOW}->hide();
+        $$self{_CFG}{'tmp'}{'macembed'} = 1;
+        delete $$self{_CFG}{'tmp'}{'xid'};
+        delete $$self{_CFG}{'tmp'}{'width'};
+        delete $$self{_CFG}{'tmp'}{'height'};
+    } elsif ($$self{'EMBED'}) {
         # Reset counter
         $self->{EMBED_CHECK_COUNT} = 0;
 
@@ -413,7 +432,13 @@ sub start {
         $PACMain::SOCKS5PORTS{$$self{_UUID_TMP}} = $SOCKS5PORT;
         $new_cfg{'tmp'}{'randomSocksTunnel'} = $SOCKS5PORT;
     }
-    nstore(\%new_cfg, $$self{_TMPCFG}) or die"ERROR: Could not save Ásbrú config file '$$self{_TMPCFG}': $!";
+    # This file holds the deciphered passwords of the connection: only the user may read it
+    {
+        my $old_umask = umask(077);
+        nstore(\%new_cfg, $$self{_TMPCFG}) or die"ERROR: Could not save Ásbrú config file '$$self{_TMPCFG}': $!";
+        umask($old_umask);
+        chmod(0600, $$self{_TMPCFG});
+    }
     undef %new_cfg;
 
     # Delete the oldest auto-saved session log
@@ -512,6 +537,7 @@ sub stop {
 
     # First of all, save THIS page's widget (to prevent closing a not selected tab)
     my $p_widget = $$self{_GUI}{_VBOX};
+    $self->_macVncClose();
 
     # Set mouse pointer in case a postexec was executed
     if ($p_widget->get_window()) {
@@ -912,7 +938,7 @@ sub _initGUI {
         $$self{_GUI}{_VBOX}->show_all();
         $tabs->set_tab_reorderable($$self{_GUI}{_VBOX}, 1);
         $tabs->set_current_page(-1);
-        if (! $$self{_CFG}{'environments'}{$$self{_UUID}}{'embed'}) {
+        if (! $$self{EMBED}) {
             if ($$self{_FOCUSED}) {
                 $$self{FOCUS}->child_focus('GTK_DIR_TAB_FORWARD');
             }
@@ -1091,6 +1117,27 @@ sub _setupCallbacks {
         if ($$self{VTE_EMULATION} && $action eq 'fkey') {
             _vteFeedChild($$self{_GUI}{_VTE}, $keymask);
             return 1;
+        }
+        if ($^O eq 'darwin' && !$keymask) {
+            my $state = $event->get_state();
+            my $cmd = $state * ['meta-mask'] || $state * ['mod2-mask'];
+            # macOS: an unbound Cmd shortcut must not type its letter into the remote shell
+            if ($cmd) {
+                return 1;
+            }
+            # macOS: Option types characters (Italian layout: Option+ò = @, Option+à = #...).
+            # GDK Quartz already gives the right keyval (Option selects the key group) but
+            # leaves MOD1 set, so VTE would send it as Meta (ESC + char). Send the character.
+            if ($state * ['mod1-mask'] && !($state * ['control-mask'])) {
+                my $uc = Gtk3::Gdk::keyval_to_unicode($event->keyval);
+                if ($uc >= 0x20 && $uc != 0x7f) {
+                    my $char = chr($uc);
+                    utf8::encode($char);
+                    # feed_child emits 'commit', so clusters receive it too
+                    _vteFeedChild($$self{_GUI}{_VTE}, $char);
+                    return 1;
+                }
+            }
         }
         if (!$action) {
             return 0;
@@ -1378,6 +1425,7 @@ sub _setupCallbacks {
         if ($$self{EMBED}) {
             $self->_showEmbedMessages();
         }
+        $self->_macVncClose();
 
         if (defined $$self{_SOCKET_CLIENT_EXEC}) {
             $$self{_SOCKET_CLIENT_EXEC}->close();
@@ -1465,7 +1513,9 @@ sub _watchConnectionData {
             $data = $self->_checkSendKeystrokes($data);
 
             $self->_stopEmbedKidnapTimeout();
-            if ($$self{EMBED} && ($$self{_CFG}{environments}{$$self{_UUID}}{method} eq 'RDP (xfreerdp)' || $$self{_CFG}{environments}{$$self{_UUID}}{method} eq 'VNC')) {
+            if ($$self{_MAC_VNC}) {
+                $self->_macVncConnect();
+            } elsif ($$self{EMBED} && ($$self{_CFG}{environments}{$$self{_UUID}}{method} eq 'RDP (xfreerdp)' || $$self{_CFG}{environments}{$$self{_UUID}}{method} eq 'VNC')) {
                 $$self{_EMBED_KIDNAP} = Glib::Timeout->add(500, sub {
                     my $title = 'FreeRDP: ' . $$self{_CFG}{environments}{$$self{_UUID}}{ip} . ($$self{_CFG}{environments}{$$self{_UUID}}{port} == 3389 ? '' : ":$$self{_CFG}{environments}{$$self{_UUID}}{port}");
                     $title = $$self{_CFG}{environments}{$$self{_UUID}}{method} eq 'RDP (xfreerdp)' ?
@@ -1481,7 +1531,7 @@ sub _watchConnectionData {
             }
 
             # Check that the embed window is ready and hide messages window accordingly
-            if ($$self{EMBED}) {
+            if ($$self{EMBED} && !$$self{_MAC_VNC}) {
                 $self->_checkEmbedWindow();
             }
 
@@ -4577,6 +4627,104 @@ sub _checkEmbedWindow {
     }
 
     return 1;
+}
+
+# macOS: embedded VNC viewer (gtk-vnc). 'asbru_conn' only keeps the session alive
+# (it reports CONNECTED and waits): the widget lives in this process and, when the
+# remote side closes, ends 'asbru_conn' so that the usual disconnection flow runs.
+sub _macVncConnect {
+    my $self = shift;
+    my $env = $$self{_CFG}{'environments'}{$$self{_UUID}};
+
+    $self->_macVncClose();
+    my $vnc = GtkVnc::Display->new();
+    $$self{_MAC_VNC_DISPLAY} = $vnc;
+    $vnc->set_scaling(1);
+    $vnc->set_keep_aspect_ratio(1);
+    $vnc->set_hexpand(1);
+    $vnc->set_vexpand(1);
+    $$self{_GUI}{_SOCKET_PARENT_WINDOW}->set_policy('never', 'never');
+    $$self{_GUI}{_SOCKET_PARENT_WINDOW}->add($vnc);
+    $$self{FOCUS} = $vnc;
+
+    my $mine = sub { return defined $$self{_MAC_VNC_DISPLAY} && $$self{_MAC_VNC_DISPLAY} == $_[0]; };
+    my $feed = sub {
+        if ($$self{_GUI}{_VTE}) {
+            _vteFeed($$self{_GUI}{_VTE}, "\r\n$_[0]\r\n");
+        }
+    };
+
+    $vnc->signal_connect('vnc-initialized' => sub {
+        my ($w) = @_;
+        return unless $mine->($w);
+        $feed->("${COL_GREEN}Embedded VNC viewer connected to $$env{ip}:$$env{port}${COL_RESET}");
+        $self->_hideEmbedMessages();
+        $w->grab_focus();
+    });
+    $vnc->signal_connect('vnc-auth-failure' => sub {
+        my ($w, $msg) = @_;
+        return unless $mine->($w);
+        $feed->("${COL_RED}VNC authentication failed: " . ($msg // '') . "${COL_RESET}");
+    });
+    $vnc->signal_connect('vnc-error' => sub {
+        my ($w, $msg) = @_;
+        return unless $mine->($w);
+        $feed->("${COL_RED}VNC error: " . ($msg // '') . "${COL_RESET}");
+    });
+    $vnc->signal_connect('vnc-disconnected' => sub {
+        my ($w) = @_;
+        return unless $mine->($w);
+        $feed->("${COL_YELL}VNC connection closed${COL_RESET}");
+        $self->_showEmbedMessages();
+        # End 'asbru_conn' (it is waiting for us): the tab then shows as disconnected
+        if ($$self{_PID}) {
+            kill(15, $$self{_PID});
+        }
+    });
+
+    # Credentials are set as soon as the connection exists: gtk-vnc only emits
+    # 'vnc-auth-credential' for missing ones, and that signal (GValueArray) cannot be
+    # handled from Perl. A password is always set (possibly empty) so that a wrong or
+    # missing one ends in an authentication failure instead of waiting forever.
+    my $pass = $$env{'pass'} // '';
+    if ($$self{_CFG}{'defaults'}{'keepass'}{'use_keepass'} && PACKeePass->isKeePassMask($pass)) {
+        $pass = $PACMain::FUNCS{_KEEPASS}->applyMask($pass);
+    }
+    if ($pass eq '<<ASK_PASS>>' || defined $$self{_MANUAL}) {
+        $pass = _wEnterValue($$self{_PARENTWINDOW}, '<b>VNC password</b>', "Enter the VNC password for '$$env{name}'", '', 0);
+        if (!defined $pass) {
+            $feed->("${COL_YELL}VNC: no password given${COL_RESET}");
+            kill(15, $$self{_PID}) if $$self{_PID};
+            return 0;
+        }
+    }
+
+    $feed->("Opening embedded VNC viewer on $$env{ip}:$$env{port}...");
+    if (!$vnc->open_host($$env{'ip'}, "$$env{'port'}")) {
+        $feed->("${COL_RED}VNC: could not connect to $$env{ip}:$$env{port}${COL_RESET}");
+        if ($$self{_PID}) {
+            kill(15, $$self{_PID});
+        }
+    } else {
+        # VncDisplayCredential: 0 = password, 1 = username, 2 = client name
+        $vnc->set_credential(0, $pass);
+        $vnc->set_credential(1, $$env{'user'}) if ($$env{'user'} // '') ne '';
+        $vnc->set_credential(2, 'asbru-cm');
+    }
+    $$self{_GUI}{_SOCKET_PARENT_WINDOW}->show_all();
+    $$self{_GUI}{_SOCKET_PARENT_WINDOW}->hide();
+    return 1;
+}
+
+sub _macVncClose {
+    my $self = shift;
+    my $vnc = delete $$self{_MAC_VNC_DISPLAY};
+
+    if (!$vnc) {
+        return;
+    }
+    eval { $vnc->close(); };
+    eval { $vnc->destroy(); };
 }
 
 sub _stopEmbedKidnapTimeout {
