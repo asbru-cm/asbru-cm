@@ -1098,9 +1098,26 @@ sub _setupCallbacks {
             _vteFeedChild($$self{_GUI}{_VTE}, $keymask);
             return 1;
         }
-        # macOS: an unbound Cmd shortcut must not type its letter into the remote shell
-        if ($^O eq 'darwin' && !$keymask && ($event->get_state() * ['meta-mask'] || $event->get_state() * ['mod2-mask'])) {
-            return 1;
+        if ($^O eq 'darwin' && !$keymask) {
+            my $state = $event->get_state();
+            my $cmd = $state * ['meta-mask'] || $state * ['mod2-mask'];
+            # macOS: an unbound Cmd shortcut must not type its letter into the remote shell
+            if ($cmd) {
+                return 1;
+            }
+            # macOS: Option types characters (Italian layout: Option+ò = @, Option+à = #...).
+            # GDK Quartz already gives the right keyval (Option selects the key group) but
+            # leaves MOD1 set, so VTE would send it as Meta (ESC + char). Send the character.
+            if ($state * ['mod1-mask'] && !($state * ['control-mask'])) {
+                my $uc = Gtk3::Gdk::keyval_to_unicode($event->keyval);
+                if ($uc >= 0x20 && $uc != 0x7f) {
+                    my $char = chr($uc);
+                    utf8::encode($char);
+                    # feed_child emits 'commit', so clusters receive it too
+                    _vteFeedChild($$self{_GUI}{_VTE}, $char);
+                    return 1;
+                }
+            }
         }
         if (!$action) {
             return 0;
