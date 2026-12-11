@@ -2724,6 +2724,9 @@ sub _cipherCFG {
         $$cfg{'defaults'}{'keepass'}{'password'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'defaults'}{'keepass'}{'password'}));
     }
     $$cfg{'defaults'}{'sudo password'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'defaults'}{'sudo password'}));
+    foreach my $key ('jump pass', 'proxy pass') {
+        $$cfg{'defaults'}{$key} = _cipherValue($$cfg{'defaults'}{$key});
+    }
 
     foreach my $uuid (keys %{$$cfg{'environments'}}) {
         if ($uuid =~ /^HASH/go) {
@@ -2736,6 +2739,9 @@ sub _cipherCFG {
         }
         $$cfg{'environments'}{$uuid}{'pass'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'environments'}{$uuid}{'pass'}));
         $$cfg{'environments'}{$uuid}{'passphrase'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'environments'}{$uuid}{'passphrase'}));
+        foreach my $key ('jump pass', 'proxy pass') {
+            $$cfg{'environments'}{$uuid}{$key} = _cipherValue($$cfg{'environments'}{$uuid}{$key});
+        }
 
         foreach my $hash (@{$$cfg{'environments'}{$uuid}{'expect'}}) {
             if ($$hash{'hidden'} eq '1') {
@@ -2751,6 +2757,36 @@ sub _cipherCFG {
     }
 
     return 1;
+}
+
+# Cipher one secret value. Empty or undefined values are kept as they are.
+sub _cipherValue {
+    my $value = shift;
+
+    if (!defined $value || $value eq '') {
+        return $value;
+    }
+    if (!$CIPHER->salt()) {
+        $CIPHER->salt(pack('Q',$SALT));
+    }
+    return $CIPHER->encrypt_hex(encode('UTF-8',$value));
+}
+
+# Decipher one secret value written by _cipherValue.
+# Older configurations stored some secrets (jump pass, proxy pass) in clear text:
+# a value is only deciphered when it has the exact format produced by encrypt_hex
+# (hex of the "Salted__" header followed by the data), otherwise it is returned unchanged.
+sub _decipherValue {
+    my $value = shift;
+
+    if (!defined $value || $value !~ /^53616c7465645f5f(?:[0-9a-f]{2})+$/) {
+        return $value;
+    }
+    if (!$CIPHER->salt()) {
+        $CIPHER->salt(pack('Q',$SALT));
+    }
+    my $clear = eval { decode('UTF-8',$CIPHER->decrypt_hex($value)) };
+    return defined $clear ? $clear : $value;
 }
 
 sub _decipherCFG {
@@ -2778,6 +2814,9 @@ sub _decipherCFG {
     eval {
         $$cfg{'defaults'}{'sudo password'} = decode('UTF-8',$CIPHER->decrypt_hex($$cfg{'defaults'}{'sudo password'}));
     };
+    foreach my $key ('jump pass', 'proxy pass') {
+        $$cfg{'defaults'}{$key} = _decipherValue($$cfg{'defaults'}{$key});
+    }
 
     foreach my $uuid (keys %{$$cfg{'environments'}}) {
         if (($single_uuid) && ($single_uuid ne $uuid)) {
@@ -2790,6 +2829,9 @@ sub _decipherCFG {
         }
         eval {$$cfg{'environments'}{$uuid}{'pass'} = decode('UTF-8',$CIPHER->decrypt_hex($$cfg{'environments'}{$uuid}{'pass'}));};
         eval {$$cfg{'environments'}{$uuid}{'passphrase'} = decode('UTF-8',$CIPHER->decrypt_hex($$cfg{'environments'}{$uuid}{'passphrase'}));};
+        foreach my $key ('jump pass', 'proxy pass') {
+            $$cfg{'environments'}{$uuid}{$key} = _decipherValue($$cfg{'environments'}{$uuid}{$key});
+        }
 
         foreach my $hash (@{$$cfg{'environments'}{$uuid}{'expect'}}) {
             if ($$hash{'hidden'} eq '1') {
