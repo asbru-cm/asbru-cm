@@ -159,6 +159,8 @@ sub new {
     # Create application & register it
     # This will let us know if another Ásbrú instance is running
     $self->{_APP} = Gtk3::Application->new('org.asbru-cm.main', 'handles-open');
+    # macOS: the application menu items ("About ...", "Quit ...") take this name
+    Glib::set_application_name($APPNAME) if PACMacOS::isMac();
     if (!$self->{_APP}->register()) {
         print("ERROR: Failed to register Gtk3 application.\n");
         exit 0;
@@ -2152,6 +2154,7 @@ sub _setupCallbacks {
     $$self{_GUI}{quitBtn}->signal_connect('clicked' => sub { $self->_quitProgram(); });
     $$self{_GUI}{saveBtn}->signal_connect('clicked' => sub { $self->_saveConfiguration(); });
     $$self{_GUI}{aboutBtn}->signal_connect('clicked' => sub { $self->_showAboutWindow(); });
+    _macAppMenuActions($self) if PACMacOS::isMac();
     $$self{_GUI}{wolBtn}->signal_connect('clicked' => sub { _wakeOnLan(); });
     $$self{_GUI}{lockApplicationBtn}->signal_connect('toggled' => sub {
         if ($$self{_GUI}{lockApplicationBtn}->get_active()) {
@@ -3129,6 +3132,27 @@ sub _treeConnections_menu {
     }
     _wPopUpMenu(\@tree_menu_items, $event);
 
+    return 1;
+}
+
+# macOS: GTK fills the application menu (About, Settings, Quit) from the
+# application actions app.about, app.preferences and app.quit; without them
+# those items stay disabled.
+sub _macAppMenuActions {
+    my $self = shift;
+    my $app = $$self{_APP} or return;
+
+    require Glib::IO;
+    my %actions = (
+        about => sub { $self->_showAboutWindow(); },
+        preferences => sub { $$self{_CONFIG}->show(); },
+        quit => sub { $self->_quitProgram(); },
+    );
+    foreach my $name (sort keys %actions) {
+        my $action = Glib::IO::SimpleAction->new($name, undef);
+        $action->signal_connect(activate => $actions{$name});
+        $app->add_action($action);
+    }
     return 1;
 }
 

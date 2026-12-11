@@ -100,6 +100,8 @@ shell untouched** (Ctrl+C, Ctrl+D, Ctrl+R, Ctrl+W work as in any terminal).
 Option is never used alone in the terminal, so characters typed with Option
 (for example `@ # [ ] { }` on Italian keyboards) reach the shell.
 Unbound Cmd shortcuts are ignored instead of typing their letter.
+The application menu works as in other Mac apps: *Settings…* opens the
+Preferences, *About* and *Quit* the usual windows.
 Shortcuts can still be changed in Preferences › Keybindings.
 Existing configurations keep the shortcuts they already have.
 
@@ -159,6 +161,8 @@ they are now created readable by the owner only (this also applies to Linux).
 - `PACTerminal.pm`: embedded VNC viewer with gtk-vnc (`_macVncConnect`); `asbru_conn` keeps the session alive.
 - `PACUtils.pm` / `PACConfig.pm`: Keychain storage of secrets (`_cipherCFG($cfg, $local)`), never for exports.
 - `PACTerminal.pm`: per-connection temporary config file created with mode 0600.
+- `PACMain.pm`: application actions `app.preferences`, `app.about` and `app.quit`, which GTK puts in the macOS application menu.
+  The launchers start Perl through a link named after the app, because macOS names those menu items after the running program file.
 
 ### Build note
 

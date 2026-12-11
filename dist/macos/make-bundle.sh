@@ -47,6 +47,9 @@ echo "==> Perl and CPAN modules"
 PERL_CELLAR="$(cd "$BREW/opt/perl" && pwd -P)"
 mkdir -p "$RES/perl"
 cp -R "$PERL_CELLAR/bin" "$PERL_CELLAR/lib" "$RES/perl/"
+# The menu bar shows the name of the running program file: the launcher starts Perl
+# through this link, so the menu reads "Quit Ásbrú Connection Manager", not "Quit perl"
+ln -s perl "$RES/perl/bin/Ásbrú Connection Manager"
 mkdir -p "$RES/local/lib"
 cp -R "$SRC/local/lib/perl5" "$RES/local/lib/"
 
@@ -188,7 +191,7 @@ export ASBRU_ENV_FOR_INTERNAL="DYLD_LIBRARY_PATH='${DYLD_LIBRARY_PATH}' PERL5LIB
 # Finder-launched apps get no LANG
 export LANG="${LANG:-en_US.UTF-8}"
 
-exec "$RES/perl/bin/perl" "$RES/app/asbru-cm" "$@" >> "$HOME/Library/Logs/asbru-cm.log" 2>&1
+exec "$RES/perl/bin/Ásbrú Connection Manager" "$RES/app/asbru-cm" "$@" >> "$HOME/Library/Logs/asbru-cm.log" 2>&1
 LAUNCH
 chmod +x "$APP/Contents/MacOS/asbru"
 

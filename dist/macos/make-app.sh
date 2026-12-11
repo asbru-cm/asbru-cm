@@ -32,9 +32,12 @@ export PATH="$BREW_PREFIX/bin:\$PATH"
 export LANG="\${LANG:-en_US.UTF-8}"
 export PERL5LIB="$SRC/local/lib/perl5\${PERL5LIB:+:\$PERL5LIB}"
 mkdir -p "\$HOME/Library/Logs"
-exec "$BREW_PREFIX/bin/perl" "$SRC/asbru-cm" "\$@" >> "\$HOME/Library/Logs/asbru-cm.log" 2>&1
+exec "$APP/Contents/MacOS/Ásbrú Connection Manager" "$SRC/asbru-cm" "\$@" >> "\$HOME/Library/Logs/asbru-cm.log" 2>&1
 LAUNCH
 chmod +x "$APP/Contents/MacOS/asbru"
+# The menu bar shows the name of the running program file: start Perl through a
+# link named after the app, so it reads "Quit Ásbrú Connection Manager", not "Quit perl"
+ln -s "$BREW_PREFIX/bin/perl" "$APP/Contents/MacOS/Ásbrú Connection Manager"
 
 # Icon from the PNG logo
 ICONSET="$(mktemp -d)/asbru.iconset"; mkdir -p "$ICONSET"
