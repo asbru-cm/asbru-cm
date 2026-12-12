@@ -236,7 +236,7 @@ sub _buildPrePost {
         return 1;
     });
     # Asign a callback for modifying toggle default checkbutton label
-    $w{default}->signal_connect('toggled' => sub {$w{default}->set_property('label', 'Default: ' . ($w{default}->get_active ? 'YES' : 'NO') ); return 1;});
+    $w{default}->signal_connect('toggled' => sub {$w{default}->set_property('label', 'Wait: ' . ($w{default}->get_active ? 'YES' : 'NO') ); return 1;});
 
     # Asign a callback for deleting entry
     $w{btn}->signal_connect('clicked' => sub {
