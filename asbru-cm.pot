@@ -1,0 +1,232 @@
+# Russian translations for Asbru Connection Manager.
+# This file is part of the i18n pilot for the main window (lib/PACMain.pm).
+msgid ""
+msgstr ""
+"Project-Id-Version: asbru-cm 6.4.2\n"
+"Report-Msgid-Bugs-To: https://github.com/asbru-cm/asbru-cm/issues\n"
+"POT-Creation-Date: 2026-12-09 21:00+0400\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%10!=0 ? 0 : n%10>=2 && n%10<=4 && (n%10<10 || n%10>=20) ? 1 : n%10==0 || (n%10>=5 && n%10<10) || (n%10>=20 && n%10<100) ? 2 : 3);\n"
+
+#: lib/PACMain.pm:511
+#, no-c-format
+msgid "Add a new group in the selected node"
+msgstr ""
+
+#: lib/PACMain.pm:519
+#, no-c-format
+msgid "Add a new connection in the selected node"
+msgstr ""
+
+#: lib/PACMain.pm:527
+#, no-c-format
+msgid "Edit the currently selected node"
+msgstr ""
+
+#: lib/PACMain.pm:535
+#, no-c-format
+msgid "Rename the currently selected node"
+msgstr ""
+
+#: lib/PACMain.pm:544
+#, no-c-format
+msgid "Delete the selected node(s)"
+msgstr ""
+
+#: lib/PACMain.pm:553
+#, no-c-format
+msgid "Close Window"
+msgstr ""
+
+#: lib/PACMain.pm:571
+#, no-c-format
+msgid "Connection Tree"
+msgstr ""
+
+#: lib/PACMain.pm:641
+#, no-c-format
+msgid "Favourites"
+msgstr ""
+
+#: lib/PACMain.pm:674
+#, no-c-format
+msgid "Connection History"
+msgstr ""
+
+#: lib/PACMain.pm:712 lib/PACMain.pm:775
+#, no-c-format
+msgid "Clusters"
+msgstr ""
+
+#: lib/PACMain.pm:744
+#, no-c-format
+msgid "Start interactive search for connections"
+msgstr ""
+
+#: lib/PACMain.pm:751
+#, no-c-format
+msgid "Start selected terminals/groups"
+msgstr ""
+
+#: lib/PACMain.pm:758
+#, no-c-format
+msgid "Start a new connection, without saving it"
+msgstr ""
+
+#: lib/PACMain.pm:765
+#, no-c-format
+msgid "Add to/remove from favourites connections list"
+msgstr ""
+
+#: lib/PACMain.pm:780
+#, no-c-format
+msgid "Open the Clusters Administration Console"
+msgstr ""
+
+#: lib/PACMain.pm:794
+#, no-c-format
+msgid "Open the Scripts Administration Console"
+msgstr ""
+
+#: lib/PACMain.pm:806
+#, no-c-format
+msgid "Open the Power Clusters Controller:\nexecute commands in every clustered terminal from this single window"
+msgstr ""
+
+#: lib/PACMain.pm:887
+#, no-c-format
+msgid "Show/Hide connections tree panel"
+msgstr ""
+
+#: lib/PACMain.pm:895
+#, no-c-format
+msgid "Start the \"Wake On LAN\" utility window"
+msgstr ""
+
+#: lib/PACMain.pm:912
+#, no-c-format
+msgid "Launch new local shell"
+msgstr ""
+
+#: lib/PACMain.pm:926
+#, no-c-format
+msgid "Open the general preferences control"
+msgstr ""
+
+#: lib/PACMain.pm:934
+#, no-c-format
+msgid "Save the latest configuration changes, see also the \"Automatically save every configuration change\" field under \"Preferences\"->\"Main Options\""
+msgstr ""
+
+#: lib/PACMain.pm:942
+#, no-c-format
+msgid "Password [un]lock GUI. In order to use this functionality, check the \"Protect with password\" field under \"Preferences\"->\"Main Options\""
+msgstr ""
+
+#: lib/PACMain.pm:949
+#, no-c-format
+msgid "Show the *so needed* \"About\" dialog"
+msgstr ""
+
+#: lib/PACMain.pm:964
+#, no-c-format
+msgid "Close all terminals and terminate the application"
+msgstr ""
+
+#: lib/PACMain.pm:903
+#, no-c-format
+msgid "Local shell"
+msgstr ""
+
+#: lib/PACMain.pm:920
+#, no-c-format
+msgid "Preferences"
+msgstr ""
+
+#: lib/PACMain.pm:958
+#, no-c-format
+msgid "Quit"
+msgstr ""
+
+#: lib/PACMain.pm:611
+#, no-c-format
+msgid "Previous"
+msgstr ""
+
+#: lib/PACMain.pm:617
+#, no-c-format
+msgid "Next"
+msgstr ""
+
+#: lib/PACMain.pm:747
+#, no-c-format
+msgid "Connect"
+msgstr ""
+
+#: lib/PACMain.pm:786
+#, no-c-format
+msgid "Scripts"
+msgstr ""
+
+#: lib/PACMain.pm:929
+#, no-c-format
+msgid "Save"
+msgstr ""
+
+#: lib/PACMain.pm:824
+#, no-c-format
+msgid "Info "
+msgstr ""
+
+#: lib/PACMain.pm:851
+#, no-c-format
+msgid "STATISTICS "
+msgstr ""
+
+#: lib/PACMain.pm:865
+#, no-c-format
+msgid "SCREENSHOTS "
+msgstr ""
+
+#: lib/PACMain.pm:698
+#, no-c-format
+msgid " Manage Clusters"
+msgstr ""
+
+#: lib/PACMain.pm:626
+#, no-c-format
+msgid "IP / Host"
+msgstr ""
+
+#: lib/PACMain.pm:629
+#, no-c-format
+msgid "Description"
+msgstr ""
+
+#: lib/PACMain.pm:855
+#, no-c-format
+msgid "<b>STATISTICS</b> "
+msgstr ""
+
+#: lib/PACMain.pm:869
+#, no-c-format
+msgid "<b>SCREENSHOTS</b> "
+msgstr ""
+
+#: lib/PACMain.pm:623
+#, no-c-format
+msgid "Name"
+msgstr ""
+
+#: lib/PACMain.pm:967
+#, no-c-format
+msgid " - READ ONLY MODE"
+msgstr ""
+
+#: lib/PACMain.pm:596
+#, no-c-format
+msgid "<b>My Connections</b>"
+msgstr ""

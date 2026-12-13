@@ -414,7 +414,7 @@ sub subst {
     # Replace '<ASK:#>' with user provided data for 'cmd' execution
     while ($string =~ /<ASK:(\d+?)>/go) {
         my $var = $1;
-        my $val = wEnterValue("<b>Variable substitution '$var'</b>" , $string) // return undef;
+        my $val = wEnterValue(sprintf(__t("<b>Variable substitution '%s'</b>"), $var) , $string) // return undef;
         if (!defined $val) {
             last;
         }
@@ -429,7 +429,7 @@ sub subst {
         @list = split('\|', $var);
         my $desc = shift @list;
         $var =~ s/$desc\|//;
-        ($ret, $pos) = wEnterValue("<b>Choose variable value:</b>" , $desc, $var);
+        ($ret, $pos) = wEnterValue(__t("<b>Choose variable value:</b>") , $desc, $var);
         defined $ret or return undef;
         $string =~ s/<ASK:(.+\|.+?)>/$ret/g;
     }
@@ -437,7 +437,7 @@ sub subst {
     # Replace '<ASK:*>' with user provided data for 'cmd' execution
     while ($string =~ /<ASK:(.+?)>/go) {
         my $var = $1;
-        my $val = wEnterValue("<b>Variable substitution</b>" , $var) // return undef;
+        my $val = wEnterValue(__t("<b>Variable substitution</b>") , $var) // return undef;
         if (!defined $val) {
             last;
         }
@@ -547,10 +547,10 @@ sub _execAndCapture {
 
         $TIMEOUT_CMD,
 
-        [timeout => sub {ctrl("ERROR:$TIMEOUT_CMD seconds waiting for expected input");}],
+        [timeout => sub {ctrl("ERROR:" . sprintf(__t("%s seconds waiting for expected input"), $TIMEOUT_CMD));}],
 
         [eof => sub {
-            ctrl("ERROR:Connection ended by remote peer!! " . $EXP->set_accum());
+            ctrl("ERROR:" . __t('Connection ended by remote peer!! ') . $EXP->set_accum());
             $CONNECTED = 0;
             _hardClose($EXP, $UUID);
         }],
@@ -636,7 +636,7 @@ sub _execScript {
 
         ctrl("SCRIPT_SUB_ASK[NAME:$name][PID:$$][PARAMS:$txt, $visible]");
 
-        return wEnterValue("<b>Ásbrú SCRIPT USER INPUT</b>" , $txt, undef, $visible);
+        return wEnterValue(__t("<b>Ásbrú SCRIPT USER INPUT</b>") , $txt, undef, $visible);
     };
     $TERMINAL{msg} = sub {msg(subst(shift));};
     $TERMINAL{log} = sub {
@@ -1041,8 +1041,8 @@ sub askPassword {
     my @before;
 
     my $real_prompt = (scalar @before > 0 ? $before[-1] : '') . $EXP->match();
-    ctrl("PASSWORD:Asking user for password...");
-    my $p = wEnterValue('<b>Manual Password requested</b>', $real_prompt, '', 0);
+    ctrl('PASSWORD:' . __t('Asking user for password...'));
+    my $p = wEnterValue(__t('<b>Manual Password requested</b>'), $real_prompt, '', 0);
     return $p;
 }
 
@@ -1250,8 +1250,8 @@ if (defined $METHOD) {
     elsif (($METHOD =~ /^.*vncviewer$/) || ($METHOD eq 'VNC')) {
         $METHOD = 'vncviewer';
         if (($PASS eq '<<ASK_PASS>>') || ($MANUAL)) {
-            ctrl("PASSWORD:Asking user for password...");
-            $PASS = wEnterValue('<b>Manual Password requested</b>', "Enter Password for '$NAME'", '', 0) // '';
+            ctrl('PASSWORD:' . __t('Asking user for password...'));
+            $PASS = wEnterValue(__t('<b>Manual Password requested</b>'), sprintf(__t("Enter Password for '%s'"), $NAME), '', 0) // '';
         }
         my $method = 'VNC';
         my $vncviewer_cmd = "LC_ALL=C $METHOD";
@@ -1404,7 +1404,7 @@ if (($METHOD =~ /^.*rdesktop$/) || ($METHOD =~ /^.*freerdp.*/) || ($METHOD eq 'R
 
         [eof => sub {
             $CONNECTED = 0;
-            ctrl("CLOSE:Connection ended by remote peer!! " . $EXP->set_accum());
+            ctrl("CLOSE:" . __t("Connection ended by remote peer!! ") . $EXP->set_accum());
             _hardClose($EXP, $UUID);
         }],
 
@@ -1415,12 +1415,12 @@ if (($METHOD =~ /^.*rdesktop$/) || ($METHOD =~ /^.*freerdp.*/) || ($METHOD eq 'R
         ['^.+WARNING: CERTIFICATE NAME MISMATCH!.+$', sub {
             if ($ACCEPT_KEY) {
                 send_slow($EXP, "Y\n");
-                ctrl("HOSTKEY:accepted by configuration (sent 'Y')");
+                ctrl("HOSTKEY:" . __t("accepted by configuration (sent 'Y')"));
                 exp_continue();
             } else {
                 $CONNECTED = 0;
                 send_slow($EXP, "N\n");
-                ctrl("CLOSE:HOSTKEY:rejected by configuration (sent 'N')");
+                ctrl("CLOSE:HOSTKEY:" . sprintf(__t("rejected by configuration (sent '%s')"), "N"));
             }
         }],
 
@@ -1433,7 +1433,7 @@ if (($METHOD =~ /^.*rdesktop$/) || ($METHOD =~ /^.*freerdp.*/) || ($METHOD eq 'R
         # Found login string
         [$USERNAME_PROMPT, sub {
             if (($USER eq '') && ($USER_COUNT)) {
-                ctrl("CLOSE:LOGIN:Empty username is not valid to login here");
+                ctrl("CLOSE:LOGIN:" . __t("Empty username is not valid to login here"));
                 _hardClose($EXP, $UUID);
             }
             $USER_COUNT++;
@@ -1449,25 +1449,25 @@ if (($METHOD =~ /^.*rdesktop$/) || ($METHOD =~ /^.*freerdp.*/) || ($METHOD eq 'R
             if (! $PASSWORD_COUNT) {
                 $PASSWORD_COUNT++;
                 if (($PASS eq '<<ASK_PASS>>') || ($MANUAL)) {
-                    ctrl("PASSWORD:Asking user for password...");
-                    $PASS = wEnterValue('<b>Manual Password requested</b>', "Please, enter Password", '', 0);
+                    ctrl('PASSWORD:' . __t('Asking user for password...'));
+                    $PASS = wEnterValue(__t('<b>Manual Password requested</b>'), __t("Please, enter Password"), '', 0);
                 }
                 if (defined $PASS) {
                     $EXP->log_stdout(0);
                     $PASS = subst($PASS);
                     send_slow($EXP, "$PASS\n", 'hide');
                     $EXP->log_stdout(1);
-                    ctrl("PASSWORD:Sent (not shown)");
+                    ctrl("PASSWORD:" . __t('Sent (not shown)'));
                     exp_continue();
                 } else {
-                    ctrl("CLOSE:PASSWORD:Password input cancelled by user");
+                    ctrl("CLOSE:PASSWORD:" . __t("Password input cancelled by user"));
                     $CONNECTED = 0;
                     _hardClose($EXP, $UUID);
                 }
             }
             # ... second password attempt: provided password is no longer valid!!
             else {
-                ctrl("CLOSE:PASSWORD:Provided username/password '$USER/<<hidden_password>>' was rejected");
+                ctrl("CLOSE:PASSWORD:" . sprintf(__t("Provided username/password '%s/<<hidden_password>>' was rejected"), $USER));
                 _hardClose($EXP, $UUID);
             }
         }],
@@ -1488,7 +1488,7 @@ elsif (($METHOD =~ /^.*vncviewer$/) || ($METHOD eq 'VNC')) {
                 ctrl("CONNECTED");
             } else {
                 $CONNECTED = 0;
-                ctrl("CLOSE:TIMEOUT:$TIMEOUT_CONNECT seconds trying to connect or get prompt!!");
+                ctrl("CLOSE:TIMEOUT:" . sprintf(__t("%s seconds trying to connect or get prompt!!"), $TIMEOUT_CONNECT));
                 _hardClose($EXP, $UUID);
             }
         }],
@@ -1496,7 +1496,7 @@ elsif (($METHOD =~ /^.*vncviewer$/) || ($METHOD eq 'VNC')) {
         [eof => sub {
 
             $CONNECTED = 0;
-            ctrl("CLOSE:Connection ended by remote peer!! " . $EXP->set_accum());
+            ctrl("CLOSE:" . __t("Connection ended by remote peer!! ") . $EXP->set_accum());
             _hardClose($EXP, $UUID);
         }],
 
@@ -1522,7 +1522,7 @@ elsif (($METHOD =~ /^.*vncviewer$/) || ($METHOD eq 'VNC')) {
         [$USERNAME_PROMPT, sub {
 
             if (($USER eq '') && ($USER_COUNT)) {
-                ctrl("CLOSE:LOGIN:Empty username is not valid to login here");
+                ctrl("CLOSE:LOGIN:" . __t("Empty username is not valid to login here"));
                 _hardClose($EXP, $UUID);
             }
             $USER_COUNT++;
@@ -1538,18 +1538,18 @@ elsif (($METHOD =~ /^.*vncviewer$/) || ($METHOD eq 'VNC')) {
             my $user = $EXP->before // '';
             $user =~ s/^(.+?)@.+/$1/go;
 
-            ctrl("PASSWORD:Asking user for gateway's password...");
-            $PASS = wEnterValue("<b>Gateway Password requested</b>", "Enter Password for gateway's user '$user'", '', 0);
+            ctrl("PASSWORD:" . __t("Asking user for gateway's password..."));
+            $PASS = wEnterValue(__t("<b>Gateway Password requested</b>"), sprintf(__t("Enter Password for gateway's user '%s'"), $user), '', 0);
 
             if (defined $PASS) {
                 $EXP->log_stdout(0);
                 $PASS = subst($PASS);
                 send_slow($EXP, "$PASS\n", 'hide');
                 $EXP->log_stdout(1);
-                ctrl("PASSWORD:Sent (not shown)");
+                ctrl("PASSWORD:" . __t('Sent (not shown)'));
                 exp_continue();
             } else {
-                ctrl("CLOSE:PASSWORD:Password input cancelled by user");
+                ctrl("CLOSE:PASSWORD:" . __t("Password input cancelled by user"));
                 _hardClose($EXP, $UUID);
             }
         }],
@@ -1602,15 +1602,15 @@ elsif (($METHOD =~ /^.*generic$/) || ($METHOD eq 'Generic Command') || ($METHOD 
 
             [timeout => sub {
                 if ($on_fail == -1) {
-                    ctrl("CLOSE:TIMEOUT:$TIMEOUT_CMD seconds expecting pattern '$pattern'!!");
+                    ctrl("CLOSE:TIMEOUT:" . sprintf(__t("%s seconds expecting pattern '%s'!!"), $TIMEOUT_CMD, $pattern));
                     $CONNECTED = 0;
                     _hardClose($EXP, $UUID);
                 } elsif ($on_fail == -2) {
-                    ctrl("EXPECT:ON_FAIL:timeout expecting '$pattern'. Finishing Expect");
+                    ctrl("EXPECT:ON_FAIL:" . sprintf(__t("timeout expecting '%s'. Finishing Expect"), $pattern));
                     $CONNECTED = 1;
                     $end = 1;
                 } else {
-                    ctrl("EXPECT:ON_FAIL:timeout expecting '$pattern'. Jumping to '$on_fail'");
+                    ctrl("EXPECT:ON_FAIL:" . sprintf(__t("timeout expecting '%s'. Jumping to '%s'"), $pattern, $on_fail));
                     $i = --$on_fail;
                     $skip_command = 1;
                 }
@@ -1619,7 +1619,7 @@ elsif (($METHOD =~ /^.*generic$/) || ($METHOD eq 'Generic Command') || ($METHOD 
             [eof => sub {
 
                 $CONNECTED = 0;
-                ctrl("CLOSE:Connection ended by remote peer!! " . $EXP->set_accum());
+                ctrl("CLOSE:" . __t("Connection ended by remote peer!! ") . $EXP->set_accum());
                 _hardClose($EXP, $UUID);
             }],
 
@@ -1629,9 +1629,9 @@ elsif (($METHOD =~ /^.*generic$/) || ($METHOD eq 'Generic Command') || ($METHOD 
                 } elsif ($on_match == -2) {
                     $end = 1;
                     $CONNECTED = 1;
-                    ctrl("EXPECT:ON_MATCH:found pattern '$pattern'. Stopping by config");
+                    ctrl("EXPECT:ON_MATCH:" . sprintf(__t("found pattern '%s'. Stopping by config"), $pattern));
                 } else {
-                    ctrl("EXPECT:ON_MATCH:found pattern '$pattern'. Jumping to '$on_match'");
+                    ctrl("EXPECT:ON_MATCH:" . sprintf(__t("found pattern '%s'. Jumping to '%s'"), $pattern, $on_match));
                     $avoid_first_expectation = 1;
                     $i = --$on_match;
                 }
@@ -1685,13 +1685,13 @@ elsif (!$MANUAL) {
 
         [timeout => sub {
             $CONNECTED = 0;
-            ctrl("CLOSE:TIMEOUT:$TIMEOUT_CONNECT seconds trying to connect or get prompt!!");
+            ctrl("CLOSE:TIMEOUT:" . sprintf(__t("%s seconds trying to connect or get prompt!!"), $TIMEOUT_CONNECT));
             _hardClose($EXP, $UUID);
         }],
 
         [eof => sub {
             $CONNECTED = 0;
-            ctrl("CLOSE:Connection ended by remote peer!! " . $EXP->set_accum());
+            ctrl("CLOSE:" . __t("Connection ended by remote peer!! ") . $EXP->set_accum());
             _hardClose($EXP, $UUID);
         }],
 
@@ -1704,24 +1704,24 @@ elsif (!$MANUAL) {
             if (! $SUDO_PASSWORD_COUNT) {
                 $SUDO_PASSWORD_COUNT++;
                 if ((defined $SUDO_PASSWORD) && ($SUDO_PASSWORD eq '<<ASK_PASS>>')) {
-                    ctrl("PASSWORD:Asking user '$ENV{'USER'}' for 'sudo' password...");
-                    $SUDO_PASSWORD = wEnterValue('<b>Password requested</b>', "Enter 'sudo' password for '$ENV{'USER'}'", '', 0);
+                    ctrl("PASSWORD:" . sprintf(__t("Asking user '%s' for 'sudo' password..."), $ENV{'USER'}));
+                    $SUDO_PASSWORD = wEnterValue(__t('<b>Password requested</b>'), sprintf(__t("Enter 'sudo' password for '%s'"), $ENV{'USER'}), '', 0);
                 }
                 if (defined $SUDO_PASSWORD) {
                     $EXP->log_stdout(0);
                     $SUDO_PASSWORD = subst($SUDO_PASSWORD);
                     send_slow($EXP, "$SUDO_PASSWORD\n", 'hide');
                     $EXP->log_stdout(1);
-                    ctrl("PASSWORD:'sudo' password sent (not shown)");
+                    ctrl("PASSWORD:" . __t("'sudo' password sent (not shown)"));
                     exp_continue();
                 } else {
-                    ctrl("CLOSE:PASSWORD:Password for 'sudo' input cancelled by user");
+                    ctrl("CLOSE:PASSWORD:" . __t("Password for 'sudo' input cancelled by user"));
                     _hardClose($EXP, $UUID);
                 }
             }
             # ... second 'sudo' password attempt: provided password is no longer valid!!
             else {
-                ctrl("CLOSE:PASSWORD:Provided 'sudo' password was rejected");
+                ctrl("CLOSE:PASSWORD:" . __t("Provided 'sudo' password was rejected"));
                 _hardClose($EXP, $UUID);
             }
         }],
@@ -1733,12 +1733,12 @@ elsif (!$MANUAL) {
             my ($yes, $no) = ($1, $2);
             if ($ACCEPT_KEY) {
                 send_slow($EXP, "$yes\n");
-                ctrl("HOSTKEY:accepted by configuration (sent '$yes')");
+                ctrl("HOSTKEY:" . sprintf(__t("accepted by configuration (sent '%s')"), $yes));
                 exp_continue();
             } else {
-                my $val = wEnterValue($match, "Answer yes/no") // return undef;
+                my $val = wEnterValue($match, __t("Answer yes/no")) // return undef;
                 send_slow($EXP, "$val\n");
-                ctrl("HOSTKEY:user value sent '$val')");
+                ctrl("HOSTKEY:" . sprintf(__t("user value sent '%s')"), $val));
                 exp_continue();
             }
         }],
@@ -1746,7 +1746,7 @@ elsif (!$MANUAL) {
         # Found "Press any key to continue" string
         [$ANYKEY_PROMPT, sub {
             send_slow($EXP, "\n");
-            ctrl("PRESSKEY:sending 'return' to continue connecting");
+            ctrl("PRESSKEY:" . __t("sending 'return' to continue connecting"));
             exp_continue();
         }],
 
@@ -1758,7 +1758,7 @@ elsif (!$MANUAL) {
             my ($known_hosts, $line) = ($1, $2);
             $CONNECTED = 0;
             if ($ACCEPT_KEY) {
-                ctrl("HOSTKEY:deleting offending hostkey by configuration and Restarting connection");
+                ctrl("HOSTKEY:" . __t("deleting offending hostkey by configuration and Restarting connection"));
                 open(F, `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} echo $known_hosts 2>&1`) or die "ERROR: could not open for reading '$known_hosts' ($!)";
                 my @data = <F>;
                 close F;
@@ -1768,7 +1768,7 @@ elsif (!$MANUAL) {
                 close F;
                 ctrl('RESTART');
             } else {
-                ctrl("CLOSE:HOSTKEY:ignoring offending hostkey by configuration");
+                ctrl("CLOSE:HOSTKEY:" . __t("ignoring offending hostkey by configuration"));
             }
         }],
 
@@ -1776,7 +1776,7 @@ elsif (!$MANUAL) {
         [$USERNAME_PROMPT, sub {
 
             if (($USER eq '') && ($USER_COUNT)) {
-                ctrl("CLOSE:LOGIN:Empty username is not valid to login here");
+                ctrl("CLOSE:LOGIN:" . __t("Empty username is not valid to login here"));
                 _hardClose($EXP, $UUID);
             }
             $USER_COUNT++;
@@ -1809,19 +1809,19 @@ elsif (!$MANUAL) {
                     $password = subst($password);
                     send_slow($EXP, "$password\n", 'hide');
                     $EXP->log_stdout(1);
-                    ctrl("PASSWORD:Sent (not shown)");
+                    ctrl("PASSWORD:" . __t('Sent (not shown)'));
                     if (!$proxy_jump) {
                         # Next time we will ask the password since the automatic one did not work
                         $PASS = '<<ASK_PASS>>';
                     }
                     exp_continue();
                 } else {
-                    ctrl("CLOSE:PASSWORD:Password input cancelled by user");
+                    ctrl("CLOSE:PASSWORD:" . __t("Password input cancelled by user"));
                     _hardClose($EXP, $UUID);
                 }
             } else {
                 # ... too many password attempts: provided password is no longer valid!!
-                ctrl("CLOSE:PASSWORD:Provided username/password '$USER/<<hidden_password>>' was rejected");
+                ctrl("CLOSE:PASSWORD:" . sprintf(__t("Provided username/password '%s/<<hidden_password>>' was rejected"), $USER));
                 _hardClose($EXP, $UUID);
             }
         }],
@@ -1879,15 +1879,15 @@ elsif (!$MANUAL) {
 
                         [timeout => sub {
                             if ($on_fail == -1) {
-                                ctrl("CLOSE:TIMEOUT:$TIMEOUT_CMD seconds expecting pattern '$pattern'!!");
+                                ctrl("CLOSE:TIMEOUT:" . sprintf(__t("%s seconds expecting pattern '%s'!!"), $TIMEOUT_CMD, $pattern));
                                 $CONNECTED = 0;
                                 _hardClose($EXP, $UUID);
                             } elsif ($on_fail == -2) {
-                                ctrl("EXPECT:ON_FAIL:timeout expecting '$pattern'. Finishing Expect");
+                                ctrl("EXPECT:ON_FAIL:" . sprintf(__t("timeout expecting '%s'. Finishing Expect"), $pattern));
                                 $CONNECTED = 1;
                                 $end = 1;
                             } else {
-                                ctrl("EXPECT:ON_FAIL:timeout expecting '$pattern'. Jumping to '$on_fail'");
+                                ctrl("EXPECT:ON_FAIL:" . sprintf(__t("timeout expecting '%s'. Jumping to '%s'"), $pattern, $on_fail));
                                 $i = --$on_fail;
                                 $skip_command = 1;
                             }
@@ -1895,7 +1895,7 @@ elsif (!$MANUAL) {
 
                         [eof => sub {
                             $CONNECTED = 0;
-                            ctrl("CLOSE:Connection ended by remote peer!! " . $EXP->set_accum());
+                            ctrl("CLOSE:" . __t("Connection ended by remote peer!! ") . $EXP->set_accum());
                             _hardClose($EXP, $UUID);
                         }],
 
@@ -1907,13 +1907,13 @@ elsif (!$MANUAL) {
                             my ($yes, $no) = ($1, $2);
                             if ($ACCEPT_KEY) {
                                 send_slow($EXP, "$yes\n");
-                                ctrl("EXPECT:HOSTKEY:accepted by configuration (sent '$yes')");
+                                ctrl("EXPECT:HOSTKEY:" . sprintf(__t("accepted by configuration (sent '%s')"), $yes));
                                 exp_continue();
                             } else {
                                 send_slow($EXP, "$no\n");
                                 $CONNECTED = 0;
                                 _hardClose($EXP, $UUID);
-                                ctrl("CLOSE:EXPECT:HOSTKEY:rejected by configuration (sent '$no')");
+                                ctrl("CLOSE:EXPECT:HOSTKEY:" . sprintf(__t("rejected by configuration (sent '%s')"), $no));
                             }
                         }],
 
@@ -1923,9 +1923,9 @@ elsif (!$MANUAL) {
                             } elsif ($on_match == -2) {
                                 $end = 1;
                                 $CONNECTED = 1;
-                                ctrl("EXPECT:ON_MATCH:found pattern '$pattern'. Stopping by config");
+                                ctrl("EXPECT:ON_MATCH:" . sprintf(__t("found pattern '%s'. Stopping by config"), $pattern));
                             } else {
-                                ctrl("EXPECT:ON_MATCH:found pattern '$pattern'. Jumping to '$on_match'");
+                                ctrl("EXPECT:ON_MATCH:" . sprintf(__t("found pattern '%s'. Jumping to '%s'"), $pattern, $on_match));
                                 $avoid_first_expectation = 1;
                                 $i = --$on_match;
                             }
@@ -1991,7 +1991,7 @@ elsif (!$MANUAL) {
         ctrl("DISCONNECTING:" . ($EXP->error));
     } else {
         $CONNECTED = 1;
-        ctrl("CONNECTING:Manual authentication requested");
+        ctrl("CONNECTING:" . __t("Manual authentication requested"));
         ctrl("TITLE:$TITLE");
         ctrl("CONNECTED");
     }
@@ -2096,15 +2096,15 @@ $SIG{'HUP'} = sub {
 
             [timeout => sub {
                 if ($on_fail == -1) {
-                    ctrl("CLOSE:TIMEOUT:$TIMEOUT_CMD seconds expecting pattern '$pattern'!!");
+                    ctrl("CLOSE:TIMEOUT:" . sprintf(__t("%s seconds expecting pattern '%s'!!"), $TIMEOUT_CMD, $pattern));
                     $CONNECTED = 0;
                     _hardClose($EXP, $UUID);
                 } elsif ($on_fail == -2) {
-                    ctrl("CHAIN:EXPECT:ON_FAIL:timeout expecting '$pattern'. Finishing Expect");
+                    ctrl("CHAIN:EXPECT:ON_FAIL:" . sprintf(__t("timeout expecting '%s'. Finishing Expect"), $pattern));
                     $CONNECTED = 1;
                     $end = 1;
                 } else {
-                    ctrl("CHAIN:EXPECT:ON_FAIL:timeout expecting '$pattern'. Jumping to '$on_fail'");
+                    ctrl("CHAIN:EXPECT:ON_FAIL:" . sprintf(__t("timeout expecting '%s'. Jumping to '%s'"), $pattern, $on_fail));
                     $i = --$on_fail;
                     $skip_command = 1;
                 }
@@ -2113,7 +2113,7 @@ $SIG{'HUP'} = sub {
             [eof => sub {
 
                 $CONNECTED = 0;
-                ctrl("CLOSE:Connection ended by remote peer!! " . $EXP->set_accum());
+                ctrl("CLOSE:" . __t("Connection ended by remote peer!! ") . $EXP->set_accum());
                 _hardClose($EXP, $UUID);
             }],
 
@@ -2125,13 +2125,13 @@ $SIG{'HUP'} = sub {
                 my ($yes, $no) = ($1, $2);
                 if ($ACCEPT_KEY) {
                     send_slow($EXP, $yes . (($METHOD =~ /^.*3270.*$/) || ($METHOD eq 'IBM 3270/5250')) ? "\r\f" : "\n");
-                    ctrl("EXPECT:HOSTKEY:accepted by configuration (sent '$yes')");
+                    ctrl("EXPECT:HOSTKEY:" . sprintf(__t("accepted by configuration (sent '%s')"), $yes));
                     exp_continue();
                 } else {
                     send_slow($EXP, $no . (($METHOD =~ /^.*3270.*$/) || ($METHOD eq 'IBM 3270/5250')) ? "\r\f" : "\n");
                     $CONNECTED = 0;
                     _hardClose($EXP, $UUID);
-                    ctrl("CLOSE:EXPECT:HOSTKEY:rejected by configuration (sent '$no')");
+                    ctrl("CLOSE:EXPECT:HOSTKEY:" . sprintf(__t("rejected by configuration (sent '%s')"), $no));
                 }
             }],
 
@@ -2141,9 +2141,9 @@ $SIG{'HUP'} = sub {
                 } elsif ($on_match == -2) {
                     $end = 1;
                     $CONNECTED = 1;
-                    ctrl("CHAIN:EXPECT:ON_MATCH:found pattern '$pattern'. Stopping by config");
+                    ctrl("CHAIN:EXPECT:ON_MATCH:" . sprintf(__t("found pattern '%s'. Stopping by config"), $pattern));
                 } else {
-                    ctrl("CHAIN:EXPECT:ON_MATCH:found pattern '$pattern'. Jumping to '$on_match'");
+                    ctrl("CHAIN:EXPECT:ON_MATCH:" . sprintf(__t("found pattern '%s'. Jumping to '%s'"), $pattern, $on_match));
                     $avoid_first_expectation = 1;
                     $i = --$on_match;
                 }
@@ -2281,11 +2281,11 @@ sub close_log_file {
         return 1;
     }
     if (!open(FIN,"<:raw",$LOG_FILE)) {
-        ctrl("ERROR: Could not open file '$LOG_FILE' for reading!! ($!)");
+        ctrl("ERROR: " . sprintf(__t("Could not open file '%s' for reading!! (%s)"), $LOG_FILE, $!));
         return 1;
     }
     if (!open(FOUT,">:raw","$LOG_FILE.$$")) {
-        ctrl("ERROR: Could not open file '$LOG_FILE.$$' for writting!! ($!)");
+        ctrl("ERROR: " . sprintf(__t("Could not open file '%s' for writting!! (%s)"), "$LOG_FILE.$$", $!));
         close FIN;
         return 1;
     }

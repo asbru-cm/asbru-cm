@@ -228,7 +228,7 @@ sub _buildExpect {
     $w{position} = scalar @{$$self{list}};
 
     # Make a checkbox to use as frame's label
-    $w{active} = Gtk3::CheckButton->new_with_label('Expect #' . $w{position} . ' ');
+    $w{active} = Gtk3::CheckButton->new_with_label(sprintf(__t('Expect #%d '), $w{position}));
     $w{active}->set_active($active);
 
     # Make an container frame
@@ -266,7 +266,7 @@ sub _buildExpect {
     $w{vbox2}->pack_start($w{hboxExpect}, 0, 1, 0);
 
     # Build and add the label
-    $w{hboxExpect}->pack_start(Gtk3::Label->new('Expect: '), 0, 1, 0);
+    $w{hboxExpect}->pack_start(Gtk3::Label->new(__t('Expect: ')), 0, 1, 0);
 
     # Build and add the expect entry
     $w{expect} = Gtk3::Entry->new;
@@ -274,7 +274,7 @@ sub _buildExpect {
     $w{expect}->set_text($exp);
     $w{expect}->set_icon_from_stock('primary', 'asbru-prompt');
 
-    $w{cbTimeOut} = Gtk3::CheckButton->new('Time out (seconds): ');
+    $w{cbTimeOut} = Gtk3::CheckButton->new(__t('Time out (seconds): '));
     $w{cbTimeOut}->set_active($time_out != -1);
     $w{hboxExpect}->pack_start($w{cbTimeOut}, 0, 1, 0);
     $w{time_out} = Gtk3::SpinButton->new_with_range(1, 65535, 1);
@@ -287,10 +287,10 @@ sub _buildExpect {
     $w{vbox2}->pack_start($w{hboxSend}, 1, 1, 0);
 
     # Build and add the label
-    $w{hboxSend}->pack_start(Gtk3::Label->new('Send('), 0, 1, 0);
+    $w{hboxSend}->pack_start(Gtk3::Label->new(__t('Send(')), 0, 1, 0);
 
     # Build the hide checkbox
-    $w{hidden} = Gtk3::CheckButton->new_with_label('Hide');
+    $w{hidden} = Gtk3::CheckButton->new_with_label(__t('Hide'));
     $w{hboxSend}->pack_start($w{hidden}, 0, 1, 0);
     $w{hidden}->set_active($hide);
 
@@ -305,7 +305,7 @@ sub _buildExpect {
     $w{send}->set_visibility(! $hide);
 
     # Build and add the return checkbox
-    $w{return} = Gtk3::CheckButton->new_with_label('Return');
+    $w{return} = Gtk3::CheckButton->new_with_label(__t('Return'));
     $w{hboxSend}->pack_start($w{return}, 0, 1, 0);
     $w{return}->set_active($return);
     $w{return}->set_tooltip_text('Sends a <RETURN> (\n) after the string is entered.\nFor IBM 3270 connections, sends a \r\f (Carriage Return and Line Feed)');
@@ -316,10 +316,10 @@ sub _buildExpect {
     $w{vbox2}->pack_start($w{vbox33}, 0, 1, 0);
 
     $w{hbox33} = Gtk3::HBox->new(0, 0);
-    $w{hbox33}->set_tooltip_text('If "Expect" IS matched, the "Send" string will be sent and we will "go to" selected Expect number. If stop is selected, Expect processing will stop, and control will be returned to user (no disconnect will happen)');
+    $w{hbox33}->set_tooltip_text(__t('If "Expect" IS matched, the "Send" string will be sent and we will "go to" selected Expect number. If stop is selected, Expect processing will stop, and control will be returned to user (no disconnect will happen)'));
     $w{vbox33}->pack_start($w{hbox33}, 0, 1, 0);
 
-    $w{cbOnMatch} = Gtk3::CheckButton->new('On MATCH: ');
+    $w{cbOnMatch} = Gtk3::CheckButton->new(__t('On MATCH: '));
     $w{cbOnMatch}->set_active($on_match != -1);
     $w{hbox33}->pack_start($w{cbOnMatch}, 1, 1, 0);
 
@@ -327,7 +327,7 @@ sub _buildExpect {
     $w{onmatchhbox}->set_sensitive($w{cbOnMatch}->get_active);
     $w{hbox33}->pack_start($w{onmatchhbox}, 0, 1, 0);
 
-    $w{rbOnMatchGoto} = Gtk3::RadioButton->new_with_label(undef, 'goto ');
+    $w{rbOnMatchGoto} = Gtk3::RadioButton->new_with_label(undef, __t('goto '));
     $w{rbOnMatchGoto}->set_active($on_match > -1);
     $w{onmatchhbox}->pack_start($w{rbOnMatchGoto}, 1, 1, 0);
 
@@ -336,17 +336,17 @@ sub _buildExpect {
     $w{on_match}->set_sensitive($w{rbOnMatchGoto}->get_active);
     $w{onmatchhbox}->pack_start($w{on_match}, 0, 1, 0);
 
-    $w{rbOnMatchStop} = Gtk3::RadioButton->new_with_label_from_widget($w{rbOnMatchGoto}, 'stop');
+    $w{rbOnMatchStop} = Gtk3::RadioButton->new_with_label_from_widget($w{rbOnMatchGoto}, __t('stop'));
     $w{rbOnMatchStop}->set_active($on_match == -2);
     $w{onmatchhbox}->pack_start($w{rbOnMatchStop}, 1, 1, 0);
 
     $w{hbox33}->pack_start(Gtk3::VSeparator->new, 0, 1, 5);
 
     $w{hbox34} = Gtk3::HBox->new(0, 0);
-    $w{hbox34}->set_tooltip_text('If "Expect" IS NOT matched, no string will be sent, and we will "go to" selected Expect. If stop is selected, Expect processing will stop, and control will be returned to user (no disconnect will happen)');
+    $w{hbox34}->set_tooltip_text(__t('If "Expect" IS NOT matched, no string will be sent, and we will "go to" selected Expect. If stop is selected, Expect processing will stop, and control will be returned to user (no disconnect will happen)'));
     $w{vbox33}->pack_start($w{hbox34}, 0, 1, 0);
 
-    $w{cbOnFail} = Gtk3::CheckButton->new('On FAIL: ');
+    $w{cbOnFail} = Gtk3::CheckButton->new(__t('On FAIL: '));
     $w{cbOnFail}->set_active($on_fail != -1);
     $w{hbox34}->pack_start($w{cbOnFail}, 1, 1, 0);
 
@@ -354,7 +354,7 @@ sub _buildExpect {
     $w{onfailhbox}->set_sensitive($w{cbOnFail}->get_active);
     $w{hbox34}->pack_start($w{onfailhbox}, 0, 1, 0);
 
-    $w{rbOnFailGoto} = Gtk3::RadioButton->new_with_label(undef, 'goto ');
+    $w{rbOnFailGoto} = Gtk3::RadioButton->new_with_label(undef, __t('goto '));
     $w{rbOnFailGoto}->set_active($on_fail > -1);
     $w{onfailhbox}->pack_start($w{rbOnFailGoto}, 1, 1, 0);
 
@@ -363,7 +363,7 @@ sub _buildExpect {
     $w{on_fail}->set_sensitive($w{rbOnFailGoto}->get_active);
     $w{onfailhbox}->pack_start($w{on_fail}, 0, 1, 0);
 
-    $w{rbOnFailStop} = Gtk3::RadioButton->new_with_label_from_widget($w{rbOnFailGoto}, 'stop');
+    $w{rbOnFailStop} = Gtk3::RadioButton->new_with_label_from_widget($w{rbOnFailGoto}, __t('stop'));
     $w{rbOnFailStop}->set_active($on_fail == -2);
     $w{onfailhbox}->pack_start($w{rbOnFailStop}, 1, 1, 0);
 

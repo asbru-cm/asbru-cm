@@ -36,6 +36,7 @@ use FindBin qw ($RealBin $Bin $Script);
 
 # GTK
 use Gtk3 '-init';
+use PACUtils qw(__t);
 
 # END: Import Modules
 ###################################################################
@@ -184,20 +185,20 @@ sub _buildGUI {
     $w{hboxReal} = Gtk3::HBox->new(0, 5);
     $w{vbox}->pack_start($w{hboxReal}, 0, 1, 5);
     $w{lblClient} = Gtk3::Label->new();
-    $w{lblClient}->set_markup('<b>VNC configuration</b>');
+    $w{lblClient}->set_markup('<b>' . __t('VNC configuration') . '</b>');
     $w{hboxReal}->pack_start($w{lblClient}, 0, 0, 0);
 
     $w{hbox1} = Gtk3::HBox->new(0, 5);
     $w{vbox}->pack_start($w{hbox1}, 0, 1, 5);
 
-    $w{frCompressLevel} = Gtk3::Frame->new('Compression level (1: min, 10: max) :');
+    $w{frCompressLevel} = Gtk3::Frame->new(__t('Compression level (1: min, 10: max) :'));
     $w{hbox1}->pack_start($w{frCompressLevel}, 1, 1, 0);
     $w{frCompressLevel}->set_tooltip_text('[-g] : Percentage of the whole screen to use');
 
     $w{spCompressLevel} = Gtk3::HScale->new(Gtk3::Adjustment->new(8, 1, 11, 1.0, 1.0, 1.0) );
     $w{frCompressLevel}->add($w{spCompressLevel});
 
-    $w{frQuality} = Gtk3::Frame->new('Picture quality (1: min, 10: max) :');
+    $w{frQuality} = Gtk3::Frame->new(__t('Picture quality (1: min, 10: max) :'));
     $w{hbox1}->pack_start($w{frQuality}, 1, 1, 0);
     $w{frQuality}->set_tooltip_text('[-g] : Percentage of the whole screen to use');
 
@@ -207,22 +208,22 @@ sub _buildGUI {
     $w{hbox2} = Gtk3::HBox->new(0, 5);
     $w{vbox}->pack_start($w{hbox2}, 0, 1, 5);
 
-    $w{chFullScreen} = Gtk3::RadioButton->new_with_label(undef, 'Fullscreen');
+    $w{chFullScreen} = Gtk3::RadioButton->new_with_label(undef, __t('Fullscreen'));
     $w{hbox2}->pack_start($w{chFullScreen}, 0, 1, 0);
     $w{chFullScreen}->set_tooltip_text('[-fullscreen] : Fullscreen window');
 
-    $w{chNaturalSize} = Gtk3::RadioButton->new_with_label($w{chFullScreen}, 'Natural Size');
+    $w{chNaturalSize} = Gtk3::RadioButton->new_with_label($w{chFullScreen}, __t('Natural Size'));
     $w{hbox2}->pack_start($w{chNaturalSize}, 0, 1, 0);
 
-    $w{chListen} = Gtk3::CheckButton->new_with_label('Listen');
+    $w{chListen} = Gtk3::CheckButton->new_with_label(__t('Listen'));
     $w{hbox2}->pack_start($w{chListen}, 0, 1, 0);
     $w{chListen}->set_tooltip_text('[-listen] : Listen for incoming connections');
 
-    $w{chViewOnly} = Gtk3::CheckButton->new_with_label('View Only');
+    $w{chViewOnly} = Gtk3::CheckButton->new_with_label(__t('View Only'));
     $w{hbox2}->pack_start($w{chViewOnly}, 0, 1, 0);
     $w{chViewOnly}->set_tooltip_text('[-viewonly] : View only mode');
 
-    $w{frDepth} = Gtk3::Frame->new('Colour depth (bpp):');
+    $w{frDepth} = Gtk3::Frame->new(__t('Colour depth (bpp):'));
     $w{hbox2}->pack_start($w{frDepth}, 0, 1, 0);
     $w{frDepth}->set_shadow_type('GTK_SHADOW_NONE');
     $w{frDepth}->set_tooltip_text('[-depth bits_per_pixel] : Attempt to use the specified colour depth (in bits per pixel)');

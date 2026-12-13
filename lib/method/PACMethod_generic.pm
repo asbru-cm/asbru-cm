@@ -33,6 +33,7 @@ use FindBin qw ($RealBin $Bin $Script);
 
 # GTK
 use Gtk3 '-init';
+use PACUtils qw(__t);
 
 # END: Import Modules
 ###################################################################
@@ -139,7 +140,7 @@ sub _buildGUI
 
     $w{vbox} = $container;
 
-        $w{vbox}->pack_start(Gtk3::Label->new('No option to configure here.'), 1, 1, 0);
+        $w{vbox}->pack_start(Gtk3::Label->new(__t('No option to configure here.')), 1, 1, 0);
 
     $$self{gui} = \%w;
 

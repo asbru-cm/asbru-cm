@@ -57,7 +57,7 @@ if ($@) {
         );
     };
     if ($@) {
-        warn "WARNING: AppIndicator is missing --> there might be no icon showing up in the status bar when running Unity!\n";
+        warn __t("WARNING: AppIndicator is missing --> there might be no icon showing up in the status bar when running Unity!\n");
         return 0;
     }
 }
@@ -166,7 +166,7 @@ sub _setTrayMenu {
     push(@m, {separator => 1});
     push(@m, {label => 'Clusters', stockicon => $PACMain::UNITY ? '' : 'asbru-cluster-manager', submenu => _menuClusterConnections}) unless $PACMain::UNITY;
     push(@m, {label => 'Favourites', stockicon => $PACMain::UNITY ? '' : 'asbru-favourite-on', submenu => _menuFavouriteConnections});
-    push(@m, {label => 'Connect to', stockicon => 'asbru-group', submenu => _menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data})});
+    push(@m, {label => __t('Connect to'), stockicon => 'asbru-group', submenu => _menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data})});
     push(@m, {separator => 1});
     push(@m, {label => 'Preferences...', stockicon => 'gtk-preferences', code => sub {$$self{_MAIN}{_CONFIG}->show();} });
     push(@m, {label => 'Clusters...', stockicon => $PACMain::UNITY ? '' : 'gtk-justify-fill'    , code => sub {$$self{_MAIN}{_CLUSTER}->show();}  });
@@ -186,7 +186,7 @@ sub _setTrayMenu {
         }
     }});
     push(@m, {separator => 1});
-    push(@m, {label => 'About', stockicon => 'gtk-about', code => sub {$$self{_MAIN}->_showAboutWindow();} });
+    push(@m, {label => __t('About'), stockicon => 'gtk-about', code => sub {$$self{_MAIN}->_showAboutWindow();} });
     push(@m, {label => 'Exit', stockicon => 'gtk-quit', code => sub {$$self{_MAIN}->_quitProgram();} });
 
     $$self{_TRAY}->set_menu(_wPopUpMenu(\@m, $event, 'below calling widget', 'get_menu_ref'));

@@ -258,7 +258,7 @@ sub _buildExec {
     $w{position} = scalar @{$$self{list}};
 
     # Build the confirm checkbox
-    $w{confirm} = Gtk3::CheckButton->new_with_label('Confirm');
+    $w{confirm} = Gtk3::CheckButton->new_with_label(__t('Confirm'));
     $w{confirm}->set_active($confirm);
 
     $w{frame} = Gtk3::Frame->new();
@@ -276,7 +276,7 @@ sub _buildExec {
     $w{vbox}->pack_start($w{hbox3}, 0, 1, 0);
 
     # Build label
-    $w{lbl} = Gtk3::Label->new('Command');
+    $w{lbl} = Gtk3::Label->new(__t('Command'));
     $w{lbl}->set_size_request($width,-1);
     $w{lbl}->set_xalign(0);
     $w{hbox3}->pack_start($w{lbl}, 0, 1, 0);
@@ -288,7 +288,7 @@ sub _buildExec {
     $w{txt}->set_text($txt);
 
     # Build checkbutton
-    $w{intro} = Gtk3::CheckButton->new('send <INTRO>');
+    $w{intro} = Gtk3::CheckButton->new(__t('send <INTRO>'));
     $w{hbox3}->pack_start($w{intro}, 0, 1, 0);
     $w{intro}->set_active($intro);
 
@@ -296,11 +296,11 @@ sub _buildExec {
     $w{vbox}->pack_start($w{hbox4}, 0, 1, 0);
 
     # Build label
-    $w{lbl2} = Gtk3::Label->new('Description');
+    $w{lbl2} = Gtk3::Label->new(__t('Description'));
     $w{lbl2}->set_size_request($width,-1);
     $w{lbl2}->set_xalign(0);
     $w{hbox4}->pack_start($w{lbl2}, 0, 1, 0);
-    $w{hbox4}->set_tooltip_markup("<i>Group</i><b>:</b><i>Description</i>\n<b>Group:</b> This value will group all commands with the same name in the menu.\n\nExample <b>Mysql</b>:<i>Show tables</i>");
+    $w{hbox4}->set_tooltip_markup(__t("<i>Group</i><b>:</b><i>Description</i>\n<b>Group:</b> This value will group all commands with the same name in the menu.\n\nExample <b>Mysql</b>:<i>Show tables</i>"));
 
     # Build entry
     $w{desc} = Gtk3::Entry->new();
@@ -314,7 +314,7 @@ sub _buildExec {
     $w{keybind}->set_editable(0);
     $w{hbox4}->pack_start($w{keybind}, 0, 0, 0);
     $w{keybind}->set_text($keybind);
-    $w{keybind}->set_placeholder_text("Set Keybinding");
+    $w{keybind}->set_placeholder_text(__t("Set Keybinding"));
 
     # Build delete button
     $w{btn} = Gtk3::Button->new_from_stock('gtk-delete');
@@ -355,7 +355,7 @@ sub _buildExec {
 
         # Ask for confirmation
         if ($w{confirm}->get_active()) {
-            if (!_wConfirm($PACMain::FUNCS{_EDIT}{_WINDOWEDIT},"Execute <b>'" . __($cmd) . "'</b> " . 'LOCALLY')) {
+            if (!_wConfirm($PACMain::FUNCS{_EDIT}{_WINDOWEDIT}, sprintf(__t("Execute <b>'%s'</b> %s"), __($cmd), __t('LOCALLY')))) {
                 # Not confirmed, do not execute
                 return 1;
             }

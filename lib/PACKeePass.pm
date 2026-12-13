@@ -266,7 +266,7 @@ sub getFieldValue {
             $self->getMasterPassword();
             if (!$KPXC_MP) {
                 # We could not get a valid password
-                return ('Bad key/master password',0);
+                return (__t('Bad key/master password'),0);
             }
         }
     }
@@ -369,7 +369,7 @@ sub listEntries {
     $w{window}{gui}{hbox}->set_border_width(0);
 
     # Create 1st label
-    $w{window}{gui}{lblsearch} = Gtk3::Label->new('Search database:');
+    $w{window}{gui}{lblsearch} = Gtk3::Label->new(__t('Search database:'));
     $w{window}{gui}{hbox}->pack_start($w{window}{gui}{lblsearch}, 0, 0, 5);
 
     # Search Entry
@@ -381,7 +381,7 @@ sub listEntries {
     $w{window}{gui}{scroll1}->set_policy('automatic', 'automatic');
     $w{window}{gui}{vbox}->pack_start($w{window}{gui}{scroll1}, 1, 1, 1);
 
-    $w{window}{gui}{treelist} = PACTree->new('Matching entries:' => 'text');
+    $w{window}{gui}{treelist} = PACTree->new(__t('Matching entries:') => 'text');
     $w{window}{gui}{scroll1}->add($w{window}{gui}{treelist});
     $w{window}{gui}{treelist}->set_enable_tree_lines(0);
     $w{window}{gui}{treelist}->set_headers_visible(1);
@@ -582,7 +582,7 @@ sub _buildKeePassGUI {
     $$self{frame} = \%w;
 
     # Option to activate KeePass use (or not)
-    $w{cbUseKeePass} = Gtk3::CheckButton->new('Activate use of a KeePass database file');
+    $w{cbUseKeePass} = Gtk3::CheckButton->new(__t('Activate use of a KeePass database file'));
     $w{cbUseKeePass}->set_margin_top(10);
     $w{cbUseKeePass}->set_margin_bottom(5);
     $w{cbUseKeePass}->set_halign('GTK_ALIGN_START');
@@ -604,7 +604,7 @@ sub _buildKeePassGUI {
     $w{hboxkpmain} = Gtk3::HBox->new(0, 4);
     $w{vbox}->pack_start($w{hboxkpmain}, 0, 1, 3);
 
-    $w{dblabel} = Gtk3::Label->new('Database file');
+    $w{dblabel} = Gtk3::Label->new(__t('Database file'));
     $w{dblabel}->set_size_request($width,-1);
     $w{dblabel}->set_xalign(0);
     $w{hboxkpmain}->pack_start($w{dblabel}, 0, 0, 0);
@@ -613,17 +613,17 @@ sub _buildKeePassGUI {
     $w{fcbKeePassFile}->set_show_hidden(0);
     $w{hboxkpmain}->pack_start($w{fcbKeePassFile}, 0, 0, 0);
 
-    $w{btnClearPassFile} = Gtk3::Button->new('Clear');
+    $w{btnClearPassFile} = Gtk3::Button->new(__t('Clear'));
     $w{hboxkpmain}->pack_start($w{btnClearPassFile}, 0, 1, 0);
 
-    $w{hboxkpmain}->pack_start(Gtk3::Label->new('Master Password'), 0, 1, 0);
+    $w{hboxkpmain}->pack_start(Gtk3::Label->new(__t('Master Password')), 0, 1, 0);
     $w{entryKeePassPassword} = Gtk3::Entry->new();
     $w{hboxkpmain}->pack_start($w{entryKeePassPassword}, 1, 1, 5);
     $w{entryKeePassPassword}->set_visibility(0);
 
     # Key file selection
     $w{hboxkpkeyfile} = Gtk3::HBox->new(0, 3);
-    $w{keylabel} = Gtk3::Label->new('Key file');
+    $w{keylabel} = Gtk3::Label->new(__t('Key file'));
     $w{vbox}->pack_start($w{hboxkpkeyfile}, 0, 1, 0);
     $w{hboxkpkeyfile}->pack_start($w{keylabel}, 0, 0, 0);
     $w{keylabel}->set_size_request($width,-1);
@@ -632,7 +632,7 @@ sub _buildKeePassGUI {
     $w{fcbKeePassKeyFile}->set_show_hidden(0);
     $w{hboxkpkeyfile}->pack_start($w{fcbKeePassKeyFile}, 0, 1, 0);
 
-    $w{btnClearkeyfile} = Gtk3::Button->new('Clear');
+    $w{btnClearkeyfile} = Gtk3::Button->new(__t('Clear'));
     $w{hboxkpkeyfile}->pack_start($w{btnClearkeyfile}, 0, 1, 0);
 
     $w{btnClearkeyfile}->signal_connect('clicked' => sub {
@@ -644,13 +644,13 @@ sub _buildKeePassGUI {
     }
 
     # CLI binary selection
-    $w{clilabel} = Gtk3::Label->new('keepassxc-cli binary');
+    $w{clilabel} = Gtk3::Label->new(__t('keepassxc-cli binary'));
     $w{clilabel}->set_size_request($width,-1);
     $w{clilabel}->set_xalign(0);
-    $w{clilabel}->set_tooltip_text("Specify the keepassxc-cli binary file to use.\nIf not specified, the system wide keepassxc-cli will be used.");
+    $w{clilabel}->set_tooltip_text(__t("Specify the keepassxc-cli binary file to use.\nIf not specified, the system wide keepassxc-cli will be used."));
     $w{fcbCliFile} = Gtk3::FileChooserButton->new('','GTK_FILE_CHOOSER_ACTION_OPEN');
     $w{fcbCliFile}->set_show_hidden(0);
-    $w{btnClearclifile} = Gtk3::Button->new('Clear');
+    $w{btnClearclifile} = Gtk3::Button->new(__t('Clear'));
     $w{hboxkpclifile} = Gtk3::HBox->new(0, 3);
     $w{hboxkpclifile}->pack_start($w{clilabel}, 0, 0, 0);
     $w{hboxkpclifile}->pack_start($w{fcbCliFile}, 0, 1, 0);
@@ -659,7 +659,7 @@ sub _buildKeePassGUI {
 
     # Information about the selected keepassxc-cli
     $w{intro_usage} = Gtk3::Label->new();
-    $w{intro_usage}->set_markup("Information about <i>keepassxc-cli</i> currently in use:");
+    $w{intro_usage}->set_markup(__t("Information about <i>keepassxc-cli</i> currently in use:"));
     $w{intro_usage}->set_halign('start');
     $w{intro_usage}->set_margin_top(24);
     $w{usage} = Gtk3::Label->new();
@@ -743,13 +743,13 @@ sub _updateUsage {
         print "DEBUG:KEEPASS: Update usage\n";
     }
     if ($$self{disable_keepassxc}) {
-        $capabilities = "<span color='red'><b>keepassxc-cli</b> Not installed, choose a working keepassxc-cli or AppImage</span>";
+        $capabilities = __t("<span color='red'><b>keepassxc-cli</b> Not installed, choose a working keepassxc-cli or AppImage</span>");
     } else {
         my $warn = '';
-        $capabilities  = "<b>Location</b>\t\t$CLI  $$self{kpxc_cli}\n$warn";
-        $capabilities .= "<b>Version</b>\t\t\t$$self{kpxc_version}\n";
-        $capabilities .= "<b>Support key file</b>\t" . ($$self{kpxc_keyfile} ? "Yes" : "No (update to latest version)") . "\n";
-        $capabilities .= "<b>Show protected</b>\t" . ($$self{kpxc_show_protected} ? "Yes" : "No") . "\n";
+        $capabilities  = __t("<b>Location</b>\t\t") . "$CLI  $$self{kpxc_cli}\n$warn";
+        $capabilities .= __t("<b>Version</b>\t\t\t") . "$$self{kpxc_version}\n";
+        $capabilities .= __t("<b>Support key file</b>\t") . ($$self{kpxc_keyfile} ? __t("Yes") : __t("No (update to latest version)")) . "\n";
+        $capabilities .= __t("<b>Show protected</b>\t") . ($$self{kpxc_show_protected} ? __t("Yes") : __t("No")) . "\n";
     }
     if ($uncheck) {
         # Remove checkbox if there is not an available keepassxc-cli
@@ -802,7 +802,7 @@ sub _setCapabilities {
         # Invalid version number, user did not select a valid KeePassXC file
         $$self{kpxc_version} = '';
         $$self{cfg}{pathcli} = '';
-        _wMessage($PACMain::FUNCS{_CONFIG}{_WINDOWCONFIG},"<b>Error</b>\n\nFile is not a valid keepassxc-cli binary.");
+        _wMessage($PACMain::FUNCS{_CONFIG}{_WINDOWCONFIG},__t("<b>Error</b>\n\nFile is not a valid keepassxc-cli binary."));
     }
     if (!$$self{kpxc_version}) {
         if ($CLI eq 'keepassxc-cli') {

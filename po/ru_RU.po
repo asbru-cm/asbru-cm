@@ -1,0 +1,4339 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: asbru-cm 6.4.2\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-10 16:00+0400\n"
+"Last-Translator: gliff <gliff@localhost>\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid ""
+"\n"
+"\n"
+" * Welcome to %s version %s *\n"
+"\n"
+" - To create a New GROUP of Connections:\n"
+"\n"
+"   1- 'click' over 'My Connections' (to create it at root) or any other "
+"GROUP\n"
+"   2- 'click' on the most left icon over the connections tree (or right-"
+"click over selected GROUP)\n"
+"   3- Follow instructions\n"
+"\n"
+" - To create a New CONNECTION in a selected Group or at root:\n"
+"\n"
+"   1- Select the container group to create the new connection into (or 'My "
+"Connections' to create it at root)\n"
+"   2- 'click' on the second most left icon over the connections tree (or "
+"right-click over selected GROUP)\n"
+"   3- Follow instructions\n"
+"\n"
+" - For the latest news, check the project website (https://asbru-cm.net/).\n"
+"\n"
+msgstr ""
+"\n"
+"\n"
+" * Добро пожаловать в %s версии %s *\n"
+"\n"
+" - Чтобы создать новую ГРУППУ подключений:\n"
+"\n"
+"   1- «кликните» по «Мои подключения» (чтобы создать группу в корне) или по "
+"любой другой ГРУППЕ\n"
+"   2- «кликните» по самому левому значку над деревом подключений (или правой "
+"кнопкой мыши по выбранной ГРУППЕ)\n"
+"   3- Следуйте инструкциям\n"
+"\n"
+" - Чтобы создать новое ПОДКЛЮЧЕНИЕ в выбранной группе или в корне:\n"
+"\n"
+"   1- Выберите группу, в которой создать новое подключение (или «Мои "
+"подключения», чтобы создать его в корне)\n"
+"   2- «кликните» по второму слева значку над деревом подключений (или правой "
+"кнопкой мыши по выбранной ГРУППЕ)\n"
+"   3- Следуйте инструкциям\n"
+"\n"
+" - Самые свежие новости — на сайте проекта (https://asbru-cm.net/).\n"
+"\n"
+
+msgid ""
+"  (see <b>Host-key</b> and <b>Remote host key</b> on TAB '<i>Advanced</i>')"
+msgstr ""
+"  (см. <b>Host-key</b> и <b>Remote host key</b> на вкладке "
+"«<i>Дополнительно</i>»)"
+
+msgid "  Height "
+msgstr "  Высота "
+
+msgid "  Passphrase "
+msgstr "  Парольная фраза "
+
+msgid "  Password "
+msgstr "  Пароль "
+
+msgid " , <b>sudo</b> password "
+msgstr " , пароль <b>sudo</b> "
+
+msgid " - READ ONLY MODE"
+msgstr " — РЕЖИМ ТОЛЬКО ЧТЕНИЕ"
+
+msgid " <b>%s</b> command line options"
+msgstr " параметры командной строки <b>%s</b>"
+
+msgid " <b>Authentication</b> "
+msgstr " <b>Аутентификация</b> "
+
+msgid " <b>Configured Clusters</b> "
+msgstr " <b>Настроенные кластеры</b> "
+
+msgid " <b>Terminal Options</b>"
+msgstr " <b>Параметры терминала</b>"
+
+msgid " <b>Terminals in selected Cluster</b> "
+msgstr " <b>Терминалы выбранного кластера</b> "
+
+msgid " <b>Terminals in selected cluster</b> "
+msgstr " <b>Терминалы выбранного кластера</b> "
+
+msgid " Backspace binding  "
+msgstr " Действие клавиши Backspace  "
+
+msgid " Bold color like Text color  "
+msgstr " Жирный шрифт цветом текста  "
+
+msgid " Bottom"
+msgstr " Снизу"
+
+msgid " Character Encoding  "
+msgstr " Кодировка символов  "
+
+msgid " Clusters"
+msgstr " Кластеры"
+
+msgid " Configured Clusters"
+msgstr " Настроенные кластеры"
+
+msgid " Connection "
+msgstr " Подключение "
+
+msgid " Connection specific options"
+msgstr " Особые параметры подключения"
+
+msgid " Connections"
+msgstr " Подключения"
+
+msgid " Expect Cmd exec "
+msgstr " Выполнять команду Expect "
+
+msgid " Expect Cmd exec  "
+msgstr " Выполнение команд Expect  "
+
+msgid " Expect and Execute"
+msgstr " Expect и выполнение"
+
+msgid " Favourites"
+msgstr " Избранное"
+
+msgid " Files to save "
+msgstr " Файлов для сохранения "
+
+msgid " Files to save (0=infinite): "
+msgstr " Файлов для сохранения (0=без ограничений): "
+
+msgid " Height  "
+msgstr "  Высота "
+
+msgid " History"
+msgstr " История"
+
+msgid " Left"
+msgstr " Слева"
+
+msgid " Local commands list"
+msgstr " Список локальных команд"
+
+msgid " Manage Clusters"
+msgstr " Управление кластерами"
+
+msgid " Open NEW connection on  "
+msgstr " Открывать новое соединение в  "
+
+msgid " Open folder"
+msgstr " Открыть папку"
+
+msgid " Other Options  "
+msgstr " Прочие опции  "
+
+msgid " Password RegExp  "
+msgstr " Регулярное выражение пароля  "
+
+msgid " Port "
+msgstr " Порт "
+
+msgid " Post-connections execute"
+msgstr " Выполнение после подключения"
+
+msgid " Pre-connections execute"
+msgstr " Выполнение перед подключением"
+
+msgid " Prompt RegExp  "
+msgstr " Регулярное выражение приглашения  "
+
+msgid " Remote commands list"
+msgstr " Список удалённых команд"
+
+msgid " Right"
+msgstr " Справа"
+
+msgid " Right "
+msgstr " Справа "
+
+msgid " Script Editor "
+msgstr " Редактор скриптов "
+
+msgid " Select Word CHARS  "
+msgstr " Символы для выделения слова  "
+
+msgid " Terminal Emulation "
+msgstr " Эмуляция терминала "
+
+msgid " Terminal UI  "
+msgstr " Интерфейс терминала  "
+
+msgid " Time outs (seconds)  "
+msgstr " Таймауты (секунды)  "
+
+msgid " Top"
+msgstr " Сверху"
+
+msgid " Use these personal options  "
+msgstr " Использовать собственные настройки  "
+
+msgid " Use this Tab background color  "
+msgstr " Использовать этот цвет фона вкладки  "
+
+msgid " User defined Variables"
+msgstr " Пользовательские переменные"
+
+msgid " Username RegExp  "
+msgstr " Регулярное выражение имени пользователя  "
+
+msgid " Width  "
+msgstr "Ширина "
+
+msgid " millisecs for automated char sending"
+msgstr " мс перед отправкой символов"
+
+msgid " Ásbrú Script Help "
+msgstr " Справка по скриптам Ásbrú "
+
+msgid "%d days, %d hours, %d minutes, %d seconds"
+msgstr "%d дн., %d ч., %d мин., %d с."
+
+msgid "%s (v%s) : Scripts"
+msgstr "%s (v%s) : Скрипты"
+
+msgid "%s (v.%s) Choose a YAML file to Import"
+msgstr "%s (v.%s): выберите YAML-файл для импорта"
+
+msgid "%s (v.%s) Choose a text file to Import"
+msgstr "%s (v.%s) Выберите текстовый файл для импорта"
+
+msgid "%s (v.%s) Choose file to Export"
+msgstr "%s (v.%s): выберите файл для экспорта"
+
+msgid "'sudo' password for this user"
+msgstr "Пароль sudo для этого пользователя"
+
+msgid ""
+"* Ásbrú Scripts *\n"
+"\n"
+"- Take a look at Ásbrú example scripts to see how they work\n"
+"\n"
+"- Now, 'Import' or create your own brand 'New' scripts, and 'Execute' them!\n"
+"\n"
+"- You may also 'Import' scripts by Drag and Drop Perl '.pl' files to the "
+"scripts list on the left side of this window\n"
+"\n"
+"- Remember: only one script can be executed at a time, and while executing, "
+"connection will be user-unresponsive (non-interactive)\n"
+"\n"
+"Feel free to send me any Ásbrú Script you may find useful to the community!"
+msgstr ""
+"* Скрипты Ásbrú *\n"
+"\n"
+"- Посмотрите примеры скриптов Ásbrú, чтобы понять, как они работают\n"
+"\n"
+"- Теперь 'Импортируйте' или создавайте собственные 'Новые' скрипты и "
+"'Выполняйте' их!\n"
+"\n"
+"- Также можно 'Импортировать' скрипты, перетащив Perl-файлы (.pl) в список "
+"скриптов в левой части окна\n"
+"\n"
+"- Помните: одновременно выполняется только один скрипт, и во время "
+"выполнения соединение не отвечает пользователю (не интерактивно)\n"
+"\n"
+"Пришлите мне любой полезный для сообщества скрипт Ásbrú!"
+
+msgid "- <b>IP / port</b>: %s:%s"
+msgstr "- <b>IP / порт</b>: %s:%s"
+
+msgid "- <b>Local forwarding</b>: %s"
+msgstr "- <b>Локальный форвардинг</b>: %s"
+
+msgid "- <b>Method</b>: %s"
+msgstr "- <b>Метод</b>: %s"
+
+msgid "- <b>Name</b>: %s"
+msgstr "- <b>Имя</b>: %s"
+
+msgid "- <b>Remote forwarding</b>: %s"
+msgstr "- <b>Удалённый форвардинг</b>: %s"
+
+msgid "- <b>User</b>: %s"
+msgstr "- <b>Пользователь</b>: %s"
+
+msgid "- With %s active <b>Expects</b>"
+msgstr "- Активных <b>Expect</b>: %s"
+
+msgid "0 to keep all session logs"
+msgstr "0 — сохранять все журналы сессий"
+
+msgid "<b> Advanced Parameters</b>"
+msgstr "<b> Дополнительные параметры</b>"
+
+msgid "<b> Advanced</b>"
+msgstr "<b> Дополнительно</b>"
+
+msgid "<b> Behaviour</b>"
+msgstr "<b> Поведение</b>"
+
+msgid "<b> Connection Details</b>"
+msgstr "<b> Параметры подключения</b>"
+
+msgid "<b> Host</b>"
+msgstr "<b> Хост</b>"
+
+msgid "<b> Look and Feel</b>"
+msgstr "<b> Внешний вид</b>"
+
+msgid ""
+"<b>ATTENTION!!</b> You have dropped some group(s)\n"
+"Are you sure you want to start <b>ALL</b> of its child connections?"
+msgstr ""
+"<b>ВНИМАНИЕ!</b> Вы перетащили группу (или несколько)\n"
+"Запустить <b>ВСЕ</b> подключения внутри них?"
+
+msgid "<b>At exit</b>"
+msgstr "<b>При выходе</b>"
+
+msgid "<b>At start</b> "
+msgstr "<b>При запуске</b> "
+
+msgid "<b>Auto Clusters </b>"
+msgstr "<b>Автокластеры </b>"
+
+msgid ""
+"<b>Configuration has changed.</b>\n"
+"\n"
+"Save changes?"
+msgstr ""
+"<b>Конфигурация изменена.</b>\n"
+"\n"
+"Сохранить изменения?"
+
+msgid "<b>Connection</b>"
+msgstr "<b>Подключение</b>"
+
+msgid "<b>Creating new group</b>"
+msgstr "<b>Создание новой группы</b>"
+
+msgid "<b>Global Network Settings</b>"
+msgstr "<b>Глобальные сетевые параметры</b>"
+
+msgid "<b>Global common local commands list</b>"
+msgstr "<b>Общий список локальных команд</b>"
+
+msgid "<b>Global common remote commands list</b>"
+msgstr "<b>Общий список удалённых команд</b>"
+
+msgid "<b>Icons Theme (*)</b>"
+msgstr "<b>Тема значков (*)</b>"
+
+msgid ""
+"<b>Integration of a KeePass database file</b>\n"
+"<small>\n"
+"Ásbrú is using the command line interface of <a href=\"https://keepassxc."
+"org\">KeePassXC</a>\n"
+"to read any KeePass database file and use any entry to automate connection "
+"inside Ásbrú.</small>"
+msgstr ""
+"<b>Интеграция базы данных KeePass</b>\n"
+"<small>\n"
+"Ásbrú использует интерфейс командной строки <a href=\"https://keepassxc."
+"org\">KeePassXC</a>\n"
+"для чтения любой базы KeePass и подстановки записей при автоматизации "
+"подключений.</small>"
+
+msgid "<b>Keybindings</b>"
+msgstr "<b>Сочетания клавиш</b>"
+
+msgid "<b>Main Window Layout (*)</b>"
+msgstr "<b>Компоновка главного окна (*)</b>"
+
+msgid "<b>My Connections</b>"
+msgstr "<b>Мои подключения</b>"
+
+msgid "<b>Network Settings</b>"
+msgstr "<b>Сетевые настройки</b>"
+
+msgid "<b>Open NEW connections on</b>"
+msgstr "<b>Открывать новые подключения в</b>"
+
+msgid "<b>Renaming Group</b>"
+msgstr "<b>Переименование группы</b>"
+
+msgid "<b>SCREENSHOTS</b> "
+msgstr "<b>СКРИНШОТЫ</b>"
+
+msgid "<b>STATISTICS</b> "
+msgstr "<b>СТАТИСТИКА</b>"
+
+msgid "<b>Saved Clusters </b>"
+msgstr "<b>Сохранённые кластеры </b>"
+
+msgid "<b>Start on</b>"
+msgstr "<b>Запускать в</b>"
+
+msgid "<b>Tabs</b>"
+msgstr "<b>Вкладки</b>"
+
+msgid "<b>Terminal UI</b>"
+msgstr "<b>Интерфейс терминала</b>"
+
+msgid "<b>Timeouts (seconds)</b>"
+msgstr "<b>Тайм-ауты (секунды)</b>"
+
+msgid "<b>User defined Global Variables</b>"
+msgstr "<b>Пользовательские глобальные переменные</b>"
+
+msgid "<b>sudo</b> password prompt "
+msgstr "Приглашение пароля <b>sudo</b> "
+
+msgid "<i>(*) Requires restart to take effect</i>"
+msgstr "<i>(*) Требуется перезапуск, чтобы изменения вступили в силу</i>"
+
+msgid ""
+"<span color=\"#888888\"><i>if <b>unchecked</b>, there may be big delays to "
+"show right-click submenu</i></span>"
+msgstr ""
+"<span color=\"#888888\"><i>если <b>выключено</b>, контекстное меню по правой "
+"кнопке может открываться с заметной задержкой</i></span>"
+
+msgid ""
+"<span color=\"#888888\"><i>if checked, it may resolve some problems with "
+"<b>ENV</b>ironment varibles</i></span>"
+msgstr ""
+"<span color=\"#888888\"><i>если <b>включено</b>, может устранить некоторые "
+"проблемы с переменными окружения</i></span>"
+
+msgid ""
+"<span color=\"#888888\"><i>make Expect object show information on what's "
+"going on, in order to aid in debugging</i></span>"
+msgstr ""
+"<span color=\"#888888\"><i>объект Expect будет показывать, что происходит, — "
+"помогает при отладке</i></span>"
+
+msgid ""
+"<span color=\"#888888\"><i>which uses to be a <b>command prompt</b> expect "
+"command</i></span>"
+msgstr ""
+"<span color=\"#888888\"><i>обычно это expect-команда ожидания <b>приглашения "
+"командной строки</b></i></span>"
+
+msgid "ALL"
+msgstr "ВСЕ"
+
+msgid "API CALL"
+msgstr "Вызов API"
+
+msgid "About"
+msgstr "О программе"
+
+msgid "Adaptive"
+msgstr "Адаптивная"
+
+msgid ""
+"Add\n"
+"Screenshot"
+msgstr ""
+"Добавить\n"
+"скриншот"
+
+msgid "Add Connection"
+msgstr "Добавить подключение"
+
+msgid "Add Group"
+msgstr "Добавить группу"
+
+msgid "Add a new connection in the selected node"
+msgstr "Добавить новое подключение в выбранный узел"
+
+msgid "Add a new group in the selected node"
+msgstr "Добавить новую группу в выбранный узел"
+
+msgid "Add timestamp"
+msgstr "Добавлять метку времени"
+
+msgid ""
+"Add to\n"
+"Cluster"
+msgstr ""
+"Добавить в\n"
+"кластер"
+
+msgid "Add to/remove from favourites connections list"
+msgstr "Добавить в избранное / убрать из избранного"
+
+msgid "Advanced Options"
+msgstr "Дополнительные параметры"
+
+msgid "Advanced Options (<b>%d</b>)"
+msgstr "Дополнительные параметры (<b>%d</b>)"
+
+msgid "All connections"
+msgstr "Все подключения"
+
+msgid "Allow Remote Port Connect"
+msgstr "Разрешить Remote Port Connect"
+
+msgid "Allow more than one instance to run at the same time"
+msgstr "Разрешить одновременный запуск нескольких экземпляров"
+
+msgid ""
+"Allows you to send a Perl RegEx string to the connected terminal every given "
+"amount of seconds"
+msgstr ""
+"Позволяет отправлять Perl-регулярное выражение в подключённый терминал "
+"каждые заданные секунды"
+
+msgid "Always"
+msgstr "Всегда"
+
+msgid "Always show Tray icon"
+msgstr "Всегда показывать значок в трее"
+
+msgid "Append a \"Return/Intro\" at the end of the given string to be sent"
+msgstr "Добавлять «Enter» в конец отправляемой строки"
+
+msgid "Are you sure you want to <b>exit</b> %s ?"
+msgstr "Вы уверены, что хотите <b>выйти</b> из %s?"
+
+msgid ""
+"Are you sure you want to start <b>%1$d terminals from cluster '%2$s'</b> ?"
+msgstr "Запустить терминалы из кластера «%2$s» (<b>%1$d шт.</b>)?"
+
+msgid "As buttons  "
+msgstr "Как кнопки  "
+
+msgid "Ask to restore from Tray"
+msgstr "Спрашивать при восстановлении из трея"
+
+msgid "Audible Bell"
+msgstr "Звуковой сигнал"
+
+msgid "Auto hide main button bar (on terminal open)"
+msgstr "Автоматически скрывать панель кнопок (при открытии терминала)"
+
+msgid "Auto save Session logs"
+msgstr "Автосохранение журналов сессий"
+
+msgid "Auto save on exit"
+msgstr "Автосохранение при выходе"
+
+msgid "Auto saving ACTIVE"
+msgstr "АВТОСОХРАНЕНИЕ ВКЛ"
+
+msgid "Auto show/hide when entering/leaving connections list"
+msgstr "Показывать/скрывать при наведении на список подключений"
+
+msgid ""
+"Auto unsplit disconnected Terminals: unsplit disconnected terminal if "
+"already splitted"
+msgstr ""
+"Восстановление отключённых терминалов: отключённый терминал выходит из "
+"разбиения в отдельную вкладку/окно"
+
+msgid "Auto-accept or delete unknown or offending SSH keys"
+msgstr ""
+"Автоматически принимать или удалять неизвестные или изменённые ключи SSH"
+
+msgid "Automatically  append group name to title for new connections"
+msgstr "Автоматически добавлять имя группы в заголовок новых подключений"
+
+msgid "Automatically save every configuration change"
+msgstr "Автоматически сохранять каждое изменение конфигурации"
+
+msgid "BROADCAST"
+msgstr "широковещательный адрес"
+
+msgid "Back color"
+msgstr "Цвет фона"
+
+msgid "Back color:"
+msgstr "Цвет фона:"
+
+msgid "Background"
+msgstr "Фон"
+
+msgid "Backspace"
+msgstr "Backspace"
+
+msgid "Bind Address:"
+msgstr "Адрес привязки:"
+
+msgid "Bold Color"
+msgstr "Цвет жирного текста"
+
+msgid "Bold is"
+msgstr "Жирный — это"
+
+msgid "Bulk Edit connections..."
+msgstr "Массовое изменение подключений…"
+
+msgid "Bulk edit some values of selected connection's"
+msgstr "Массовое изменение значений выбранных подключений"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid ""
+"Cannot cut a protected folder:\n"
+"\n"
+"\t<b>%s</b>"
+msgstr ""
+"Нельзя вырезать защищённую папку:\n"
+"\n"
+"\t<b>%s</b>"
+
+msgid ""
+"Cannot cut from a protected folder:\n"
+"\n"
+"\t<b>%s</b>"
+msgstr ""
+"Нельзя вырезать из защищённой папки:\n"
+"\n"
+"\t<b>%s</b>"
+
+msgid ""
+"Cannot cut selection.\n"
+"\n"
+"There are <b>protected</b> nodes selected."
+msgstr ""
+"Нельзя вырезать выбранные узлы.\n"
+"\n"
+"Среди них есть <b>защищённые</b>."
+
+msgid ""
+"Cannot delete selection.\n"
+"\n"
+"There are <b>protected</b> nodes selected."
+msgstr ""
+"Нельзя удалить выбранные узлы.\n"
+"\n"
+"Среди них есть <b>защищённые</b>."
+
+msgid ""
+"Cannot duplicate into a protected folder:\n"
+"\n"
+"\t<b>%s</b>"
+msgstr ""
+"Нельзя продублировать в защищённую папку:\n"
+"\n"
+"\t<b>%s</b>"
+
+msgid "Cannot duplicate the root folder."
+msgstr "Нельзя продублировать корневую папку."
+
+msgid ""
+"Cannot paste into a protected folder:\n"
+"\n"
+"\t<b>%s</b>"
+msgstr ""
+"Нельзя вставить в защищённую папку:\n"
+"\n"
+"\t<b>%s</b>"
+
+msgid ""
+"Cannot rename selection:\n"
+"Selected node is <b>Protected</b>"
+msgstr ""
+"Нельзя переименовать выбранный узел:\n"
+"он <b>защищён</b>"
+
+msgid "Chain with '%s'"
+msgstr "Сцепить с '%s'"
+
+msgid "Change main window title with terminal title"
+msgstr "Менять заголовок главного окна на заголовок терминала"
+
+msgid "Change variable <b>%s</b>"
+msgstr "Изменить переменную <b>%s</b>"
+
+msgid "Character encoding"
+msgstr "Кодировка"
+
+msgid ""
+"Checking this may improve login speed on some systems, but may break "
+"compatibility with SSH agent, Seahorse, ..."
+msgstr ""
+"Может ускорить вход на некоторых системах, но способно нарушить "
+"совместимость с SSH-агентом, Seahorse и т. п."
+
+msgid "Choose a folder for saving log files"
+msgstr "Выберите папку для файлов журналов"
+
+msgid "Clear"
+msgstr "Очистить"
+
+msgid "Clone connection"
+msgstr "Клонировать подключение"
+
+msgid "Clone connections"
+msgstr "Клонировать подключения"
+
+msgid "Close  "
+msgstr "Закрыть  "
+
+msgid "Close <b>TABBED TERMINALS</b> Window ?"
+msgstr "Закрыть окно с <b>терминалами во вкладках</b>?"
+
+msgid ""
+"Close Terminal on disconnection: close container (TAB or Window) when "
+"connection is closed"
+msgstr ""
+"Закрывать терминал при обрыве: контейнер (вкладка или окно) закрывается "
+"вместе с подключением"
+
+msgid "Close Window"
+msgstr "Закрыть окно"
+
+msgid "Close all terminals and terminate the application"
+msgstr "Закрыть все терминалы и выйти из приложения"
+
+msgid "Cluster <b>%s</b> contains no elements"
+msgstr "В кластере <b>%s</b> нет ни одного элемента"
+
+msgid "Cluster Administration : %s (v%s)"
+msgstr "Администрирование кластеров : %s (v%s)"
+
+msgid "Cluster Management"
+msgstr "Управление кластерами"
+
+msgid "Clusters"
+msgstr "Кластеры"
+
+msgid "Collapse ALL (including sub-nodes)"
+msgstr "Свернуть ВСЁ (включая вложенные узлы)"
+
+msgid "Collapse all"
+msgstr "Свернуть всё"
+
+msgid "Color for "
+msgstr "Цвет для "
+
+msgid "Colors"
+msgstr "Цвета"
+
+msgid "Command prompt "
+msgstr "Командная строка "
+
+msgid "Confirm Chains selection / execution"
+msgstr "Подтверждать выбор/запуск цепочек"
+
+msgid "Confirm exit"
+msgstr "Подтверждать выход"
+
+msgid "Connect"
+msgstr "Подключить"
+
+msgid "Connected color"
+msgstr "Цвет подключённого"
+
+msgid "Connection"
+msgstr "Подключение"
+
+msgid "Connection History"
+msgstr "История подключений"
+
+msgid "Connection Tree"
+msgstr "Дерево подключений"
+
+msgid "Connection UUID: "
+msgstr "UUID подключения: "
+
+msgid "Connection group '%s'"
+msgstr "Группа '%s'"
+
+msgid ""
+"Connection is <b><span foreground=\"#04C100\">UNPROTECTED</span></b> against "
+"changes. You <b>can</b> save changes."
+msgstr ""
+"Подключение <b><span foreground=\"#04C100\">НЕ ЗАЩИЩЕНО</span></b> от "
+"изменений. Изменения <b>можно</b> сохранить."
+
+msgid ""
+"Connection is <b><span foreground=\"#E60023\">PROTECTED</span></b> against "
+"changes. You <b>can not</b> save changes."
+msgstr ""
+"Подключение <b><span foreground=\"#E60023\">ЗАЩИЩЕНО</span></b> от "
+"изменений. Сохранить изменения <b>нельзя</b>."
+
+msgid "Connection list"
+msgstr "Список подключений"
+
+msgid "Connection with '%s'"
+msgstr "Подключение '%s'"
+
+msgid ""
+"Connection(s) succesfully exported to:\n"
+"\n"
+"%s"
+msgstr ""
+"Подключения успешно экспортированы в:\n"
+"\n"
+"%s"
+
+msgid "Connection: %s"
+msgstr "Подключение: %s"
+
+msgid "Connections"
+msgstr "Подключения"
+
+msgid "Copy Password"
+msgstr "Скопировать пароль"
+
+msgid "Copy node"
+msgstr "Копировать узел"
+
+msgid "Copy nodes"
+msgstr "Копировать узлы"
+
+msgid "Create a new connection under '%s'"
+msgstr "Создать новое подключение в '%s'"
+
+msgid "Create a new group under '%s'"
+msgstr "Создать новую группу в '%s'"
+
+msgid "Create random SOCKS tunnel"
+msgstr "Создать случайный SOCKS-туннель"
+
+msgid "Cursor Shape:"
+msgstr "Форма курсора:"
+
+msgid "Cursor shape"
+msgstr "Форма курсора"
+
+msgid "Cut node"
+msgstr "Вырезать узел"
+
+msgid "Cut nodes"
+msgstr "Вырезать узлы"
+
+msgid "Default Global Options : %s (v%s)"
+msgstr "Глобальные настройки по умолчанию : %s (v%s)"
+
+msgid ""
+"Del from\n"
+"Cluster"
+msgstr ""
+"Удалить из\n"
+"кластера"
+
+msgid "Delete <b>%d</b> nodes and ALL of their contents?"
+msgstr "Удалить выбранные узлы (<b>%d</b>) и всё их содержимое?"
+
+msgid "Delete node <b>%s</b> and ALL of its contents?"
+msgstr "Удалить узел <b>%s</b> и всё его содержимое?"
+
+msgid "Delete the selected node(s)"
+msgstr "Удалить выбранный узел (узлы)"
+
+msgid "Delete..."
+msgstr "Удалить…"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Disconnected color"
+msgstr "Цвет отключённого"
+
+msgid "Do NOT execute remote command"
+msgstr "НЕ выполнять удалённую команду"
+
+msgid ""
+"Do not auto-login nor check for EXPECT.\n"
+"\n"
+"If left blank, the current user name will be used to login on the remote "
+"machine."
+msgstr ""
+"Не выполнять автоматический вход и не проверять EXPECT.\n"
+"\n"
+"Если поле пусто, для входа будет использовано имя текущего пользователя."
+
+msgid ""
+"Do not use -J option\n"
+"Connect to server and open a new local connection instead"
+msgstr ""
+"Не использовать опцию -J\n"
+"Подключиться к серверу и открыть новое локальное подключение"
+
+msgid "Do not use proxy"
+msgstr "Не использовать прокси"
+
+msgid "Do nothing  "
+msgstr "Ничего не делать  "
+
+msgid "Dynamic Socks Proxy"
+msgstr "Динамический SOCKS-прокси"
+
+msgid "Dynamic Socks Proxy (<b>%d</b>)"
+msgstr "Динамический SOCKS-прокси (<b>%d</b>)"
+
+msgid ""
+"ERROR: Could not export connection(s) to file <b>%s</b>:\n"
+"\n"
+"%s"
+msgstr ""
+"ОШИБКА: не удалось экспортировать подключения в файл <b>%s</b>:\n"
+"\n"
+"%s"
+
+msgid ""
+"ERROR: Could not import connection from file <b>%s</b>:\n"
+"\n"
+"%s"
+msgstr ""
+"ОШИБКА: не удалось импортировать подключения из файла <b>%s</b>:\n"
+"\n"
+"%s"
+
+msgid ""
+"ERROR: UUID <b>%s</b> does not exist in DDBB\n"
+"Not starting connection!"
+msgstr ""
+"ОШИБКА: UUID <b>%s</b> не найден в конфигурации\n"
+"Подключение не запускается!"
+
+msgid "ERROR: Wrong password!!"
+msgstr "ОШИБКА: неверный пароль!!"
+
+msgid "E_xecute"
+msgstr "_Выполнить"
+
+msgid "Edit Connection"
+msgstr "Изменение подключения"
+
+msgid "Edit Local Variables"
+msgstr "Изменить локальные переменные"
+
+msgid "Edit connection"
+msgstr "Изменить подключение"
+
+msgid "Edit connections"
+msgstr "Изменить подключения"
+
+msgid "Edit the currently selected node"
+msgstr "Редактировать выбранный узел"
+
+msgid "Edit this connection's data"
+msgstr "Изменить данные этого подключения"
+
+msgid "Editing '%s' : %s (v%s)"
+msgstr "Изменение '%s' : %s (v%s)"
+
+msgid "Enable overlay scrolling for connections tree"
+msgstr "Включить накладные полосы прокрутки для дерева подключений"
+
+msgid "Enter a NEW value or close to keep this value..."
+msgstr "Введите новое значение или закройте окно, чтобы сохранить текущее…"
+
+msgid "Enter a name for the <b>New Cluster</b>"
+msgstr "Введите имя <b>нового кластера</b>"
+
+msgid "Enter a name for the new group under '%s'"
+msgstr "Введите имя новой группы внутри «%s»"
+
+msgid "Enter a new name for group <b>%s</b>"
+msgstr "Введите новое имя группы <b>%s</b>"
+
+msgid "Enter current GUI Password to remove protection..."
+msgstr "Введите текущий пароль GUI, чтобы снять защиту..."
+
+msgid "Enter here the passphrase (if needed) for the given public key"
+msgstr "Введите парольную фразу (если требуется) для выбранного ключа"
+
+msgid "Escape Character:"
+msgstr "Символ escape:"
+
+msgid "Every (secs):"
+msgstr "Каждые (сек):"
+
+msgid ""
+"Every configuration change will be saved automatically.  You can disable "
+"this feature in Preferences > Main Options."
+msgstr ""
+"Каждое изменение конфигурации сохраняется автоматически. Отключить можно в "
+"«Настройки» -> «Основные параметры»."
+
+msgid ""
+"Example:\n"
+"\"Are you sure you want continue connecting (yes/no)? \"\n"
+"Separate in parenthesis both the \"yes\" and \"no\" answers, so that\n"
+"the first parenthesis refers to \"yes\" and second to \"no\""
+msgstr ""
+"Пример:\n"
+"\"Вы уверены, что хотите продолжить подключение (yes/no)? \"\n"
+"Заключите ответы \"yes\" и \"no\" в скобки: первая скобка — \"yes\", вторая "
+"— \"no\""
+
+msgid ""
+"Example:\n"
+"\"Press any key to continue\"\n"
+msgstr ""
+"Пример:\n"
+"\"Нажмите любую клавишу для продолжения\"\n"
+
+msgid ""
+"Example:\n"
+"\"WARNING: Offending key in /home/user/.ssh/known_hosts:57\"\n"
+"Separate in parenthesis both the \"filename\" and \"linenumber\" fields, so "
+"that\n"
+"the first parenthesis refers to \"filename\" and second to \"linenumber\""
+msgstr ""
+"Пример:\n"
+"\"WARNING: Offending key in /home/user/.ssh/known_hosts:57\"\n"
+"Заключите в скобки поля \"filename\" и \"linenumber\": первая скобка — имя "
+"файла, вторая — номер строки"
+
+msgid "Execute commands LOCALLY AFTER disconnection"
+msgstr "Выполнять команды ЛОКАЛЬНО после отключения"
+
+msgid "Execute commands LOCALLY BEFORE the connections is launched"
+msgstr "Выполнять команды ЛОКАЛЬНО перед запуском подключения"
+
+msgid "Execute in New Cluster..."
+msgstr "Выполнить в новом кластере…"
+
+msgid "Execute in existing Cluster"
+msgstr "Выполнить в существующем кластере"
+
+msgid "Execute local commands AFTER disconnected"
+msgstr "Выполнять локальные команды после отключения"
+
+msgid "Expand ALL (including sub-nodes)"
+msgstr "Развернуть ВСЁ (включая вложенные узлы)"
+
+msgid "Expand all"
+msgstr "Развернуть всё"
+
+msgid "Expect"
+msgstr "Expect"
+
+msgid "Expect DEBUG"
+msgstr "Отладка Expect"
+
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "Export %s connection(s)..."
+msgstr "Экспортировать подключения (%s)…"
+
+msgid "Export config..."
+msgstr "Экспортировать конфигурацию..."
+
+msgid "Export connection(s) to a YAML file"
+msgstr "Экспортировать подключения в файл YAML"
+
+msgid "External viewer"
+msgstr "Внешняя программа просмотра"
+
+msgid "Favourites"
+msgstr "Избранное"
+
+msgid "File <b>%s</b> does not look like a valid exported connection!"
+msgstr ""
+"Файл <b>%s</b> не похож на корректный экспортированный файл подключений!"
+
+msgid ""
+"File <b>%s</b> succesfully imported.\n"
+" now <b>restarting</b>!"
+msgstr ""
+"Файл <b>%s</b> успешно импортирован.\n"
+"<b>перезапускаюсь</b>..."
+
+msgid ""
+"File <b>%s</b> succesfully imported:\n"
+"<b>%d</b> element(s) added"
+msgstr ""
+"Файл <b>%s</b> успешно импортирован.\n"
+"Добавлено элементов: <b>%d</b>"
+
+msgid "Font"
+msgstr "Шрифт"
+
+msgid "Font for "
+msgstr "Шрифт для "
+
+msgid "Font:"
+msgstr "Шрифт:"
+
+msgid "Force split tabs to 50%"
+msgstr "Принудительно делить вкладки на 50%"
+
+msgid "Foreground"
+msgstr "Цвет текста"
+
+msgid "Forward Agent"
+msgstr "Проброс агента"
+
+msgid "Forward X"
+msgstr "Проброс X"
+
+msgid "GUI Password Protection"
+msgstr "Защита паролем GUI"
+
+msgid "GUI Unlock"
+msgstr "Разблокировка GUI"
+
+msgid "Get Command line"
+msgstr "Получить командную строку"
+
+msgid "Global Variables"
+msgstr "Глобальные переменные"
+
+msgid "Group"
+msgstr "группу"
+
+msgid "Group: %s"
+msgstr "Группа: %s"
+
+msgid "Help"
+msgstr "Справка"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "Hide Connections submenu"
+msgstr "Скрыть подменю «Подключения»"
+
+msgid "Hide connections list (on terminal open)"
+msgstr "Скрывать список подключений (при открытии терминала)"
+
+msgid "Hide on connection"
+msgstr "Скрывать при подключении"
+
+msgid "Hide to tray instead of closing"
+msgstr "Сворачивать в трей вместо закрытия"
+
+msgid "History"
+msgstr "История"
+
+msgid "Host "
+msgstr "Хост "
+
+msgid "Host name or IP address of the SOCKS proxy"
+msgstr "Имя хоста или IP-адрес SOCKS-прокси"
+
+msgid "Host name or IP address of the jump host"
+msgstr "Имя хоста или IP-адрес jump host"
+
+msgid "Host name or IP address of the jump server"
+msgstr "Имя хоста или IP-адрес промежуточного сервера"
+
+msgid "Host server user"
+msgstr "Пользователь промежуточного сервера"
+
+msgid "Host-key verification string "
+msgstr "Строка проверки ключа хоста "
+
+msgid "IP / Host"
+msgstr "IP / Хост"
+
+msgid "IP Protocol  "
+msgstr "IP-протокол  "
+
+msgid "IP Protocol:"
+msgstr "IP-протокол:"
+
+msgid "IP or Hostname of the machine to connect to"
+msgstr "IP-адрес или имя хоста для подключения"
+
+msgid "Iconified in 'systray'"
+msgstr "Свёрнуто в системный трей"
+
+msgid "Idle Only"
+msgstr "Только при простое"
+
+msgid ""
+"If checked, 'sudo' command will be prepended to the connection method, along "
+"with the \"-p <selected_prompt>\" command line option configured in "
+"\"Preferences -> Main Options -> Advanced\", and the also selected password "
+"will be used when that prompt is found"
+msgstr ""
+"Если включено, перед методом подключения добавляется команда sudo с опцией "
+"\"-p <приглашение>\" (см. «Настройки → Основные параметры → Дополнительно»); "
+"выбранный пароль будет подставлен при обнаружении приглашения"
+
+msgid "If checked, Terminals will be maximized on connect"
+msgstr ""
+"Если включено, терминалы будут разворачиваться на весь экран при подключении"
+
+msgid "If checked, a confirmation window will popup when chaining executions"
+msgstr "Если включено, при запуске цепочек будет показано окно подтверждения"
+
+msgid "If checked, always ask confirmation before quiting the application."
+msgstr ""
+"Если включено, перед выходом из приложения всегда запрашивать подтверждение."
+
+msgid ""
+"If checked, any configuration changes will be automatically saved before "
+"stopping the application.\n"
+"\n"
+"If you have the option \"Automatically save every configuration change\" "
+"checked, this option is not relevant."
+msgstr ""
+"Если включено, все изменения конфигурации сохранятся перед выходом.\n"
+"\n"
+"Если включено «Автоматически сохранять каждое изменение конфигурации», эта "
+"настройка ни на что не влияет."
+
+msgid ""
+"If checked, any disconnected terminal TAB/Window will be automatically closed"
+msgstr ""
+"Если включено, отключённые терминалы (вкладки/окна) закрываются автоматически"
+
+msgid ""
+"If checked, any disconnected terminal in a splitted window will be directly "
+"unsplitted to its own TAB/Window"
+msgstr ""
+"Если включено, отключённый терминал в разбитом окне сразу выйдет в отдельную "
+"вкладку/окно"
+
+msgid ""
+"If checked, first expect in the chain will be skipped (ie: skip any command "
+"prompt not matching the actual one)"
+msgstr ""
+"Если включено, первый expect в цепочке пропускается (то есть пропускаются "
+"приглашения, не совпадающие с текущим)"
+
+msgid ""
+"If checked, lots of debug info will be output on every terminal. It will "
+"also save a .yml (YAML) config faile is \"Save\" button is clicked. BEWARE!! "
+"This option will make appear plain text passwords!!"
+msgstr ""
+"Если включено, на каждом терминале выводится подробная отладочная "
+"информация; при нажатии «Сохранить» также записывается YAML-конфигурация. "
+"ВНИМАНИЕ: пароли окажутся в открытом виде!"
+
+msgid "If checked, main window title takes terminal title"
+msgstr "Если включено, заголовок главного окна повторяет заголовок терминала"
+
+msgid ""
+"If checked, reconnect this session when disconnection happens with exit "
+"status <> 0"
+msgstr ""
+"Если включено, сессия переподключается при обрыве с ненулевым кодом выхода"
+
+msgid ""
+"If checked, show port forwarding information in status bar when connected"
+msgstr ""
+"Если включено, показывать в строке состояния информацию о пробросе портов"
+
+msgid ""
+"If checked, the connections list will be hidden when a new terminal is "
+"open.  This can be useful to increase the space usable for the tabbed "
+"terminals."
+msgstr ""
+"Если включено, список подключений скрывается при открытии нового терминала — "
+"освобождается место для терминалов."
+
+msgid ""
+"If checked, the connections list will be shown/hidden when the mouse enters/"
+"leaves the connections list area."
+msgstr ""
+"Если включено, список подключений появляется/скрывается, когда указатель "
+"мыши входит в его область или покидает её."
+
+msgid ""
+"If checked, this option will hide the the button bar when on a terminal tab "
+"(increasing the vertical space usable for the terminal)"
+msgstr ""
+"Если включено, панель кнопок скрывается на вкладках терминалов, освобождая "
+"вертикальное пространство"
+
+msgid "If checked, this session will be executed upon startup"
+msgstr "Если включено, это подключение запускается при старте приложения"
+
+msgid ""
+"If checked, transparency is supported for any terminals and you can specify "
+"here the default transparency level.\n"
+"\n"
+"When checked for the first time, a restart of the application is required to "
+"take effect.\n"
+"\n"
+"If unchecked, transparency is not supported.\n"
+"\n"
+"If you don't use transparency, leave ths option unchecked as it will "
+"slightly improve rendering performances."
+msgstr ""
+"Если включено, прозрачность терминалов поддерживается; здесь задаётся "
+"уровень по умолчанию.\n"
+"\n"
+"При первом включении требуется перезапуск приложения.\n"
+"\n"
+"Если выключено — прозрачность не поддерживается.\n"
+"\n"
+"Если прозрачность не нужна, оставьте выключенным: это немного ускоряет "
+"отрисовку."
+
+msgid ""
+"If cheked, the resulting connectino command (eg: ssh -L 10123:"
+"localhost:10456 -l user1 10.10.10.1) will be surrounded with double quotes "
+"(\"), in order to provide some more compatibility to the \"Prepend "
+"command\"  (eg: gksudo requires the given command to be quoted)"
+msgstr ""
+"Если включено, итоговая команда подключения (например: ssh -L 10123:"
+"localhost:10456 -l user1 10.10.10.1) заключается в двойные кавычки (\"), что "
+"улучшает совместимость с «Добавить команду в начало» (например, gksudo "
+"требует команду в кавычках)"
+
+msgid ""
+"If enabled, the scrollbars are only added as traditional widgets when a "
+"mouse is present. Otherwise, they are overlayed on top of the content, as "
+"narrow indicators."
+msgstr ""
+"Если включено, полосы прокрутки отображаются как обычные элементы только при "
+"наличии мыши; иначе они накладываются на содержимое узкими индикаторами."
+
+msgid ""
+"If enabled, the title of the currently shown tree (Connections, History, "
+"Clusters, ...) will be shown.\n"
+"\n"
+"Otherwise, only the icon will be shown and save screen space."
+msgstr ""
+"Если включено, отображается название текущего дерева (Подключения, История, "
+"Кластеры...).\n"
+"\n"
+"Иначе показывается только значок — экономит место на экране."
+
+msgid ""
+"If positive, sets the length of the scrollback buffer used by the terminal.\n"
+"If 0, disables the scrollback buffer.\n"
+"If -1, means an \"infinitive scrollback\"."
+msgstr ""
+"Если больше нуля — длина буфера прокрутки терминала.\n"
+"0 — отключить буфер.\n"
+"-1 — бесконечный буфер."
+
+msgid ""
+"If selected, do not use any intermediate proxy or jump host to connect to "
+"the destination.\n"
+"                            \n"
+"For each connection, it is still possible to define a particular proxy or "
+"jump host.\n"
+msgstr ""
+"Если выбрано, не использовать промежуточные прокси и jump host для "
+"подключения к цели.\n"
+"\n"
+"Для каждого подключения всё равно можно задать собственный прокси или jump "
+"host.\n"
+
+msgid ""
+"If selected, ignore any settings defined in the Preferences > Network "
+"Settings and do not use any intermediate proxy or jump host to connect to "
+"the destination."
+msgstr ""
+"Если выбрано, игнорировать настройки «Настройки → Сетевые настройки» и не "
+"использовать промежуточные прокси или jump host."
+
+msgid ""
+"If selected, use a SOCKS proxy for all connections.\n"
+"\n"
+"SOCKS is an Internet protocol that exchanges network packets between a "
+"client and server through a proxy server.\n"
+"\n"
+"For all other types of connection, this setting will be ignored.\n"
+msgstr ""
+"Если выбрано, использовать SOCKS-прокси для всех подключений.\n"
+"\n"
+"SOCKS — интернет-протокол, передающий сетевые пакеты между клиентом и "
+"сервером через прокси.\n"
+"\n"
+"Для остальных типов подключения эта настройка игнорируется.\n"
+"\n"
+
+msgid ""
+"If selected, use a jump host for all SSH connections.\n"
+"\n"
+"Jump host is an alternative to SSH tunneling to access internal machines "
+"through gateway.\n"
+"\n"
+"For all other types of connection, this setting will be ignored.\n"
+msgstr ""
+"Если выбрано, использовать jump host для всех SSH-подключений.\n"
+"\n"
+"Jump host — альтернатива SSH-туннелированию для доступа к внутренним машинам "
+"через шлюз.\n"
+"\n"
+"Для остальных типов подключения эта настройка игнорируется.\n"
+"\n"
+
+msgid ""
+"If selected, use a jump host for this connection.\n"
+"\n"
+"An alternative to SSH tunneling to access internal machines through gateway."
+msgstr ""
+"Если выбрано, использовать jump host для этого подключения.\n"
+"\n"
+"Альтернатива SSH-туннелированию для доступа к внутренним машинам через шлюз."
+
+msgid ""
+"If selected, use settings defined in the Preferences > Network Settings."
+msgstr ""
+"Если выбрано, использовать настройки из «Настройки → Сетевые настройки»."
+
+msgid ""
+"If unchecked, every terminal will be opened by default in a separate window"
+msgstr ""
+"Если выключено, каждый терминал по умолчанию открывается в отдельном окне"
+
+msgid "Import"
+msgstr "Импорт"
+
+msgid "Import connection(s) from a file"
+msgstr "Импортировать подключения из файла"
+
+msgid "Import connection(s)..."
+msgstr "Импортировать подключения…"
+
+msgid "Import..."
+msgstr "Импорт..."
+
+msgid "In CLUSTER: %s"
+msgstr "В кластере: %s"
+
+msgid "In combo box  "
+msgstr "В выпадающем списке  "
+
+msgid "Info "
+msgstr "Информация"
+
+msgid "Info tab"
+msgstr "Вкладка информации"
+
+msgid "Initial Directory"
+msgstr "Начальный каталог"
+
+msgid "Insert your comments for this connection here ..."
+msgstr "Ваши комментарии к этому подключению ..."
+
+msgid "Install 'libgtk2-sourceview2-perl' to enjoy Syntax Highlight"
+msgstr "Установите 'libgtk2-sourceview2-perl' для подсветки синтаксиса"
+
+msgid "Internal viewer"
+msgstr "Встроенная программа просмотра"
+
+msgid "KeePass"
+msgstr "KeePass"
+
+msgid "KeePass Integration"
+msgstr "Интеграция KeePass"
+
+msgid "Keybindings"
+msgstr "Сочетания клавиш"
+
+msgid "Last connection:"
+msgstr "Последнее подключение:"
+
+msgid "Launch at startup"
+msgstr "Запускать при старте"
+
+msgid "Launch new local shell"
+msgstr "Запустить новую локальную оболочку"
+
+msgid "Local Commands"
+msgstr "Локальные команды"
+
+msgid "Local IP, "
+msgstr "Локальный IP, "
+
+msgid "Local Macros"
+msgstr "Локальные макросы"
+
+msgid "Local Port Forwarding"
+msgstr "Проброс локальных портов"
+
+msgid "Local Port Forwarding (<b>%d</b>)"
+msgstr "Проброс локальных портов (<b>%d</b>)"
+
+msgid "Local Port, "
+msgstr "Локальный порт, "
+
+msgid "Local Shell Options"
+msgstr "Параметры локальной оболочки"
+
+msgid "Local shell"
+msgstr "Терминал"
+
+msgid "Logfile name pattern: "
+msgstr "Шаблон имени файла журнала: "
+
+msgid ""
+"Logfile pattern:\n"
+"\n"
+"<UUID> -> UUID for this connection\n"
+"<SOCKS5_PORT> -> Socks5 tunnel port\n"
+"<TIMESTAMP> -> time since epoc\n"
+"<DATE_Y> -> Year(4 digits)\n"
+"<DATE_M> -> Month(2 digits)\n"
+"<DATE_D> -> Day(2 digits)\n"
+"<TIME_H> -> Hour (24h, 2 digits)\n"
+"<TIME_M> -> Minute(2 digits)\n"
+"<TIME_S> -> Seconds(2 digits)\n"
+"<NAME> -> Connection's name\n"
+"<TITLE> -> Connections's title\n"
+"<IP> -> IP/host for first jump\n"
+"<USER> -> Username for first jump\n"
+msgstr ""
+"Шаблон имени файла журнала:\n"
+"\n"
+"<UUID> — UUID этого подключения\n"
+"<SOCKS5_PORT> — порт туннеля Socks5\n"
+"<TIMESTAMP> — время в секундах с начала эпохи\n"
+"<DATE_Y> — год (4 цифры)\n"
+"<DATE_M> — месяц (2 цифры)\n"
+"<DATE_D> — день (2 цифры)\n"
+"<TIME_H> — час (24-часовой, 2 цифры)\n"
+"<TIME_M> — минуты (2 цифры)\n"
+"<TIME_S> — секунды (2 цифры)\n"
+"<NAME> — имя подключения\n"
+"<TITLE> — заголовок подключения\n"
+"<IP> — IP/хост первого jump\n"
+"<USER> — пользователь первого jump\n"
+"\n"
+
+msgid "Main Options"
+msgstr "Основные параметры"
+
+msgid "Manual"
+msgstr "Вручную"
+
+msgid "Maximized"
+msgstr "На весь экран"
+
+msgid "Method: "
+msgstr "Метод: "
+
+msgid "Mouse selection copies content to global clipboard"
+msgstr "Выделение мышью копирует текст в общий буфер обмена"
+
+msgid "NO DATA AVAILABLE"
+msgstr "НЕТ ДАННЫХ"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Network Settings"
+msgstr "Сетевые настройки"
+
+msgid "Never"
+msgstr "Никогда"
+
+msgid "Never  "
+msgstr "Никогда  "
+
+msgid "New data color"
+msgstr "Цвет новых данных"
+
+msgid "Next"
+msgstr "Вперёд"
+
+msgid "Open Folder"
+msgstr "Открыть папку"
+
+msgid "Open Online Help"
+msgstr "Открыть онлайн-справку"
+
+msgid "Open the Clusters Administration Console"
+msgstr "Открыть консоль управления кластерами"
+
+msgid ""
+"Open the Power Clusters Controller:\n"
+"execute commands in every clustered terminal from this single window"
+msgstr ""
+"Контроллер Power Clusters:\n"
+"выполняйте команды во всех терминалах кластера из одного окна"
+
+msgid "Open the Scripts Administration Console"
+msgstr "Открыть консоль управления скриптами"
+
+msgid "Open the general preferences control"
+msgstr "Открыть общие настройки"
+
+msgid "Options"
+msgstr "Параметры"
+
+msgid "PASSWORD prompt "
+msgstr "Приглашение PASSWORD "
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid ""
+"Password [un]lock GUI. In order to use this functionality, check the "
+"\"Protect with password\" field under \"Preferences\"->\"Main Options\""
+msgstr ""
+"Блокировка GUI паролем. Включается пунктом «Защитить паролем» в «Настройки» -"
+"> «Основные параметры»"
+
+msgid ""
+"Password for provided user name\n"
+"Use <<ASK_PASS>> to use ask user for password on every connection )"
+msgstr ""
+"Пароль для указанного имени пользователя\n"
+"Используйте <<ASK_PASS>>, чтобы запрашивать пароль при каждом подключении)"
+
+msgid "Paste node"
+msgstr "Вставить узел"
+
+msgid "Paste nodes"
+msgstr "Вставить узлы"
+
+msgid "Pick a BACKGROUND Color"
+msgstr "Выберите цвет фона"
+
+msgid "Pick a BOLD Color"
+msgstr "Выберите цвет жирного текста"
+
+msgid "Pick a FOREGROUND Color"
+msgstr "Выберите цвет текста"
+
+msgid "Pick a Font for the Connections Tree"
+msgstr "Выберите шрифт дерева подключений"
+
+msgid "Pick a Font for the Terminal"
+msgstr "Выберите шрифт терминала"
+
+msgid "Please, enter GUI Password..."
+msgstr "Введите пароль GUI..."
+
+msgid "Please, wait while file <b>%s</b> is being exported..."
+msgstr "Экспортирую файл <b>%s</b>, подождите..."
+
+msgid "Please, wait while file <b>%s</b> is being imported..."
+msgstr "Импортирую файл <b>%s</b>, подождите..."
+
+msgid "Port"
+msgstr "Порт"
+
+msgid ""
+"Port number to connect to.\n"
+"\n"
+"For some connection types that support it, port can be left empty or set to "
+"0.  In that case, no port will be explicitely specified and the default port "
+"will be used.  This can be useful if you have your SSH details defined in "
+"your ~/.ssh/config, as an example."
+msgstr ""
+"Номер порта для подключения.\n"
+"\n"
+"Для некоторых типов подключения порт можно оставить пустым или указать 0: "
+"тогда порт явно не задаётся и используется порт по умолчанию. Это удобно, "
+"например, если параметры SSH описаны в ~/.ssh/config."
+
+msgid "Post Exec"
+msgstr "После запуска"
+
+msgid "Postpend command "
+msgstr "Добавить команду в конец "
+
+msgid ""
+"Postpend this command after the string to be launched\n"
+"eg.: putting '| tc' in an SSH connection, results in executing:\n"
+"ssh -l user@10.10.10.10 | ct"
+msgstr ""
+"Добавить эту команду после запускаемой строки\n"
+"Например, «| tc» в SSH-подключении даст:\n"
+"ssh -l user@10.10.10.10 | ct"
+
+msgid "Pre Exec"
+msgstr "Перед запуском"
+
+msgid "Preferences"
+msgstr "Настройки"
+
+msgid "Prepend command "
+msgstr "Добавить команду в начало "
+
+msgid ""
+"Prepend this command before the string to be launched\n"
+"eg.: putting 'tsocks' in an SSH connection, results in executing:\n"
+"tsocks ssh -l user@10.10.10.10\n"
+"Or(manual): LD_PATH=/my/favourite/path\n"
+"Or(Global Variable): DISPLAY=<GV:DISPLAY>"
+msgstr ""
+"Добавить эту команду перед запускаемой строкой\n"
+"Например, «tsocks» в SSH-подключении даст:\n"
+"tsocks ssh -l user@10.10.10.10\n"
+"Или (вручную): LD_PATH=/my/favourite/path\n"
+"Или (глобальная переменная): DISPLAY=<GV:DISPLAY>"
+
+msgid "Press any key to continue "
+msgstr "Нажмите любую клавишу для продолжения "
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Private Key "
+msgstr "Приватный ключ "
+
+msgid "Private key file "
+msgstr "Файл приватного ключа "
+
+msgid "Private key file: "
+msgstr "Файл приватного ключа: "
+
+msgid "Programatically send string"
+msgstr "Отправить строку программно"
+
+msgid ""
+"Prompt to expect when using 'sudo' with connection, like in:\n"
+"sudo -p sudo_prompt_string ..."
+msgstr ""
+"Приглашение, которое ожидать при использовании sudo с подключением, "
+"например:\n"
+"sudo -p sudo_prompt_string ..."
+
+msgid ""
+"Protect or not this node, in order to avoid any changes (Edit, Delete, "
+"Rename, ...)"
+msgstr ""
+"Защита узла: запрещает любые изменения (редактирование, удаление, "
+"переименование и т.д.)"
+
+msgid "Protect with password"
+msgstr "Защитить паролем"
+
+msgid "Protected nodes (*)"
+msgstr "Защищённые узлы (*)"
+
+msgid "Proxy password"
+msgstr "Пароль прокси"
+
+msgid "Proxy user name"
+msgstr "Имя пользователя прокси"
+
+msgid "Pseudo jump server"
+msgstr "Псевдо-jump-сервер"
+
+msgid "Put Terminal TABS in Main Window (*)"
+msgstr "Вкладки терминалов в главном окне (*)"
+
+msgid "Quick Connect : %s (v%s)"
+msgstr "Быстрое подключение : %s (v%s)"
+
+msgid "Quick Connection"
+msgstr "Быстрое подключение"
+
+msgid "Quit"
+msgstr "Выход"
+
+msgid "READ ONLY INSTANCE"
+msgstr "РЕЖИМ ТОЛЬКО ЧТЕНИЕ"
+
+msgid "Reconnect on disconnection"
+msgstr "Переподключаться при обрыве"
+
+msgid "Remote Commands"
+msgstr "Удалённые команды"
+
+msgid "Remote IP"
+msgstr "Удалённый IP"
+
+msgid "Remote Macros"
+msgstr "Удалённые макросы"
+
+msgid "Remote Port Forwarding"
+msgstr "Проброс удалённых портов"
+
+msgid "Remote Port Forwarding (<b>%d</b>)"
+msgstr "Проброс удалённых портов (<b>%d</b>)"
+
+msgid "Remote host key changed "
+msgstr "Ключ удалённого хоста изменился "
+
+msgid "Remove CONTROL characters. "
+msgstr "Удалить управляющие символы. "
+
+msgid "Remove any selected private key"
+msgstr "Убрать выбранный приватный ключ"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Rename %s"
+msgstr "Переименовать %s"
+
+msgid "Rename the currently selected node"
+msgstr "Переименовать выбранный узел"
+
+msgid ""
+"Requires restarting every opened connection (closing and starting)\n"
+"Changes apply to next opened connections, not current"
+msgstr ""
+"Требуется перезапуск всех открытых подключений (закрыть и открыть заново)\n"
+"Изменения применятся к следующим подключениям, не к текущим"
+
+msgid ""
+"Reset\n"
+"Statistics"
+msgstr ""
+"Сбросить\n"
+"статистику"
+
+msgid "Reset to DEFAULT values"
+msgstr "Сбросить к значениям по умолчанию"
+
+msgid ""
+"Restart the timer each time the terminal is updated or focused, effectively "
+"preventing the string from being sent unless the terminal has been idle for "
+"the configured period."
+msgstr ""
+"Таймер перезапускается при каждом обновлении или получении фокуса "
+"терминалом, поэтому строка не отправится, пока терминал не простаивал "
+"заданное время."
+
+msgid "Run with <span foreground=\"red\"><b>sudo</b></span>"
+msgstr "Запускать через <span foreground=\"red\"><b>sudo</b></span>"
+
+msgid "SCREENSHOTS "
+msgstr "СКРИНШОТЫ"
+
+msgid "SCRIPT"
+msgstr "Скрипт"
+
+msgid "SELECTED"
+msgstr "ВЫБРАННЫЕ"
+
+msgid ""
+"SOCKS is an Internet protocol that exchanges network packets between a "
+"client and server through a proxy server."
+msgstr ""
+"SOCKS — интернет-протокол, передающий сетевые пакеты между клиентом и "
+"сервером через прокси."
+
+msgid "SOCKS proxy"
+msgstr "SOCKS-прокси"
+
+msgid "SSH Version "
+msgstr "Версия SSH "
+
+msgid "SSH Version:"
+msgstr "Версия SSH:"
+
+msgid "SSH private key to use to connect to the jump server"
+msgstr "Приватный ключ SSH для подключения к промежуточному серверу"
+
+msgid "STATISTICS "
+msgstr "СТАТИСТИКА"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Save current config"
+msgstr "Сохранить текущую конфигурацию"
+
+msgid "Save in"
+msgstr "Сохранить в"
+
+msgid "Save in "
+msgstr "Сохранить в "
+
+msgid ""
+"Save the latest configuration changes, see also the \"Automatically save "
+"every configuration change\" field under \"Preferences\"->\"Main Options\""
+msgstr ""
+"Сохранить последние изменения конфигурации. См. также «Автоматически "
+"сохранять каждое изменение конфигурации» в «Настройки» -> «Основные "
+"параметры»"
+
+msgid "Save your configuration"
+msgstr "Сохранить конфигурацию"
+
+msgid "Scripts"
+msgstr "Скрипты"
+
+msgid "Scripts Manager"
+msgstr "Менеджер скриптов"
+
+msgid "Scrollback lines"
+msgstr "Строк буфера прокрутки"
+
+msgid "Scrollback lines:"
+msgstr "Строк истории прокрутки:"
+
+msgid "Search KeePass database"
+msgstr "Поиск в базе KeePass"
+
+msgid "Select an OpenSSH Private Key"
+msgstr "Выберите приватный ключ OpenSSH"
+
+msgid "Select the fore/background color of Protected tree nodes"
+msgstr "Цвет текста/фона защищённых узлов дерева"
+
+msgid "Select-by-word characters "
+msgstr "Символы выделения по словам "
+
+msgid ""
+"Selected config file is a <b>FULL</b> backup.\n"
+"Importing it will result in all current data being <b>substituted</b> by the "
+"new one.\n"
+"<b>Plus, it REQUIRES restarting the application</b>.\n"
+"Replace current configuration?"
+msgstr ""
+"Выбранный файл — <b>полная</b> резервная копия.\n"
+"При импорте все текущие данные будут <b>заменены</b> новыми.\n"
+"<b>Кроме того, потребуется перезапуск приложения</b>.\n"
+"Заменить текущую конфигурацию?"
+
+msgid "Server-side UDP Port End: "
+msgstr "Конечный UDP-порт на сервере: "
+
+msgid "Server-side UDP Port Start: "
+msgstr "Начальный UDP-порт на сервере: "
+
+msgid "Set..."
+msgstr "Настроить..."
+
+msgid "Shell Binary"
+msgstr "Исполняемый файл оболочки"
+
+msgid "Shell Options"
+msgstr "Параметры оболочки"
+
+msgid "Show"
+msgstr "Показать"
+
+msgid "Show  lines in connections tree"
+msgstr "Показывать строк в дереве подключений"
+
+msgid "Show GLOBAL commands in terminals"
+msgstr "Показывать глобальные команды в терминалах"
+
+msgid "Show Keybindings"
+msgstr "Показать горячие клавиши"
+
+msgid "Show MACROS: "
+msgstr "Показывать МАКРОСЫ: "
+
+msgid "Show _hidden files"
+msgstr "Показывать _скрытые файлы"
+
+msgid "Show connections on (*) "
+msgstr "Показывать подключения (*) "
+
+msgid "Show connections tooltips"
+msgstr "Показывать подсказки подключений"
+
+msgid "Show favourites connections on Unity's Launcher  right-click menu"
+msgstr "Показывать избранные подключения в меню правого клика на значке Unity"
+
+msgid "Show ordered by  "
+msgstr "Сортировать по  "
+
+msgid "Show port forwarding information in status bar"
+msgstr "Показывать проброс портов в строке состояния"
+
+msgid "Show screenshots"
+msgstr "Показывать снимки экрана"
+
+msgid "Show statistics"
+msgstr "Показывать статистику"
+
+msgid "Show status bar on every terminal"
+msgstr "Показывать строку состояния в каждом терминале"
+
+msgid "Show the *so needed* \"About\" dialog"
+msgstr "Показать такой нужный диалог \"О программе\""
+
+msgid "Show tree titles"
+msgstr "Показывать названия деревьев"
+
+msgid "Show/Hide connections tree panel"
+msgstr "Показать/скрыть панель дерева подключений"
+
+msgid "Show/hide password"
+msgstr "Показать/скрыть пароль"
+
+msgid "Size in Pixels"
+msgstr "Размер в пикселях"
+
+msgid "Skip first Chain expect"
+msgstr "Пропускать первый expect цепочки"
+
+msgid "Start"
+msgstr "Запустить"
+
+msgid "Start Group"
+msgstr "Запустить группу"
+
+msgid "Start Terminals maximized: maximize either TABBED or OWN window"
+msgstr ""
+"Запускать терминалы на весь экран: разворачивать и вкладку, и отдельное окно"
+
+msgid "Start a new connection, without saving it"
+msgstr "Создать новое подключение без сохранения"
+
+msgid "Start a shell upon startup"
+msgstr "Запускать оболочку при старте"
+
+msgid "Start all connections of this group"
+msgstr "Запустить все подключения этой группы"
+
+msgid "Start at session startup"
+msgstr "Запускать при старте сессии"
+
+msgid "Start interactive search for connections"
+msgstr "Запустить интерактивный поиск подключений"
+
+msgid "Start next script when connection is launched "
+msgstr "Запускать следующий скрипт при запуске подключения "
+
+msgid "Start selected terminals/groups"
+msgstr "Запустить выбранные терминалы/группы"
+
+msgid "Start the \"Wake On LAN\" utility window"
+msgstr "Открыть окно утилиты \"Wake On LAN\""
+
+msgid "Starting <b><big>%d</big></b> terminals..."
+msgstr "Запуск терминалов: <b><big>%d</big></b>..."
+
+msgid "Surround connection command with quotes"
+msgstr "Заключать команду подключения в кавычки"
+
+msgid "TAB / Window Title: "
+msgstr "Заголовок вкладки/окна: "
+
+msgid "TAB/Window title to use with this connection"
+msgstr "Заголовок вкладки/окна для этого подключения"
+
+msgid "Tabs"
+msgstr "Вкладки"
+
+msgid "Tabs position"
+msgstr "Расположение вкладок"
+
+msgid "Terminal Options"
+msgstr "Опции терминала"
+
+msgid "Terminals Tabbed Window : %s (v%s)"
+msgstr "Окно терминалов с вкладками : %s (v%s)"
+
+msgid "Text color"
+msgstr "Цвет текста"
+
+msgid "Text color:"
+msgstr "Цвет текста:"
+
+msgid ""
+"The SSH private key to use.  If must be a valid existing file.\n"
+"\n"
+"If not specified or invalid, the default SSH private key of your system will "
+"be used.  Typically ~/.ssh/id_rsa."
+msgstr ""
+"Приватный ключ SSH.\n"
+"Должен быть существующим корректным файлом.\n"
+"\n"
+"Если не указан или некорректен, будет использован системный ключ по "
+"умолчанию — обычно ~/.ssh/id_rsa."
+
+msgid ""
+"The screenshot's file name will be appended at the end of the given command"
+msgstr "Имя файла снимка экрана добавляется в конец указанной команды"
+
+msgid ""
+"The user to log in as on the remote machine.\n"
+"\n"
+"Can be left blank to use the currenlty connected user name."
+msgstr ""
+"Пользователь для входа на удалённую машину.\n"
+"\n"
+"Можно оставить пустым — будет использовано имя текущего пользователя."
+
+msgid ""
+"This options allows you (if unchecked) to prevent the Connections submenu "
+"from appearing when right-click on any terminal. That will speed up showing "
+"the right-click submenu"
+msgstr ""
+"Если выключено, подменю «Подключения» не показывается по правому клику на "
+"терминале — контекстное меню открывается быстрее"
+
+msgid "Time to connect "
+msgstr "Время подключения "
+
+msgid "Toggle Protected state"
+msgstr "Переключить защиту узла"
+
+msgid "Total connections established:"
+msgstr "Всего подключений:"
+
+msgid "Total contained nodes:"
+msgstr "Узлов в группе:"
+
+msgid "Total groups:"
+msgstr "Всего групп:"
+
+msgid "Total nodes:"
+msgstr "Всего узлов:"
+
+msgid "Total sub-groups:"
+msgstr "Вложенных групп:"
+
+msgid "Total time connected:"
+msgstr "Общее время подключения:"
+
+msgid "Transparency (*)"
+msgstr "Прозрачность (*)"
+
+msgid "Transparency:"
+msgstr "Прозрачность:"
+
+msgid "USERNAME prompt "
+msgstr "Приглашение USERNAME "
+
+msgid "Unprotected nodes (*)"
+msgstr "Незащищённые узлы (*)"
+
+msgid "Use <GV:variable name> anywhere to refer to the given value"
+msgstr ""
+"Используйте <GV:имя переменной> в любом месте, чтобы подставить её значение"
+
+msgid "Use <i>autossh</i>"
+msgstr "Использовать <i>autossh</i>"
+
+msgid "Use Black & White tray icon (*) "
+msgstr "Использовать чёрно-белый значок в трее (*) "
+
+msgid "Use Compression"
+msgstr "Использовать сжатие"
+
+msgid "Use Jump Server"
+msgstr "Использовать промежуточный сервер"
+
+msgid "Use a Jump Host"
+msgstr "Использовать jump host"
+
+msgid "Use a SOCKS proxy"
+msgstr "Использовать SOCKS-прокси"
+
+msgid "Use a direct connection"
+msgstr "Прямое подключение"
+
+msgid "Use a user name and a password to authenticate to the target server."
+msgstr "Аутентификация на целевом сервере по имени пользователя и паролю."
+
+msgid "Use abreviatures (-L, -R, -D)"
+msgstr "Использовать сокращения (-L, -R, -D)"
+
+msgid "Use an SSH private to authenticate on the target server."
+msgstr "Приватный ключ SSH для аутентификации на целевом сервере."
+
+msgid ""
+"Use full names (Local Forwarding, Remote Forwarding, Dynamic Forwarding)"
+msgstr ""
+"Использовать полные названия (Local Forwarding, Remote Forwarding, Dynamic "
+"Forwarding)"
+
+msgid "Use global proxy options"
+msgstr "Использовать глобальные параметры прокси"
+
+msgid "Use login shell to start connections"
+msgstr "Использовать login shell для запуска подключений"
+
+msgid ""
+"Use selected auth method exclusively (no fallback nor \"Advanced Options\" "
+"auth bypass)"
+msgstr ""
+"Использовать только выбранный метод аутентификации (без отката и обхода "
+"через «Дополнительные параметры»)"
+
+msgid "User"
+msgstr "Пользователь"
+
+msgid "User "
+msgstr "Пользователь "
+
+msgid "User / Password "
+msgstr "Пользователь / Пароль "
+
+msgid "User Variables"
+msgstr "Пользовательские переменные"
+
+msgid "Username to use for connecting"
+msgstr "Имя пользователя для подключения"
+
+msgid "Wait "
+msgstr "Ждать "
+
+msgid "Wake On LAN..."
+msgstr "Пробуждение по сети (WOL)…"
+
+msgid "Wake On Lan"
+msgstr "Пробуждение по сети"
+
+msgid ""
+"Wake On Lan 'Magic Packet'\n"
+"CORRECTLY sent to %s\n"
+"(MAC: %s)"
+msgstr ""
+"Wake On Lan 'Magic Packet'\n"
+"УСПЕШНО отправлено на %s\n"
+"(MAC: %s)"
+
+msgid "When closing last TAB "
+msgstr "При закрытии последней вкладки "
+
+msgid "When opening screenshots, use "
+msgstr "При открытии снимков использовать "
+
+msgid "Width "
+msgstr "Ширина "
+
+msgid "Window"
+msgstr "Окно"
+
+msgid "Windows"
+msgstr "Окно"
+
+msgid "With <RETURN> "
+msgstr "С <RETURN> "
+
+msgid "With last size"
+msgstr "С последним размером"
+
+msgid "YAML Files"
+msgstr "Файлы YAML"
+
+msgid "_Close without saving"
+msgstr "_Закрыть без сохранения"
+
+msgid "_Reset to DEFAULT values"
+msgstr "С_бросить к значениям по умолчанию"
+
+msgid "_Save"
+msgstr "_Сохранить"
+
+msgid "_Save and Close"
+msgstr "_Сохранить и закрыть"
+
+msgid "also bright"
+msgstr "также яркий"
+
+msgid "encoding description"
+msgstr "описание кодировки"
+
+msgid "not just primary clipboard"
+msgstr "а не только первичный буфер обмена"
+
+msgid "same as text"
+msgstr "как у текста"
+
+msgid ""
+"Ásbrú Scripts. You may Drag 'n Drop Perl (.pl) files here to import them."
+msgstr "Скрипты Ásbrú. Перетащите сюда Perl-файлы (.pl) для импорта."
+
+msgid "<b>Enter the following data and press 'OK' to send Magic Packet:</b>"
+msgstr "<b>Введите следующие данные и нажмите «OK» для отправки Magic Packet:</b>"
+
+msgid "MAC Address: "
+msgstr "MAC-адрес: "
+
+msgid "Port Number: "
+msgstr "Номер порта: "
+
+msgid "Send to broadcast"
+msgstr "Отправить широковещательным запросом"
+
+msgid "No IP/hostname to test reachability"
+msgstr "Нет IP или имени хоста для проверки доступности"
+
+msgid "Host: "
+msgstr "Хост: "
+
+msgid "Wake On LAN"
+msgstr "Пробуждение по сети"
+
+msgid "-(1|2|any) : Use SSH v1, v2 or any  of them"
+msgstr "-(1|2|any) : Использовать SSH v1, v2 или любой из них"
+
+msgid "-(4|6) : Uses IPv4, IPv6 or no specification (ip based)"
+msgstr "-(4|6) : Использовать IPv4, IPv6 или без указания (в зависимости от IP)"
+
+msgid "-(X|x) : Forwards or not the X"
+msgstr "-(X|x) : Включить или выключить проброс X"
+
+msgid "[-C] : Use or not compression"
+msgstr "[-C] : Использовать или нет сжатие"
+
+msgid "[-g] : Allow or not Remote Port Connections"
+msgstr "[-g] : Разрешать или нет подключения к удалённым портам"
+
+msgid "[-A] : Forward or not the SSH authentication agent"
+msgstr "[-A] : Пробрасывать или нет SSH-агент аутентификации"
+
+msgid "[-N]: Do NOT execute a remote command.  This is useful for just forwarding ports (protocol version 2 only)"
+msgstr "[-N]: НЕ выполнять удалённую команду. Полезно, когда нужен только проброс портов (только протокол версии 2)"
+
+msgid "Creates a SOCKS tunnel on a random port at connection startup.  Variable SOCKS5_PORT will contain the random port.  You can use it to start local commands and launch any other programs."
+msgstr "Создаёт SOCKS-туннель на случайном порту при установке соединения. Переменная SOCKS5_PORT получит этот порт — её можно использовать в локальных командах и для запуска других программ."
+
+msgid "Leave blank to bind to any interface"
+msgstr "Оставьте пустым, чтобы привязать к любому интерфейсу"
+
+msgid "-(4|6) : Uses IPv4, IPv6 or any of them"
+msgstr "-(4|6) : Использовать IPv4, IPv6 или любой из них"
+
+msgid "[-b ip] : Bind outgoing connection to given ip (leave blank to bind to any interface)"
+msgstr "[-b ip] : Привязать исходящее соединение к указанному IP (оставьте пустым для привязки к любому интерфейсу)"
+
+msgid "[-e [escape_character]] : Use given string (or an empty one to disable) as \"Escape Character\""
+msgstr "[-e [escape_character]] : Использовать указанную строку (или пустую, чтобы отключить) как «Escape-символ»"
+
+msgid "[-(a|n)] : Controls use of speculative local echo (defaults to \"adaptive\")"
+msgstr "[-(a|n)] : Управлять упреждающим локальным эхом (по умолчанию «адаптивно»)"
+
+msgid "-(1|any) : Use SSH v1 or let negotiate any of them"
+msgstr "-(1|any) : Использовать SSH v1 или оставить согласование версии"
+
+msgid "No option to configure here."
+msgstr "Здесь нет параметров для настройки."
+
+msgid "Passive mode data transfers"
+msgstr "Пассивный режим передачи данных"
+
+msgid "Turn off interactive prompt for multiple file transfers"
+msgstr "Отключить подтверждения при множественной передаче файлов"
+
+msgid "[-i] : Turns off interactive prompting during multiple file transfers"
+msgstr "[-i] : Отключает запросы подтверждения при множественной передаче файлов"
+
+msgid "Verbose connection"
+msgstr "Подробный вывод соединения"
+
+msgid "[-model (3278|3279)-(2|3|4|5)] : Selects a display model(3278 BW , 3279 Colour, with different number of rows and columns"
+msgstr "[-model (3278|3279)-(2|3|4|5)] : Выбрать модель дисплея (3278 ч/б, 3279 цветной, с разным числом строк и столбцов)"
+
+msgid "Do not prepend any character [P|S|N|L] to the host. That is, do a standard connection."
+msgstr "Не добавлять к имени хоста префикс [P|S|N|L]. Обычное прямое соединение."
+
+msgid "[P:] : causes the connection to go through the telnet-passthru service rather than directly to the host."
+msgstr "[P:] : соединение идёт через службу telnet-passthru, а не напрямую к хосту."
+
+msgid "[S:] : Removes the \"extended data stream\" option reported to the host."
+msgstr "[S:] : не сообщать хосту опцию «extended data stream»."
+
+msgid "[N:] : Turns off TN3270E support for the session."
+msgstr "[N:] : отключить поддержку TN3270E для сессии."
+
+msgid "[L:] : Causes c3270 to first create an SSL tunnel to the host, and then create a TN3270 session inside the tunnel."
+msgstr "[L:] : c3270 сначала создаст SSL-туннель к хосту, а уже внутри него — сессию TN3270."
+
+msgid "[-allbold] : Forces all characters to be displayed in bold."
+msgstr "[-allbold] : отображать все символы жирным."
+
+msgid "[-cbreak] : Causes c3270 to operate in cbreak mode, instead of raw mode."
+msgstr "[-cbreak] : работа c3270 в режиме cbreak вместо raw."
+
+msgid "[-noprompt] : Disables command-prompt mode."
+msgstr "[-noprompt] : отключить режим командной строки."
+
+msgid "[-mono] : Prevents c3270 from using color, ignoring any color capabilities reported by the terminal."
+msgstr "[-mono] : запретить c3270 использовать цвет, игнорируя цветовые возможности терминала."
+
+msgid "[-charset <name>] : Specifies an EBCDIC host character set."
+msgstr "[-charset <name>] : указать набор символов EBCDIC хоста."
+
+msgid "[-im <method>] : Specifies the name of the input method to use for multi-byte input."
+msgstr "[-im <method>] : указать метод ввода для многобайтовых символов."
+
+msgid "[-keymap <name>] : Specifies a keyboard map to be found in the resource c3270.keymap.name or the file name."
+msgstr "[-keymap <name>] : указать раскладку клавиатуры — в ресурсе c3270.keymap.name или по имени файла."
+
+msgid "[-printerlu <luname>] : Causes c3270 to automatically start a pr3287 printer session."
+msgstr "[-printerlu <luname>] : c3270 автоматически запустит сессию принтера pr3287."
+
+msgid "[-tn <name>] : Specifies  the terminal name to be transmitted over the telnet connection.  The default name is IBM-model_name-E."
+msgstr "[-tn <name>] : имя терминала, передаваемое через telnet-соединение. По умолчанию — IBM-model_name-E."
+
+msgid "[-t] : Allow cd/open into non-WebDAV enabled collection; use if the server or proxy server has WebDAV compliance problems."
+msgstr "[-t] : разрешить cd/open в коллекции без поддержки WebDAV; для серверов и прокси с проблемами совместимости WebDAV."
+
+msgid "[-p] : Use passive mode for data transfers"
+msgstr "[-p] : использовать пассивный режим передачи данных"
+
+msgid "[-v] : Show all responses from the remote server, as well as report on data transfer statistics"
+msgstr "[-v] : показывать все ответы удалённого сервера и статистику передачи данных"
+
+msgid "-(4|5) : Use RDP v4 or v5 (default)"
+msgstr "-(4|5) : использовать RDP v4 или v5 (по умолчанию)"
+
+msgid "[-a] : Sets the colour depth for the connection (8, 15, 16, 24 or 32)"
+msgstr "[-a] : задать глубину цвета соединения (8, 15, 16, 24 или 32)"
+
+msgid "[-0] : Attach to console of server (requires Windows Server 2003 or newer)"
+msgstr "[-0] : подключаться к консоли сервера (требуется Windows Server 2003 или новее)"
+
+msgid "[-P] : Enable caching of bitmaps to disk (persistent bitmap caching)"
+msgstr "[-P] : включить кэширование растровых изображений на диск (persistent bitmap caching)"
+
+msgid "[-z] : Enable compression of the RDP datastream"
+msgstr "[-z] : включить сжатие RDP-потока данных"
+
+msgid "[-r scard] : Enable SmartCard usage"
+msgstr "[-r scard] : включить использование смарт-карт"
+
+msgid "[-r clipboard:PRIMARYCLIPBOARD] : Enable clipboard forwarding"
+msgstr "[-r clipboard:PRIMARYCLIPBOARD] : включить проброс буфера обмена"
+
+msgid "[-A] : Enable SeamlessRDP"
+msgstr "[-A] : включить SeamlessRDP"
+
+msgid "[-g] : Amount of screen to use"
+msgstr "[-g] : какую часть экрана использовать"
+
+msgid "[-f] : Enable fullscreen mode (toggled at any time using Ctrl-Alt-Enter)"
+msgstr "[-f] : полноэкранный режим (переключается в любой момент клавишами Ctrl-Alt-Enter)"
+
+msgid "[-g WIDTHxHEIGHT] : Define a fixed WIDTH x HEIGHT geometry window"
+msgstr "[-g ШИРИНАxВЫСОТА] : задать фиксированный размер окна (ширина x высота)"
+
+msgid "[-l|--line] : Line to use to connect. Ex: /dev/ttyUSB0"
+msgstr "[-l|--line] : линия подключения. Например: /dev/ttyUSB0"
+
+msgid "[-s|--speed] : Speed to use to connect. Ex: 9660"
+msgstr "[-s|--speed] : скорость подключения. Например: 9660"
+
+msgid "[-p|--port] : Port to connect"
+msgstr "[-p|--port] : порт подключения"
+
+msgid "-(e|o|none) : Use 'even', 'odd' or 'no' parity"
+msgstr "-(e|o|none) : чётность — 'even' (чётная), 'odd' (нечётная) или 'none' (без проверки)"
+
+msgid "[-h] : Echo characters locally (half-duplex mode)"
+msgstr "[-h] : локальное отображение вводимых символов (полудуплексный режим)"
+
+msgid "[--nostop] : Turn off XON/XOFF handling (it is on by default)"
+msgstr "[--nostop] : отключить обработку XON/XOFF (по умолчанию включена)"
+
+msgid "[-K] : keep window manager key bindings"
+msgstr "[-K] : не перехватывать сочетания клавиш оконного менеджера"
+
+msgid "[-s 'startupshell command'] : start given startupshell/command instead of explorer"
+msgstr "[-s 'startupshell command'] : запуск указанной оболочки/команды вместо explorer"
+
+msgid "Insert other options not implemented in Asbru (launch 'rdesktop --help' to see them all)"
+msgstr "Другие опции, не реализованные в Ásbrú (запустите 'rdesktop --help', чтобы увидеть все)"
+
+msgid "[-k] : Keyboard layout"
+msgstr "[-k] : Раскладка клавиатуры"
+
+msgid "[-fullscreen] : Fullscreen window"
+msgstr "[-fullscreen] : Полноэкранное окно"
+
+msgid "[-listen] : Listen for incoming connections"
+msgstr "[-listen] : Ожидать входящих подключений"
+
+msgid "[-viewonly] : View only mode"
+msgstr "[-viewonly] : Режим «только просмотр»"
+
+msgid "[-r] : Don't allow changing of logging status, suspending of remote-tty or setting of line options"
+msgstr "[-r] : Запретить изменение статуса журналирования, приостановку remote-tty и настройку параметров линии"
+
+msgid "[-7] : Set 7bit connection mode"
+msgstr "[-7] : 7-битный режим соединения"
+
+msgid "[-o \"ssh_option=value\"]"
+msgstr "[-o \"параметр_ssh=значение\"]"
+
+msgid "[-g] : Percentage of the whole screen to use"
+msgstr "[-g] : Доля экрана для использования"
+
+msgid "Set restricted mode"
+msgstr "Включить ограниченный режим"
+
+msgid "Set 7bit mode"
+msgstr "7-битный режим"
+
+msgid "Fullscreen"
+msgstr "Полноэкранный режим"
+
+msgid "Embed in TAB"
+msgstr "Встроить во вкладку"
+
+msgid "Embed in TAB(*)"
+msgstr "Встроить во вкладку (*)"
+
+msgid "Width x Height:"
+msgstr "Ширина x Высота:"
+
+msgid "Screen percentage:"
+msgstr "Процент экрана:"
+
+msgid "Natural Size"
+msgstr "Исходный размер"
+
+msgid "Listen"
+msgstr "Ожидать подключения"
+
+msgid "View Only"
+msgstr "Только просмотр"
+
+msgid "Compression level (1: min, 10: max) :"
+msgstr "Уровень сжатия (1: мин, 10: макс) :"
+
+msgid "Picture quality (1: min, 10: max) :"
+msgstr "Качество изображения (1: мин, 10: макс) :"
+
+msgid "Picture quality :"
+msgstr "Качество изображения :"
+
+msgid "Colour depth (bpp):"
+msgstr "Глубина цвета (bpp):"
+
+msgid "VNC configuration"
+msgstr "Конфигурация VNC"
+
+msgid "TigerVNC configuration"
+msgstr "Конфигурация TigerVNC"
+
+msgid "RealVNC configuration"
+msgstr "Конфигурация RealVNC"
+
+msgid "Standard"
+msgstr "Стандартный"
+
+msgid "NO Extended Data Stream"
+msgstr "Без расширенного потока данных"
+
+msgid "NO TN3270E support"
+msgstr "Без поддержки TN3270E"
+
+msgid "Use SSL Tunnel"
+msgstr "Использовать SSL-туннель"
+
+msgid "ALL characters in bold"
+msgstr "Все символы жирным"
+
+msgid "Use cbreak mode"
+msgstr "Режим cbreak"
+
+msgid "Disable command-prompt mode"
+msgstr "Отключить режим командной строки"
+
+msgid "Force Monochrome"
+msgstr "Только монохром"
+
+msgid "Tolerant mode"
+msgstr "Терпимый режим"
+
+msgid "Half Duplex"
+msgstr "Полудуплекс"
+
+msgid "Turn off XON/XOFF handling"
+msgstr "Отключить обработку XON/XOFF"
+
+msgid "Attach to console"
+msgstr "Подключиться к консоли"
+
+msgid "Bitmap Cache"
+msgstr "Кэш растровых изображений"
+
+msgid "Compression"
+msgstr "Сжатие"
+
+msgid "Use SmartCard"
+msgstr "Использовать смарт-карту"
+
+msgid "Clipboard forwarding"
+msgstr "Проброс буфера обмена"
+
+msgid "Enable SeamlessRDP "
+msgstr "Включить SeamlessRDP"
+
+msgid "Keep WM key bindings"
+msgstr "Не перехватывать клавиши WM"
+
+msgid "Local Port"
+msgstr "Локальный порт"
+
+msgid "Show dot as cursor"
+msgstr "Показывать точку как курсор"
+
+msgid "Ignore verification of logon certificate"
+msgstr "Не проверять сертификат входа"
+
+msgid "Font Smooth"
+msgstr "Сглаживание шрифтов"
+
+msgid "Do not grab keyboard"
+msgstr "Не захватывать клавиатуру"
+
+msgid "No Authentication"
+msgstr "Без аутентификации"
+
+msgid "No Fast Path"
+msgstr "Без Fast Path"
+
+msgid "Enable RemoteFX"
+msgstr "Включить RemoteFX"
+
+msgid "Enable NSCodec"
+msgstr "Включить NSCodec"
+
+msgid "Enable dynamic resolution"
+msgstr "Включить динамическое разрешение"
+
+msgid "Disable RDP encryption"
+msgstr "Отключить шифрование RDP"
+
+msgid "Disable TLS encryption"
+msgstr "Отключить шифрование TLS"
+
+msgid "Disable Network Level Authentication"
+msgstr "Отключить аутентификацию на уровне сети (NLA)"
+
+msgid "Clipboard redirect"
+msgstr "Проброс буфера обмена"
+
+msgid "Sound redirect"
+msgstr "Проброс звука"
+
+msgid " Select display model: "
+msgstr " Выберите модель дисплея: "
+
+msgid " Connect method: "
+msgstr " Метод подключения: "
+
+msgid "EBCDIC character set:"
+msgstr "Набор символов EBCDIC:"
+
+msgid " Input Method:"
+msgstr " Метод ввода:"
+
+msgid "Keyboard Map:"
+msgstr "Раскладка клавиатуры:"
+
+msgid " Printer LU:"
+msgstr " LU принтера:"
+
+msgid "Terminal Name:"
+msgstr "Имя терминала:"
+
+msgid "Line: "
+msgstr "Линия: "
+
+msgid " Speed: "
+msgstr " Скорость: "
+
+msgid " Port: "
+msgstr " Порт: "
+
+msgid " Parity: "
+msgstr " Чётность: "
+
+msgid " Select speculative local echo (predictions) model: "
+msgstr " Выберите режим предсказания ввода (локального эха): "
+
+msgid "RDP Version:"
+msgstr "Версия RDP:"
+
+msgid "BPP:"
+msgstr "BPP:"
+
+msgid "Startup shell: "
+msgstr "Стартовая оболочка: "
+
+msgid "Other options: "
+msgstr "Другие опции: "
+
+msgid " RDP Window size: "
+msgstr " Размер окна RDP: "
+
+msgid "Keyboard layout:"
+msgstr "Раскладка клавиатуры:"
+
+msgid "Windows Domain: "
+msgstr "Домен Windows: "
+
+msgid "Sound redirect: "
+msgstr "Проброс звука: "
+
+msgid " Disk redirects: "
+msgstr " Перенаправление дисков: "
+
+msgid "Share Name (8 chars max.!):"
+msgstr "Имя ресурса (макс. 8 символов!):"
+
+msgid "Advanced Options:"
+msgstr "Дополнительные параметры:"
+
+msgid "Option:"
+msgstr "Параметр:"
+
+msgid "Value:"
+msgstr "Значение:"
+
+msgid "Option "
+msgstr "Параметр "
+
+msgid "Value "
+msgstr "Значение "
+
+msgid "Local Address "
+msgstr "Локальный адрес "
+
+msgid "Port "
+msgstr "Порт "
+
+msgid "Remote Address "
+msgstr "Удалённый адрес "
+
+msgid "Bind Address "
+msgstr "Адрес привязки "
+
+msgid "Local Port "
+msgstr "Локальный порт "
+
+msgid "Colour Level:"
+msgstr "Уровень цвета:"
+
+msgid "TLS Security Level:"
+msgstr "Уровень безопасности TLS:"
+
+msgid "[/shell:'startupshell command'] : start given startupshell/command instead of explorer"
+msgstr "[/shell:'startupshell command'] : запуск указанной оболочки/команды вместо explorer"
+
+msgid "Are you sure you want to close '"
+msgstr "Вы действительно хотите закрыть '"
+
+msgid "this split tab"
+msgstr "эту вкладку с разделением"
+
+msgid "Are you sure you want to close <b>other</b> terminals?"
+msgstr "Вы действительно хотите закрыть <b>остальные</b> терминалы?"
+
+msgid "Are you sure you want to close <b>all</b> terminals?"
+msgstr "Вы действительно хотите закрыть <b>все</b> терминалы?"
+
+msgid "Activate use of a KeePass database file"
+msgstr "Активировать использование файла базы KeePass"
+
+msgid "Embed terminal window in Asbru TAB, using Asbru's GUI size"
+msgstr "Встроить окно терминала во вкладку Ásbrú, используя размер интерфейса Ásbrú"
+
+msgid "[-r disk:<8_chars_sharename>=<path>] : Redirects a <path> to the share \\tsclient<8_chars_sharename> on the server"
+msgstr "[-r disk:<8_chars_sharename>=<path>] : пробросить <path> как ресурс \\tsclient<8_chars_sharename> на сервере"
+
+msgid "[/drive:<8_chars_sharename>:<path>] : Redirects a <path> to the share \\tsclient<8_chars_sharename> on the server"
+msgstr "[-/drive:<8_chars_sharename>:<path>] : пробросить <path> как ресурс \\tsclient<8_chars_sharename> на сервере"
+
+msgid "Title"
+msgstr "Заголовок"
+
+msgid "IP/Host"
+msgstr "IP/хост"
+
+msgid "Check Auto Cluster conditions"
+msgstr "Проверить условия Auto Cluster"
+
+msgid "_Power Cluster Controller"
+msgstr "_Контроллер Power-кластеров"
+
+msgid " Unclustered Terminals"
+msgstr " Терминалы вне кластера"
+
+msgid " Terminals"
+msgstr " Терминалы"
+
+msgid " <b>Clustered Terminals</b> "
+msgstr " <b>Терминалы вне кластера</b> "
+
+msgid "<b>RUNNING CLUSTERS </b>"
+msgstr "<b>ЗАПУЩЕННЫЕ КЛАСТЕРЫ </b>"
+
+msgid " <b>Auto Matching Properties</b> "
+msgstr " <b>Свойства авто-сопоставления</b> "
+
+msgid "List of available-unclustered connections"
+msgstr "Список подключений вне кластера"
+
+msgid "List of connections included in the selected cluster above"
+msgstr "Список подключений выбранного выше кластера"
+
+msgid "Unclustered"
+msgstr "Вне кластера"
+
+msgid "Enter new <b>AUTO CLUSTER</b> name"
+msgstr "Введите имя <b>авто-кластера</b>"
+
+msgid "Before Adding a Terminal to a Cluster, you MUST either:\n - Select an existing CLUSTER\n...or...\n - Create a NEW Cluster"
+msgstr "Прежде чем добавить терминал в кластер, необходимо:\n - выбрать существующий кластер\n...или...\n - создать новый кластер"
+
+msgid "Cluster '%s' already exists!!"
+msgstr "Кластер '%s' уже существует!!"
+
+msgid "Cluster name '%s' already exists!!"
+msgstr "Имя кластера '%s' уже существует!!"
+
+msgid "Auto Cluster name '%s' already exists!!"
+msgstr "Имя авто-кластера '%s' уже существует!!"
+
+msgid "Delete cluster <b>'%s'</b>?"
+msgstr "Удалить кластер <b>'%s'</b>?"
+
+msgid "Remove running terminals from deleted cluster <b>'%s'</b>?"
+msgstr "Убрать запущенные терминалы из удалённого кластера <b>'%s'</b>?"
+
+msgid "Enter a <b>NEW</b> name for cluster <b>%s</b>"
+msgstr "Введите <b>новое</b> имя для кластера <b>%s</b>"
+
+msgid "Enter a <b>NEW</b> name for Auto Cluster <b>%s</b>"
+msgstr "Введите <b>новое</b> имя для авто-кластера <b>%s</b>"
+
+msgid "Terminals matching Auto Cluster <b>%s</b> conditions:%s"
+msgstr "Терминалы, соответствующие условиям авто-кластера <b>%s</b>:%s"
+
+msgid "Conditions for Auto Cluster <b>%1$s</b> match <b>%2$d</b> connections"
+msgstr "Условиям авто-кластера <b>%1$s</b> соответствуют <b>%2$d</b> подключений"
+
+msgid "%s (v%s) : Auto Cluster matching"
+msgstr "%s (v%s) : соответствие авто-кластеру"
+
+msgid "Send to ALL terminals"
+msgstr "Отправлять ВСЕМ терминалам"
+
+msgid "Prevent single window keys broadcast"
+msgstr "Не передавать нажатия из одиночного окна"
+
+msgid "Type commands here: "
+msgstr "Введите команды здесь: "
+
+msgid "Re_Tab"
+msgstr "Re_Tab"
+
+msgid "_Piped Output"
+msgstr "Вывод в _канал"
+
+msgid " Execute: "
+msgstr " Выполнить: "
+
+msgid "A_ll"
+msgstr "_Все"
+
+msgid "Allow Ásbrú to replace standard known variables (ie: <GV:var_name>, <CMD:command>, ...)"
+msgstr "Разрешить Ásbrú заменять стандартные переменные (например: <GV:имя_пер>, <CMD:команда>, ...)"
+
+msgid "Auto save/load..."
+msgstr "Автосохранение/загрузка..."
+
+msgid "Automatically save/load current text"
+msgstr "Автоматически сохранять/загружать текущий текст"
+
+msgid "Cl_usters"
+msgstr "К_ластеры"
+
+msgid "Clea_r"
+msgstr "Оч_истить"
+
+msgid "Clear out all the data from the edit box"
+msgstr "Очистить всё содержимое поля ввода"
+
+msgid "Close *every* terminal in selected cluster"
+msgstr "Закрыть *все* терминалы выбранного кластера"
+
+msgid "Close _ALL"
+msgstr "_Закрыть всё"
+
+msgid "Force selected language for syntax highlighting"
+msgstr "Принудительно использовать выбранный язык подсветки синтаксиса"
+
+msgid "If checked, any kestroke over a single connection will not be propagated to the rest of the elements of the selected cluster"
+msgstr "Если отмечено, нажатия в одиночном подключении не будут передаваться остальным элементам выбранного кластера"
+
+msgid "If checked, commands will be sent to *EVERY* terminal opened, either clustered or unclustered"
+msgstr "Если отмечено, команды будут отправляться ВСЕМ открытым терминалам — кластеризованным и нет"
+
+msgid "If checked, this window will always stay on top (over) the rest of windows"
+msgstr "Если отмечено, это окно всегда будет поверх остальных окон"
+
+msgid "If checked, you will have a bigger text entry to write your commands, ready to be sent to the selected cluster all at once when clicking on any of the buttons below"
+msgstr "Если отмечено, поле ввода станет больше, а набранные команды уйдут всему кластеру разом по нажатию любой из кнопок ниже"
+
+msgid "Load a text file"
+msgstr "Загрузить текстовый файл"
+
+msgid "PCC Window Always on top"
+msgstr "Окно PCC всегда поверх"
+
+msgid "Restart (stop->start) *every* terminal in selected cluster"
+msgstr "Перезапустить (стоп→пуск) *все* терминалы выбранного кластера"
+
+msgid "Save as a text file"
+msgstr "Сохранить в текстовый файл"
+
+msgid "Selected cluster will be the one used to send the keystrokes and for both the \"Explode\" and \"Close ALL\" buttons"
+msgstr "Выбранный кластер используется для отправки нажатий и для кнопок «Разнести» и «Закрыть все»"
+
+msgid "Send current *block* text (that separated with blank lines up and down from the cursor position) to cluster (<Alt><INTRO>)"
+msgstr "Отправить текущий *блок* текста (отделённый пустыми строками вокруг курсора) в кластер (<Alt><INTRO>)"
+
+msgid "Send on <INTRO>"
+msgstr "Отправлять по <INTRO>"
+
+msgid "Send the *all* the text to cluster (<Ctrl><INTRO>)"
+msgstr "Отправить *весь* текст в кластер (<Ctrl><INTRO>)"
+
+msgid "Send the *selected* text to cluster"
+msgstr "Отправить *выделенный* текст в кластер"
+
+msgid "Send to Cluster: "
+msgstr "Отправить в кластер: "
+
+msgid "Separate and resize clustered windows to fit screen"
+msgstr "Разнести и подогнать окна кластера под размер экрана"
+
+msgid "Show the window with the locally piped data"
+msgstr "Показать окно с локальным выводом в канал"
+
+msgid "Syntax highlight: "
+msgstr "Подсветка синтаксиса: "
+
+msgid "Use Multi-Line Text Entry"
+msgstr "Многострочный ввод команд"
+
+msgid "Use Ásbrú variables"
+msgstr "Использовать переменные Ásbrú"
+
+msgid "Write here your commands, and execute them in the selected cluster by pressing any of the buttons below"
+msgstr "Введите здесь команды и выполните их в выбранном кластере, нажав любую из кнопок ниже"
+
+msgid "_Block"
+msgstr "_Блок"
+
+msgid "_Explode"
+msgstr "_Разнести"
+
+msgid "_Open"
+msgstr "_Открыть"
+
+msgid "_Restart all"
+msgstr "_Перезапустить все"
+
+msgid "_Save as..."
+msgstr "_Сохранить как..."
+
+msgid "_Selection"
+msgstr "Выд_еление"
+
+msgid "%s (v.%s) Choose a file to save"
+msgstr "%s (v.%s) Выберите файл для сохранения"
+
+msgid "%s (v.%s) Choose a text file to load"
+msgstr "%s (v.%s) Выберите текстовый файл для загрузки"
+
+msgid "Put every independent connection window in PAC's main TAB"
+msgstr "Поместить каждое отдельное окно подключения на вкладку главного окна"
+
+msgid "Search database:"
+msgstr "Поиск в базе:"
+
+msgid "Matching entries:"
+msgstr "Совпадающие записи:"
+
+msgid "Database file"
+msgstr "Файл базы"
+
+msgid "Master Password"
+msgstr "Мастер-пароль"
+
+msgid "Key file"
+msgstr "Файл ключа"
+
+msgid "Variable:"
+msgstr "Переменная:"
+
+msgid "Set default values"
+msgstr "Установить значения по умолчанию"
+
+msgid "PCC"
+msgstr "PCC"
+
+msgid "RegExp"
+msgstr "Рег. выражение"
+
+msgid "Expect #%d "
+msgstr "Ожидание #%d "
+
+msgid "keepassxc-cli binary"
+msgstr "Исполняемый файл keepassxc-cli"
+
+msgid "Specify the keepassxc-cli binary file to use.\nIf not specified, the system wide keepassxc-cli will be used."
+msgstr "Укажите путь к исполняемому файлу keepassxc-cli.\nЕсли не указано, будет использован системный keepassxc-cli."
+
+msgid "Information about <i>keepassxc-cli</i> currently in use:"
+msgstr "Сведения об используемом <i>keepassxc-cli</i>:"
+
+msgid "<b>Error</b>\n\nFile is not a valid keepassxc-cli binary."
+msgstr "<b>Ошибка</b>\n\nФайл не является допустимым исполняемым файлом keepassxc-cli."
+
+msgid "No (update to latest version)"
+msgstr "Нет (обновите до последней версии)"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "<b>Location</b>		"
+msgstr "<b>Расположение</b>		"
+
+msgid "<b>Version</b>			"
+msgstr "<b>Версия</b>			"
+
+msgid "<b>Support key file</b>	"
+msgstr "<b>Поддержка файла ключа</b>	"
+
+msgid "<b>Show protected</b>	"
+msgstr "<b>Показ защищённых полей</b>	"
+
+msgid "<span color='red'><b>keepassxc-cli</b> Not installed, choose a working keepassxc-cli or AppImage</span>"
+msgstr "<span color='red'><b>keepassxc-cli</b> не установлен. Выберите рабочий keepassxc-cli или AppImage</span>"
+
+msgid "If checked, keypresses will appear here, and will be sent on <INTRO> keypress\nOther else, they will not be echoed out, but sent each of them instantly"
+msgstr "Если отмечено, нажатия будут появляться здесь и отправятся по клавише Enter\nИначе они не отображаются, а каждое отправляется мгновенно"
+
+msgid "Enter new NAME "
+msgstr "Новое имя "
+
+msgid "Enter new TITLE "
+msgstr "Новый заголовок "
+
+msgid "Adding new node into <b>"
+msgstr "Новый узел в <b>"
+
+msgid "ROOT"
+msgstr "ROOT"
+
+msgid "</b>"
+msgstr "</b>"
+
+msgid "Confirm"
+msgstr "Подтверждать"
+
+msgid "Command"
+msgstr "Команда"
+
+msgid "send <INTRO>"
+msgstr "отправлять <INTRO>"
+
+msgid "Set Keybinding"
+msgstr "Задать сочетание клавиш"
+
+msgid "<i>Group</i><b>:</b><i>Description</i>\n<b>Group:</b> This value will group all commands with the same name in the menu.\n\nExample <b>Mysql</b>:<i>Show tables</i>"
+msgstr "<i>Группа</i><b>:</b><i>Описание</i>\n<b>Группа:</b> объединяет в меню все команды с одинаковым именем.\n\nПример <b>Mysql</b>:<i>Show tables</i>"
+
+msgid "Expect: "
+msgstr "Expect: "
+
+msgid "Time out (seconds): "
+msgstr "Таймаут (сек): "
+
+msgid "Send("
+msgstr "Отправить("
+
+msgid "Return"
+msgstr "Enter"
+
+msgid "On MATCH: "
+msgstr "При совпадении: "
+
+msgid "goto "
+msgstr "переход к "
+
+msgid "On FAIL: "
+msgstr "При неудаче: "
+
+msgid "hide) "
+msgstr "скрыть) "
+
+msgid "Ask: "
+msgstr "Спрашивать: "
+
+msgid "Default: "
+msgstr "По умолчанию: "
+
+msgid "YES"
+msgstr "ДА"
+
+msgid "NO"
+msgstr "НЕТ"
+
+msgid "Tab"
+msgstr "Вкладку"
+
+msgid "stop"
+msgstr "стоп"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Keybind"
+msgstr "Сочетание"
+
+msgid "Reset all keybindings to there default values?"
+msgstr "Сбросить все сочетания клавиш к значениям по умолчанию?"
+
+msgid "Main Window"
+msgstr "Главное окно"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Find in connection tree"
+msgstr "Найти в дереве подключений"
+
+msgid "Exit Ásbrú"
+msgstr "Выход из Ásbrú"
+
+msgid "Open a local shell"
+msgstr "Открыть локальную оболочку"
+
+msgid "Show/Hide connections list"
+msgstr "Показать/скрыть список подключений"
+
+msgid "Next Tab"
+msgstr "Следующая вкладка"
+
+msgid "Previous Tab"
+msgstr "Предыдущая вкладка"
+
+msgid "Got to Info Tab"
+msgstr "Перейти на вкладку информации"
+
+msgid "Go full screen"
+msgstr "Полный экран"
+
+msgid "Start Terminal"
+msgstr "Запустить терминал"
+
+msgid "Reset Terminal"
+msgstr "Сбросить терминал"
+
+msgid "Reset Terminal and Clear window"
+msgstr "Сбросить терминал и очистить окно"
+
+msgid "Remove terminal from cluster"
+msgstr "Убрать терминал из кластера"
+
+msgid "Copy selection to clipboard"
+msgstr "Копировать выделение в буфер обмена"
+
+msgid "Paste clipboard into terminal"
+msgstr "Вставить буфер обмена в терминал"
+
+msgid "Paste selection into terminal"
+msgstr "Вставить выделение в терминал"
+
+msgid "Paste terminal password"
+msgstr "Вставить пароль терминала"
+
+msgid "Paste and regex delete"
+msgstr "Вставить и удалить по регулярному выражению"
+
+msgid "Guess hostname"
+msgstr "Определить имя хоста"
+
+msgid "Close Terminal"
+msgstr "Закрыть терминал"
+
+msgid "Disconnect Terminal"
+msgstr "Отключить терминал"
+
+msgid "Close all tabs"
+msgstr "Закрыть все вкладки"
+
+msgid "Close disconnected sessions"
+msgstr "Закрыть отключённые сессии"
+
+msgid "Duplicate connection"
+msgstr "Дублировать подключение"
+
+msgid "Restart connection (close and start)"
+msgstr "Перезапустить подключение (закрыть и запустить)"
+
+msgid "Show the Info tab"
+msgstr "Показать вкладку информации"
+
+msgid "Find Terminal"
+msgstr "Найти терминал"
+
+msgid "Zoom in text"
+msgstr "Увеличить текст"
+
+msgid "Zoom out text"
+msgstr "Уменьшить текст"
+
+msgid "Zoom reset text"
+msgstr "Сбросить масштаб текста"
+
+msgid "Send Cisco interrupt keypress"
+msgstr "Отправить прерывание Cisco"
+
+msgid "Open SFTP session"
+msgstr "Открыть сессию SFTP"
+
+msgid "If \"Expect\" IS matched, the \"Send\" string will be sent and we will \"go to\" selected Expect number. If stop is selected, Expect processing will stop, and control will be returned to user (no disconnect will happen)"
+msgstr "Если «Expect» совпал, строка «Send» будет отправлена, и произойдёт переход к выбранному номеру Expect. Если выбран «стоп», обработка Expect остановится, и управление вернётся пользователю (без отключения)"
+
+msgid "If \"Expect\" IS NOT matched, no string will be sent, and we will \"go to\" selected Expect. If stop is selected, Expect processing will stop, and control will be returned to user (no disconnect will happen)"
+msgstr "Если «Expect» НЕ совпал, строка отправлена не будет, и произойдёт переход к выбранному Expect. Если выбран «стоп», обработка Expect остановится, и управление вернётся пользователю (без отключения)"
+
+msgid "there is %d open terminal"
+msgstr "Открыт %d терминал"
+
+msgid "there are %d open terminals"
+msgstr "Открыто %d терминалов"
+
+msgid "Choose fields to skip during Export phase"
+msgstr "Выберите поля для изменения на этапе экспорта"
+
+msgid "Please, <b>check</b> the fields to be changed during the Export phase\nand put a new (may be empty) value for them.\n<b>Unchecked</b> elements will be exported with their original values."
+msgstr "Пожалуйста, <b>отметьте</b> поля, которые нужно изменить на этапе экспорта,\nи задайте для них новое (возможно, пустое) значение.\n<b>Неотмеченные</b> элементы будут экспортированы с исходными значениями."
+
+msgid "Bulk Edit"
+msgstr "Массовое изменение"
+
+msgid "Select and change the values you want to modify in the list below.\n<b>Only those checked will be affected.</b>\nFor Regular Expressions, <b>Match pattern</b> will be substituted with <b>New value</b>,\nmuch like Perl's: <b>s/Match pattern/New value/g</b>"
+msgstr "Выберите и измените значения в списке ниже.\n<b>Изменятся только отмеченные.</b>\nДля регулярных выражений <b>шаблон поиска</b> будет заменён на <b>новое значение</b>,\nкак в Perl: <b>s/шаблон/новое значение/g</b>"
+
+msgid " There are <b>GROUP(S)</b> in the selection. Apply to: "
+msgstr " В выделении есть <b>ГРУППЫ</b>. Применить к: "
+
+msgid " <b><span foreground=\"orange\">COMMON</span></b> entries: "
+msgstr " <b><span foreground=\"orange\">ОБЩИЕ</span></b> поля: "
+
+msgid " <b><span foreground=\"orange\">EXPECT</span></b> entries: "
+msgstr " <b><span foreground=\"orange\">EXPECT</span></b> поля: "
+
+msgid "1st level children"
+msgstr "дочерние элементы первого уровня"
+
+msgid "ALL sub-levels children"
+msgstr "все дочерние уровни"
+
+msgid "Set"
+msgstr "Задать"
+
+msgid "title"
+msgstr "заголовок"
+
+msgid "ip"
+msgstr "IP"
+
+msgid "port"
+msgstr "порт"
+
+msgid "user"
+msgstr "пользователь"
+
+msgid "pass"
+msgstr "пароль"
+
+msgid "passphrase user"
+msgstr "пароль-фраза пользователя"
+
+msgid "passphrase"
+msgstr "пароль-фраза"
+
+msgid "change "
+msgstr "заменить "
+
+msgid " with "
+msgstr " на "
+
+msgid "Remove strings checked 'Hide' from the 'Expect' configuration"
+msgstr "Убрать строки, отмеченные «Скрыть», из конфигурации 'Expect'"
+
+msgid "If checked, every field marked as 'hide' (for example, under 'Expect' TAB) will be erased.\nThis overrides any value set for both 'pass' and 'passphrase'"
+msgstr "Если отмечено, все поля с меткой «hide» (например, во вкладке «Expect») будут очищены.\nЭто переопределяет любые значения полей «pass» и «passphrase»"
+
+msgid "Cipher secure strings"
+msgstr "Шифровать секретные строки"
+
+msgid "If checked, every passord-like and field marked as 'hide' (for example, under 'Expect' TAB) will be ciphered.\nThis may cause incompatibilities when importing from a server other than this."
+msgstr "Если отмечено, все поля с паролями и поля с меткой «hide» (например, во вкладке «Expect») будут зашифрованы.\nЭто может вызвать несовместимости при импорте с другого сервера."
+
+msgid "Global variables..."
+msgstr "Глобальные переменные..."
+
+msgid "Environment variables..."
+msgstr "Переменные окружения..."
+
+msgid "Runtime substitution (<ASK:change_by_number>)"
+msgstr "Подстановка во время выполнения (<ASK:change_by_number>)"
+
+msgid "Interactive user choose from list"
+msgstr "Интерактивный выбор из списка"
+
+msgid "User will be prompted to choose a value form a user defined list separated with \"|\" (pipes without quotes)"
+msgstr "Пользователю будет предложено выбрать значение из определённого пользователем списка, разделённого символом «|» (вертикальная черта без кавычек)"
+
+msgid "Use a command output as value"
+msgstr "Использовать вывод команды как значение"
+
+msgid "The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value"
+msgstr "Указанная команда будет выполнена локально, а её вывод (STDOUT и STDERR) будет использован как значение"
+
+msgid "Bulk Editing <b>%d</b> nodes."
+msgstr "Массовое изменение узлов: <b>%d</b>."
+
+msgid "\nSelect and change the values you want to modify in the list below.\n<b>Only those checked will be affected.</b>\nFor Regular Expressions, <b>Match pattern</b> will substituted with <b>New value</b>,\nmuch like Perl's: <b>s/<span foreground=\"#E60023\">Match pattern</span>/<span foreground=\"#04C100\">New value</span>/g</b>"
+msgstr "\nВыберите и измените значения в списке ниже.\n<b>Изменятся только отмеченные.</b>\nДля регулярных выражений <b>шаблон поиска</b> будет заменён на <b>новое значение</b>,\nкак в Perl: <b>s/<span foreground=\"#E60023\">шаблон поиска</span>/<span foreground=\"#04C100\">новое значение</span>/g</b>"
+
+msgid "Protect"
+msgstr "Защитить"
+
+msgid "Unprotect"
+msgstr "Снять защиту"
+
+msgid "Cannot Bulk Edit selection:\nThere are <b>Protected</b> nodes selected"
+msgstr "Невозможно массовое изменение выделенного:\nв выделении есть <b>защищённые</b> узлы"
+
+msgid "Cannot Edit selection:\nThere are <b>Protected</b> nodes selected"
+msgstr "Невозможно изменить выделенное:\nв выделении есть <b>защищённые</b> узлы"
+
+msgid "Keybindings for : "
+msgstr "Горячие клавиши для: "
+
+msgid "Show Terminal Keybindings"
+msgstr "Горячие клавиши терминала"
+
+msgid "Favourites Tree"
+msgstr "Дерево избранного"
+
+msgid "History Tree"
+msgstr "Дерево истории"
+
+msgid "Clusters Tree"
+msgstr "Дерево кластеров"
+
+msgid "Connections Tree"
+msgstr "Дерево подключений"
+
+msgid "Edit selected node"
+msgstr "Изменить выделенный узел"
+
+msgid "Remove connection from favourites"
+msgstr "Убрать подключение из избранного"
+
+msgid "Add connection to favourites"
+msgstr "Добавить подключение в избранное"
+
+msgid "Expand tree completely"
+msgstr "Развернуть дерево полностью"
+
+msgid "Collapse tree completely"
+msgstr "Свернуть дерево полностью"
+
+msgid "Toggle protection"
+msgstr "Переключить защиту"
+
+msgid "Rename node"
+msgstr "Переименовать узел"
+
+msgid "Connect selected node"
+msgstr "Подключиться к выделенному узлу"
+
+msgid "Close current Tab"
+msgstr "Закрыть текущую вкладку"
+
+msgid "Last focused Tab"
+msgstr "Последняя активная вкладка"
+
+msgid "<b>Creating new Script</b>"
+msgstr "<b>Создание нового скрипта</b>"
+
+msgid "Enter a name for the new Ásbrú Script"
+msgstr "Введите имя нового скрипта Ásbrú"
+
+msgid "Del ESCape sequences ($COMMON{del_esc}(<text>) )"
+msgstr "Удаление ESC-последовательностей ($COMMON{del_esc}(<text>) )"
+
+msgid "Remove ESCape sequences (mainly used for removing ANSI colouring output)"
+msgstr "Удаляет ESC-последовательности (в основном для удаления ANSI-раскраски вывода)"
+
+msgid "Var substitution ($COMMON{subst}(<text>) )"
+msgstr "Подстановка переменных ($COMMON{subst}(<text>) )"
+
+msgid "Substitute given text with internal variables (<ASK:a>, <GV:2>, ...)"
+msgstr "Подставляет указанный текст с внутренними переменными (<ASK:a>, <GV:2>, ...)"
+
+msgid "Get Ásbrú Config ($COMMON{cfg}([0|1]) )"
+msgstr "Получить конфигурацию Ásbrú ($COMMON{cfg}([0|1]) )"
+
+msgid "Retrieve a copy (0->default) or a reference (1) to *whole* PAC's configuration\n*ATTENTION* Retrieving a REFERENCE (1) to PAC's config may lead to Ásbrú misconfiguration!!\nNOT RECOMMENDED!! USE AT YOUR VERY OWN RISK!!!!!!"
+msgstr "Возвращает копию (0 — по умолчанию) или ссылку (1) на *всю* конфигурацию PAC\n*ВНИМАНИЕ* Получение ССЫЛКИ (1) на конфигурацию PAC может привести к порче настроек Ásbrú!!\nНЕ РЕКОМЕНДУЕТСЯ!! ИСПОЛЬЗУЙТЕ НА СВОЙ СТРАХ И РИСК!!!!!!"
+
+msgid "Run Config sanity check($COMMON{sanity}(\\%cfg) )"
+msgstr "Проверка конфигурации на корректность($COMMON{sanity}(\\%cfg) )"
+
+msgid "Perform a sanity check for given %cfg, which may be empty, in which case it will"
+msgstr "Выполняет проверку корректности переданного %cfg, который может быть пуст; в этом случае он"
+
+msgid "COMMON methods"
+msgstr "Методы COMMON"
+
+msgid "Ásbrú methods"
+msgstr "Методы Ásbrú"
+
+msgid "TERMINAL methods"
+msgstr "Методы TERMINAL"
+
+msgid "Start session with \"UUID\"($PAC{start_uuid}(<UUID>[, <cluster>]) )"
+msgstr "Запуск сеанса по \"UUID\"($PAC{start_uuid}(<UUID>[, <cluster>]) )"
+
+msgid "Start session with 'UUID' (optionally in cluster 'cluster')"
+msgstr "Запускает сеанс по 'UUID' (опционально в кластере 'cluster')"
+
+msgid "Start session \"UUID\" with manual login(\"\"PAC{start_uuid_manual}(<UUID>) )"
+msgstr "Запуск сеанса \"UUID\" с ручным входом(\"\"PAC{start_uuid_manual}(<UUID>) )"
+
+msgid "Start session with 'UUID' with manual login (you must write your login code under CONNECTION)"
+msgstr "Запускает сеанс по 'UUID' с ручным входом (код входа нужно написать в разделе CONNECTION)"
+
+msgid "Start session named \"name\"($PAC{start}(<name>[, <cluster>]) )"
+msgstr "Запуск сеанса с именем \"name\"($PAC{start}(<name>[, <cluster>]) )"
+
+msgid "Start session named 'name' (optionally in cluster 'cluster')"
+msgstr "Запускает сеанс с именем 'name' (опционально в кластере 'cluster')"
+
+msgid "Start session \"name\" with manual login(\"\"PAC{start_manual}(<name>) )"
+msgstr "Запуск сеанса \"name\" с ручным входом(\"\"PAC{start_manual}(<name>) )"
+
+msgid "Start session named 'name' with manual login (you must write your login code under CONNECTION)"
+msgstr "Запускает сеанс с именем 'name' с ручным входом (код входа нужно написать в разделе CONNECTION)"
+
+msgid "Select existing session \"name\"($PAC{select}(<name>) )"
+msgstr "Выбор существующего сеанса \"name\"($PAC{select}(<name>) )"
+
+msgid "Select an existing session named 'name', returning (uuid, $tmp_uuid) (array)"
+msgstr "Выбирает существующий сеанс с именем 'name', возвращает (uuid, $tmp_uuid) (массив)"
+
+msgid "Select ALL open sessions($PAC{select}('*ALL*') )"
+msgstr "Выбор всех открытых сеансов($PAC{select}('*ALL*') )"
+
+msgid "Select ALL open sessions, return (hash ref) the whole list {tmp_uuid => uuid}"
+msgstr "Выбирает все открытые сеансы, возвращает (ссылку на хэш) весь список {tmp_uuid => uuid}"
+
+msgid "Stop session $tmp_uuid($PAC{stop}(<$tmp_uuid>) )"
+msgstr "Остановка сеанса $tmp_uuid($PAC{stop}(<$tmp_uuid>) )"
+
+msgid "Stop and close session identified by $tmp_uuid"
+msgstr "Останавливает и закрывает сеанс с идентификатором $tmp_uuid"
+
+msgid "Show/hide a message($PAC{msg}([<message text>[, 0|1]]) )"
+msgstr "Показ/скрытие сообщения($PAC{msg}([<message text>[, 0|1]]) )"
+
+msgid "Show/hide a message window with an OK (1) or not (0 - default) button"
+msgstr "Показывает/скрывает окно сообщения с кнопкой OK (1) или без неё (0 — по умолчанию)"
+
+msgid "Split connections($PAC{split}(<$tmp_uuid1>, <$tmp_uuid2>[, 0|1]) )"
+msgstr "Разделение соединений($PAC{split}(<$tmp_uuid1>, <$tmp_uuid2>[, 0|1]) )"
+
+msgid "Split horizontally (0->default) or vertically (1) given connections"
+msgstr "Разделяет соединения горизонтально (0 — по умолчанию) или вертикально (1)"
+
+msgid "Unsplit($PAC{unsplit}(<$tmp_uuid>) )"
+msgstr "Отмена разделения($PAC{unsplit}(<$tmp_uuid>) )"
+
+msgid "Unsplit given connection"
+msgstr "Отменяет разделение указанного соединения"
+
+msgid "Untab($PAC{to_window}(<$tmp_uuid>) )"
+msgstr "Вынести из вкладки в окно($PAC{to_window}(<$tmp_uuid>) )"
+
+msgid "Untab given connection"
+msgstr "Выносит соединение из вкладки в отдельное окно"
+
+msgid "Retab($PAC{to_tab}(<$tmp_uuid>) )"
+msgstr "Вернуть во вкладку($PAC{to_tab}(<$tmp_uuid>) )"
+
+msgid "Retab given connection"
+msgstr "Возвращает соединение из отдельного окна во вкладку"
+
+msgid "Save current Ásbrú CFG($PAC{cfg_save}())"
+msgstr "Сохранить текущую конфигурацию Ásbrú($PAC{cfg_save}())"
+
+msgid "Save current Ásbrú cfg to standard Ásbrú config file"
+msgstr "Сохраняет текущую конфигурацию Ásbrú в стандартный файл настроек"
+
+msgid "Export Ásbrú CFG to file($PAC{cfg_export}([file]) )"
+msgstr "Экспорт конфигурации Ásbrú в файл($PAC{cfg_export}([file]) )"
+
+msgid "Save current Ásbrú cfg to given file (or ask for a file through a GUI if no file provided)"
+msgstr "Сохраняет текущую конфигурацию Ásbrú в указанный файл (или запрашивает путь через GUI, если файл не задан)"
+
+msgid "Set output log file($TERMINAL{log}([<log file>]) )"
+msgstr "Задать файл журнала вывода($TERMINAL{log}([<log file>]) )"
+
+msgid "Function to set/remove output log file. Returns the log filehandle applied"
+msgstr "Задаёт или снимает файл журнала вывода. Возвращает применённый дескриптор файла журнала"
+
+msgid "User input($TERMINAL{ask}(<text>[, 0|1]) )"
+msgstr "Ввод пользователя($TERMINAL{ask}(<text>[, 0|1]) )"
+
+msgid "Ask user for input, showing (1->default) or not (0)  user input"
+msgstr "Запрашивает ввод пользователя, показывая (1 — по умолчанию) или не показывая (0) ввод"
+
+msgid "Get EXPecxt object($TERMINAL{exp}())"
+msgstr "Получить объект Expect($TERMINAL{exp}())"
+
+msgid "Returns the Perl Expect object for this connection (*WARNING*, dangerous function! Not recommended!)"
+msgstr "Возвращает Perl-объект Expect для этого соединения (*ВНИМАНИЕ*, опасная функция! Не рекомендуется!)"
+
+msgid "Connection name($TERMINAL{name})"
+msgstr "Имя соединения($TERMINAL{name})"
+
+msgid "Variable with the Name of the connection"
+msgstr "Переменная с именем соединения"
+
+msgid "Connection UUID($TERMINAL{uuid})"
+msgstr "UUID соединения($TERMINAL{uuid})"
+
+msgid "Variable with the UUID of the connection"
+msgstr "Переменная с UUID соединения"
+
+msgid "Connection TMP_UUID($TERMINAL{tmp_uuid})"
+msgstr "TMP_UUID соединения($TERMINAL{tmp_uuid})"
+
+msgid "Variable with the Temporal UUID of current executing connection"
+msgstr "Переменная с временным UUID текущего исполняемого соединения"
+
+msgid "Latest error($TERMINAL{error})"
+msgstr "Последняя ошибка($TERMINAL{error})"
+
+msgid "Variable with the latest error from the \"expect\" function"
+msgstr "Переменная с последней ошибкой от функции \"expect\""
+
+msgid "Print MSG on terminal($TERMINAL{msg}(<message>) )"
+msgstr "Вывод сообщения в терминал($TERMINAL{msg}(<message>) )"
+
+msgid "Function to print a message on the Terminal"
+msgstr "Выводит сообщение в терминал"
+
+msgid "Guess connection prompt($TERMINAL{get_prompt}([0|1]) )"
+msgstr "Определение приглашения соединения($TERMINAL{get_prompt}([0|1]) )"
+
+msgid "Function retrieve connection prompt and remove (1) or not (0->default) any ESCape sequence. Returns a Quoted string \\Qprompt_sting\\E valid for RegExp matching"
+msgstr "Получает приглашение соединения и удаляет (1) или не удаляет (0 — по умолчанию) ESC-последовательности. Возвращает строку в кавычках \\Qprompt_sting\\E, пригодную для сопоставления RegExp"
+
+msgid "Send input to terminal($TERMINAL{send}(<string[\\n]>) )"
+msgstr "Отправить ввод в терминал($TERMINAL{send}(<string[\\n]>) )"
+
+msgid "Function to SEND some string (input) to the connection (\\n sends a <INTRO>)"
+msgstr "Отправляет строку (ввод) в соединение (\\n отправляет <INTRO>)"
+
+msgid "Send input to terminal($TERMINAL{send_get}(<string>[, 0]) )"
+msgstr "Отправить ввод в терминал($TERMINAL{send_get}(<string>[, 0]) )"
+
+msgid "Function to SEND some string (input) to the connection (\\n is automatically appended)"
+msgstr "Отправляет строку (ввод) в соединение (\\n добавляется автоматически)"
+
+msgid "Send input to terminal($TERMINAL{expect}(<string>[, <seconds>]) )"
+msgstr "Отправить ввод в терминал($TERMINAL{expect}(<string>[, <seconds>]) )"
+
+msgid "Function to EXPECT for some STRING from the connection for given SECONDS, or indefinetly if undefined\nReturns, TRUE (1) on STRING found or FALSE (0) otherwise, setting the $TERMINAL{error} variable with\nthe error that produced the EXPECT not matching given STRING.\nIf STRINGS matches, then other two variables are set:\n$TERMINAL{out1}->contains the output of the latest string SENT UP TO the matched STRING\n$TERMINAL{out2}->contains the output of the latest string SENT FROM the matched STRING onwards\nAll $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is executed"
+msgstr "Ожидает (EXPECT) STRING от соединения в течение SECONDS секунд или бесконечно, если не задано\nВозвращает TRUE (1), если STRING найден, иначе FALSE (0), устанавливая в переменную $TERMINAL{error}\nошибку, из-за которой EXPECT не совпал с заданной STRING.\nЕсли STRING совпал, устанавливаются ещё две переменные:\n$TERMINAL{out1} — вывод последней отправленной строки ДО совпавшей STRING\n$TERMINAL{out2} — вывод последней отправленной строки ОТ совпавшей STRING и далее\nВсе $CONNECTIONS{error|out1|out2} сбрасываются при каждом выполнении команды SEND"
+
+msgid "User will be prompted to choose a value form a user defined list separated with \"|\" (pipes)"
+msgstr "Пользователю будет предложено выбрать значение из заданного им списка через \"|\" (пайпы)"
+
+msgid "File '%s' does not end with a '.pl' Perl extension"
+msgstr "Файл '%s' не оканчивается Perl-расширением '.pl'"
+
+msgid "File '%s' already exists. Overwrite it?"
+msgstr "Файл '%s' уже существует. Перезаписать?"
+
+msgid "ERROR: Can not open file '%s' for writting (%s)"
+msgstr "ОШИБКА: не удалось открыть файл '%s' для записи (%s)"
+
+msgid "Ásbrú Script '%s' has changed.\nSave data before loading another script?"
+msgstr "Скрипт Ásbrú '%s' был изменён.\nСохранить данные перед загрузкой другого скрипта?"
+
+msgid "Are you sure you want to remove %d Ásbrú Scripts?"
+msgstr "Вы уверены, что хотите удалить скрипты Ásbrú (%d)?"
+
+msgid "ERROR: Can not open for writting '%s' (%s)"
+msgstr "ОШИБКА: не удалось открыть для записи '%s' (%s)"
+
+msgid "ERROR: Can not read file '%s' (%s)\nDelete it?"
+msgstr "ОШИБКА: не удалось прочитать файл '%s' (%s)\nУдалить его?"
+
+msgid "WARNING: file '%s' is %s"
+msgstr "ПРЕДУПРЕЖДЕНИЕ: файл '%s' — %s"
+
+msgid "empty"
+msgstr "пуст"
+
+msgid "not a valid text file!"
+msgstr "это не корректный текстовый файл!"
+
+msgid "ERROR: It already exists a file named '%s' in '%s'"
+msgstr "ОШИБКА: файл с именем '%s' уже существует в '%s'"
+
+msgid "ERROR: Could not import file '%s' into '%s' (%s)"
+msgstr "ОШИБКА: не удалось импортировать файл '%s' в '%s' (%s)"
+
+msgid "Could not open Ásbrú Script file '%s' for reading: %s"
+msgstr "Не удалось открыть файл скрипта Ásbrú '%s' для чтения: %s"
+
+msgid "Error parsing Ásbrú Script: %s"
+msgstr "Ошибка разбора скрипта Ásbrú: %s"
+
+msgid "Error executing Ásbrú Script:\nNo 'SESSION' function declaration found, and script not being executed directly from any Terminal!"
+msgstr "Ошибка выполнения скрипта Ásbrú:\nНе найдено объявление функции 'SESSION', и скрипт запущен не напрямую из терминала!"
+
+msgid "Error executing Ásbrú Script: %s"
+msgstr "Ошибка выполнения скрипта Ásbrú: %s"
+
+msgid "ERROR: Can not start a new Ásbrú Script while another one is still running:\nTerminal '%s' is running '%s'"
+msgstr "ОШИБКА: невозможно запустить новый скрипт Ásbrú, пока другой ещё выполняется:\nТерминал '%s' выполняет '%s'"
+
+msgid "<b>Choose variable value:</b>"
+msgstr "<b>Выбор значения переменной:</b>"
+
+msgid "<b>Variable substitution '%s'</b>"
+msgstr "<b>Подстановка переменной '%s'</b>"
+
+msgid "<b>Variable substitution</b>"
+msgstr "<b>Подстановка переменной</b>"
+
+msgid "<b>Ásbrú SCRIPT USER INPUT</b>"
+msgstr "<b>ВВОД ДЛЯ СКРИПТА Ásbrú</b>"
+
+msgid "<b>Manual Password requested</b>"
+msgstr "<b>Запрошен ручной ввод пароля</b>"
+
+msgid "Enter Password for '%s'"
+msgstr "Введите пароль для '%s'"
+
+msgid "Please, enter Password"
+msgstr "Пожалуйста, введите пароль"
+
+msgid "Enter Password for gateway's user '%s'"
+msgstr "Введите пароль пользователя шлюза '%s'"
+
+msgid "<b>Password requested</b>"
+msgstr "<b>Запрошен пароль</b>"
+
+msgid "Enter 'sudo' password for '%s'"
+msgstr "Введите пароль 'sudo' для '%s'"
+
+msgid "Answer yes/no"
+msgstr "Ответьте да/нет"
+
+msgid "Asking user for password..."
+msgstr "Запрашиваю пароль..."
+
+msgid "CONNECTING WITH"
+msgstr "ПОДКЛЮЧЕНИЕ К"
+
+msgid "LAUNCHING"
+msgstr "ЗАПУСК"
+
+msgid "<b>Gateway Password requested</b>"
+msgstr "<b>Запрошен пароль шлюза</b>"
+
+msgid "Status:"
+msgstr "Статус:"
+
+msgid "%s seconds waiting for expected input"
+msgstr "%s сек. ожидания ожидаемого ввода"
+
+msgid "Connection ended by remote peer!! "
+msgstr "Соединение разорвано удалённой стороной!! "
+
+msgid "accepted by configuration (sent 'Y')"
+msgstr "принят конфигурацией (отправлено 'Y')"
+
+msgid "accepted by configuration (sent '%s')"
+msgstr "принят конфигурацией (отправлено '%s')"
+
+msgid "Sent (not shown)"
+msgstr "Отправлен (не показан)"
+
+msgid "Asking user for gateway's password..."
+msgstr "Запрашиваю пароль шлюза..."
+
+msgid "Asking user '%s' for 'sudo' password..."
+msgstr "Запрашиваю у пользователя '%s' пароль 'sudo'..."
+
+msgid "'sudo' password sent (not shown)"
+msgstr "Пароль 'sudo' отправлен (не показан)"
+
+msgid "user value sent '%s')"
+msgstr "отправлено значение пользователя '%s')"
+
+msgid "sending 'return' to continue connecting"
+msgstr "отправляю 'return' для продолжения подключения"
+
+msgid "deleting offending hostkey by configuration and Restarting connection"
+msgstr "удаляю неверный ключ хоста по конфигурации и перезапускаю соединение"
+
+msgid "timeout expecting '%s'. Finishing Expect"
+msgstr "истекло время ожидания '%s'. Завершаю Expect"
+
+msgid "timeout expecting '%s'. Jumping to '%s'"
+msgstr "истекло время ожидания '%s'. Перехожу к '%s'"
+
+msgid "found pattern '%s'. Stopping by config"
+msgstr "найден шаблон '%s'. Останавливаюсь по конфигурации"
+
+msgid "found pattern '%s'. Jumping to '%s'"
+msgstr "найден шаблон '%s'. Перехожу к '%s'"
+
+msgid "Could not open file '%s' for reading!! (%s)"
+msgstr "Не удалось открыть файл '%s' для чтения!! (%s)"
+
+msgid "Could not open file '%s' for writting!! (%s)"
+msgstr "Не удалось открыть файл '%s' для записи!! (%s)"
+
+msgid "Empty username is not valid to login here"
+msgstr "Пустое имя пользователя недопустимо для входа"
+
+msgid "Password input cancelled by user"
+msgstr "Ввод пароля отменён пользователем"
+
+msgid "Provided username/password '%s/<<hidden_password>>' was rejected"
+msgstr "Отклонена пара имя/пароль '%s/<<hidden_password>>'"
+
+msgid "%s seconds trying to connect or get prompt!!"
+msgstr "%s сек. попыток подключения или ожидания приглашения!!"
+
+msgid "%s seconds expecting pattern '%s'!!"
+msgstr "%s сек. ожидания шаблона '%s'!!"
+
+msgid "Password for 'sudo' input cancelled by user"
+msgstr "Ввод пароля 'sudo' отменён пользователем"
+
+msgid "Provided 'sudo' password was rejected"
+msgstr "Предоставленный пароль 'sudo' отклонён"
+
+msgid "ignoring offending hostkey by configuration"
+msgstr "игнорирую неверный ключ хоста по конфигурации"
+
+msgid "rejected by configuration (sent '%s')"
+msgstr "отклонено конфигурацией (отправлено '%s')"
+
+msgid "Manual authentication requested"
+msgstr "Запрошена ручная аутентификация"
+
+msgid "Config directory is '%s'\n"
+msgstr "Каталог конфигурации: '%s'\n"
+
+msgid "Signal '%s' received. Exiting Ásbrú...\n"
+msgstr "Получен сигнал '%s'. Завершаю Ásbrú...\n"
+
+msgid "Crypt::CBC version is %s\n"
+msgstr "Версия Crypt::CBC: %s\n"
+
+msgid "Theme directory is '%s'\n"
+msgstr "Каталог темы: '%s'\n"
+
+msgid "Ásbrú is already running.\n"
+msgstr "Ásbrú уже запущен.\n"
+
+msgid "Starting '%s' in READ ONLY mode!\n"
+msgstr "Запуск '%s' в режиме ТОЛЬКО ЧТЕНИЕ!\n"
+
+msgid "No more instances allowed!\n"
+msgstr "Запуск дополнительных экземпляров запрещён!\n"
+
+msgid "Trying to load Unity specific tray icon package...\n"
+msgstr "Пробую загрузить пакет значка трея для Unity...\n"
+
+msgid "No tray available\n"
+msgstr "Трей недоступен\n"
+
+msgid "Using %s tray icon\n"
+msgstr "Использую значок трея %s\n"
+
+msgid "Received message : [%s]-[%s]\n"
+msgstr "Получено сообщение : [%s]-[%s]\n"
+
+msgid "Finishing (%s) with pid %s\n"
+msgstr "Завершение (%s), PID %s\n"
+
+msgid "Used remote config file '%s'\n"
+msgstr "Использован удалённый файл конфигурации '%s'\n"
+
+msgid "Used config file '%s'\n"
+msgstr "Использован файл конфигурации '%s'\n"
+
+msgid "Migrating config file to v3...\n"
+msgstr "Миграция файла конфигурации в v3...\n"
+
+msgid "Using vendor config file '%s'\n"
+msgstr "Использую вендорский файл конфигурации '%s'\n"
+
+msgid "Used vendor config file '%s'\n"
+msgstr "Использован вендорский файл конфигурации '%s'\n"
+
+msgid "Virtual terminal emulator (VTE) version is %s\n"
+msgstr "Версия виртуального эмулятора терминала (VTE): %s\n"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Insert value"
+msgstr "Вставить значение"
+
+msgid "Vertically "
+msgstr "Вертикально "
+
+msgid "Attach Window to main TAB bar"
+msgstr "Прикрепить окно к главной панели вкладок"
+
+msgid "Attach Window to main tab bar"
+msgstr "Прикрепить окно к главной панели вкладок"
+
+msgid "Close all terminals"
+msgstr "Закрыть все терминалы"
+
+msgid "Close All Terminals"
+msgstr "Закрыть все терминалы"
+
+msgid "Close Disconnected Terminals"
+msgstr "Закрыть отключённые терминалы"
+
+msgid "Close other terminals"
+msgstr "Закрыть остальные терминалы"
+
+msgid "Close Other Terminals"
+msgstr "Закрыть остальные терминалы"
+
+msgid "Close terminal"
+msgstr "Закрыть терминал"
+
+msgid "Cluster Admin..."
+msgstr "Администрирование кластера..."
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Copy Connection Password"
+msgstr "Копировать пароль соединения"
+
+msgid "Detach tab to a new Window"
+msgstr "Отсоединить вкладку в новое окно"
+
+msgid "Detach TAB to a new Window"
+msgstr "Отсоединить вкладку в новое окно"
+
+msgid "Disconnect"
+msgstr "Отключиться"
+
+msgid "Disconnect and Restart session"
+msgstr "Отключиться и перезапустить сессию"
+
+msgid "Disconnect session"
+msgstr "Отключить сессию"
+
+msgid "Edit session..."
+msgstr "Изменить сессию..."
+
+msgid "Equally resize terminals"
+msgstr "Выровнять размер терминалов"
+
+msgid "Execute Script"
+msgstr "Выполнить скрипт"
+
+msgid "Find..."
+msgstr "Найти..."
+
+msgid "Goto TAB"
+msgstr "Перейти на вкладку"
+
+msgid "Horizontally"
+msgstr "Горизонтально"
+
+msgid "Local commands"
+msgstr "Локальные команды"
+
+msgid "LOCALLY"
+msgstr "ЛОКАЛЬНО"
+
+msgid "Local Shell"
+msgstr "Локальная оболочка"
+
+msgid "New Cluster..."
+msgstr "Новый кластер..."
+
+msgid "New connection"
+msgstr "Новое соединение"
+
+msgid "Open file manager on current dir"
+msgstr "Открыть файловый менеджер в текущем каталоге"
+
+msgid "Open new SFTP window"
+msgstr "Открыть новое окно SFTP"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "Paste and Delete..."
+msgstr "Вставить и удалить..."
+
+msgid "Paste Connection Password"
+msgstr "Вставить пароль соединения"
+
+msgid "Power Cluster Controller"
+msgstr "Контроллер Power-кластеров"
+
+msgid "Remote commands"
+msgstr "Удалённые команды"
+
+msgid "REMOTELY"
+msgstr "УДАЛЁННО"
+
+msgid "Remove from Cluster"
+msgstr "Убрать из кластера"
+
+msgid "Reset"
+msgstr "Сброс"
+
+msgid "Reset and clear"
+msgstr "Сбросить и очистить"
+
+msgid "Restart session"
+msgstr "Перезапустить сессию"
+
+msgid "Save session log..."
+msgstr "Сохранить журнал сессии..."
+
+msgid "Session"
+msgstr "Сессия"
+
+msgid "Set title with guessed hostname"
+msgstr "Задать заголовок по определённому имени хоста"
+
+msgid "Split"
+msgstr "Разделить"
+
+msgid "Take Screenshot"
+msgstr "Сделать снимок экрана"
+
+msgid "Temporary TAB Label change..."
+msgstr "Временно изменить имя вкладки..."
+
+msgid "Unsplit"
+msgstr "Отменить разделение"
+
+msgid "User variables..."
+msgstr "Пользовательские переменные..."
+
+msgid "Vertically"
+msgstr "Вертикально"
+
+msgid "Add to Cluster"
+msgstr "Добавить в кластер"
+
+msgid "Change to Cluster"
+msgstr "Сменить кластер"
+
+msgid "Add to selected cluster, with connections:"
+msgstr "Добавить в выбранный кластер, подключения:"
+
+msgid "Master socket at port %s was closed !!"
+msgstr "Мастер-сокет на порту %s был закрыт!!"
+
+msgid "This terminal is <b>DISCONNECTED</b>.\nPlease, start the connection before trying to <b>chain</b>."
+msgstr "Этот терминал <b>ОТКЛЮЧЁН</b>.\nСначала запустите подключение, прежде чем выстраивать <b>цепочку</b>."
+
+msgid "Please, <b>WAIT for current chain to finish</b> before starting a new one."
+msgstr "Подождите, пока <b>завершится текущая цепочка</b>, прежде чем запускать новую."
+
+msgid "No '<b>Expect/Send</b>' data available in:\n<b>%s (%s)</b>\nSo, there are <b>no commands to chain</b>"
+msgstr "Нет данных '<b>Expect/Send</b>' в:\n<b>%s (%s)</b>\nПоэтому <b>нечего выстраивать в цепочку</b>"
+
+msgid "Canceled '<b>%s</b>' execution of '<b>%s</b>'"
+msgstr "Отменено выполнение '<b>%s</b>' в '<b>%s</b>'"
+
+msgid "Please, wait at least <b>%s</b> seconds between Remote Commands Executions"
+msgstr "Подождите не менее <b>%s</b> секунд между запусками удалённых команд"
+
+msgid "Enter the String/RegExp of text to be *deleted* when pasting.\nUseful for, for example, deleting 'carriage return' from the text before pasting it."
+msgstr "Введите строку или регулярное выражение — текст, который будет *удалён* при вставке.\nНапример, так можно убрать из текста перевод строки перед вставкой."
+
+msgid "Use string or Perl RegExps (ex: \\n means \"carriage return\")"
+msgstr "Строка или Perl-регулярка (например, \\n означает «перевод строки»)"
+
+msgid "<b>Temporaly renaming label '%s'</b>"
+msgstr "<b>Временная смена имени вкладки '%s'</b>"
+
+msgid "Enter the new temporal label:"
+msgstr "Введите новое временное имя вкладки:"
+
+msgid "Settings as yml"
+msgstr "Настройки в формате YAML"
+
+msgid "Anonymized Data for DEBUG"
+msgstr "Обезличенные данные для отладки"
+
+msgid "You are about to create a file containing an anonymized version of your settings.\n\nThis file will contain your configuration settings without any sensitive personal data in it.  It is only useful for debugging purposes only. Do not use this file for backup purposes.\n\nCare has been taken to remove all personal information but no guarantee is given, you are the only responsible for any disclosed information.\nPlease review the exported data before sharing it with a third party.\n\n<b>Do you wish to continue?</b>"
+msgstr "Сейчас будет создан файл с обезличенной версией ваших настроек.\n\nВ него войдёт конфигурация без чувствительных персональных данных. Он пригоден только для отладки — не используйте его в качестве резервной копии.\n\nМы постарались удалить все персональные данные, но гарантий нет: ответственность за раскрытую информацию несёте только вы.\nПросмотрите выгруженные данные, прежде чем передавать их третьим лицам.\n\n<b>Продолжить?</b>"
+
+msgid "Export process has been canceled."
+msgstr "Экспорт отменён."
+
+msgid "EXPECT remote patterns AND-THEN-EXECUTE remote commands"
+msgstr "Ожидание удалённых шаблонов (EXPECT) с последующим выполнением удалённых команд"
+
+msgid "_Start Connection"
+msgstr "_Запустить подключение"
+
+msgid "_Cancel Quick connect"
+msgstr "_Отменить быстрое подключение"
+
+msgid "Are you sure you want to reset <b>all Ásbrú</b> statistics?\n\nThis action can not be undone!"
+msgstr "Вы уверены, что хотите сбросить статистику <b>всего Ásbrú</b>?\n\nЭто действие нельзя отменить!"
+
+msgid "Are you sure you want to reset statistics for group:\n\n<b>%s</b>\n\nThis action can not be undone!"
+msgstr "Вы уверены, что хотите сбросить статистику для группы:\n\n<b>%s</b>\n\nЭто действие нельзя отменить!"
+
+msgid "Are you sure you want to reset statistics for connection:\n\n<b>%s</b>\n\nThis action can not be undone!"
+msgstr "Вы уверены, что хотите сбросить статистику для подключения:\n\n<b>%s</b>\n\nЭто действие нельзя отменить!"
+
+msgid "Renaming node"
+msgstr "Переименование узла"
+
+msgid "Ásbrú GUI Password Removal"
+msgstr "Снятие защиты паролем Ásbrú GUI"
+
+msgid "Enter current Ásbrú GUI Password to remove protection..."
+msgstr "Введите текущий пароль защиты Ásbrú GUI, чтобы снять защиту..."
+
+
+msgid "Please, wait while file '%s' is being created..."
+msgstr "Пожалуйста, подождите, пока создаётся файл '%s'..."
+
+msgid "'%s' file succesfully saved to:\n\n"
+msgstr "Файл '%s' успешно сохранён:\n\n"
+
+msgid "ERROR: Wrong <b>OLD</b> password!!"
+msgstr "ОШИБКА: Неверный <b>СТАРЫЙ</b> пароль!!"
+
+msgid "GUI Password Change"
+msgstr "Смена пароля GUI"
+
+msgid "<b>GUI Password Change</b>"
+msgstr "<b>Смена пароля GUI</b>"
+
+msgid "Please, enter <b>OLD</b> GUI Password..."
+msgstr "Введите <b>СТАРЫЙ</b> пароль GUI..."
+
+msgid "Please, enter <b>NEW</b> GUI Password..."
+msgstr "Введите <b>НОВЫЙ</b> пароль GUI..."
+
+msgid "Please, <b>confirm NEW</b> GUI Password..."
+msgstr "Подтвердите <b>НОВЫЙ</b> пароль GUI..."
+
+msgid "<b>ERROR</b>: Provided <b>NEW</b> passwords <span color=\"red\"><b>DO NOT MATCH</b></span>!!!"
+msgstr "<b>ОШИБКА</b>: Введённые <b>НОВЫЕ</b> пароли <span color=\"red\"><b>НЕ СОВПАДАЮТ</b></span>!!!"
+
+msgid "Please, enter a value for:'%s'"
+msgstr "Пожалуйста, введите значение для '%s'"
+
+msgid "<b>Please, check:</b>"
+msgstr "<b>Проверьте, пожалуйста:</b>"
+
+msgid "<b>before saving this connection data!!</b>"
+msgstr "<b>перед сохранением данных подключения!!</b>"
+
+msgid "<b>Please, check:</b>\n\nSOCKS IP / PORT can't be empty\n\n<b>before saving this connection data!!</b>"
+msgstr "<b>Проверьте, пожалуйста:</b>\n\nSOCKS IP / PORT не могут быть пустыми\n\n<b>перед сохранением данных подключения!!</b>"
+
+msgid "Correctly saved file '%s'"
+msgstr "Файл '%s' успешно сохранён"
+
+msgid "File '%s' could not be loaded as a screenshot file"
+msgstr "Файл '%s' не удалось загрузить как файл снимка экрана"
+
+msgid "Pipe output"
+msgstr "Вывод канала"
+
+msgid " <b>Terminals:</b> "
+msgstr " <b>Терминалы:</b> "
+
+msgid " <b>Expanded command:</b> "
+msgstr " <b>Развёрнутая команда:</b> "
+
+msgid " <b>Final output (locally piped):</b> "
+msgstr " <b>Итоговый вывод (локальный канал):</b> "
+
+msgid "List of Terminals where the locally PIPEd command was executed"
+msgstr "Список терминалов, где выполнялась команда с локальным каналом"
+
+msgid "Always On Top"
+msgstr "Поверх всех окон"
+
+msgid "Authentication is set to Manual.\nExpect disabled."
+msgstr "Для аутентификации задано «Вручную».\nExpect отключён."
+
+msgid "If selected, use a SSH jump host for this connection.\n\nAn alternative to SSH tunneling to access internal machines through gateway."
+msgstr "Если выбрано, использовать SSH jump host для этого подключения.\n\nАльтернатива SSH-туннелированию для доступа к внутренним машинам через шлюз."
+
+msgid "If selected, use a SSH tunnel to simulate a jump host for this connection."
+msgstr "Если выбрано, использовать SSH-туннель в качестве jump host для этого подключения."
+
+msgid "Tray icon not available, install an extension for tray functionality, <a href=\"https://docs.asbru-cm.net/Manual/Preferences/SytemTrayExtensions/\">see online help for more details</a>."
+msgstr "Значок в системном трее недоступен: установите расширение для поддержки трея, <a href=\"https://docs.asbru-cm.net/Manual/Preferences/SytemTrayExtensions/\">подробности в онлайн-справке</a>."
+
+msgid "%s (v%s): Power Cluster Controller"
+msgstr "%s (v%s): Контроллер Power-кластеров"
+
+msgid "%s : Message"
+msgstr "%s : Сообщение"
+
+msgid "Confirm action : %s"
+msgstr "Подтверждение действия : %s"
+
+msgid "%s : %s : Find in Terminal"
+msgstr "%s : %s : Поиск в терминале"
+
+msgid "Select local command(s) to execute:"
+msgstr "Выберите локальные команды для выполнения:"
+
+msgid " %d lines matching '%s': "
+msgstr " Строк с совпадением: %d ('%s') "
+
+msgid "Find"
+msgstr "Найти"
+
+msgid "Show _messages"
+msgstr "Показать _сообщения"
+
+msgid "Hide _messages"
+msgstr "Скрыть _сообщения"
+
+msgid "Enter Regular Expression to look for:"
+msgstr "Введите регулярное выражение для поиска:"
+
+msgid "Case sensitive"
+msgstr "Учитывать регистр"
+
+msgid "Line #"
+msgstr "№ строки"
+
+msgid "Line contents"
+msgstr "Содержимое строки"
+
+msgid "Contents of current log:"
+msgstr "Содержимое текущего журнала:"
+
+msgid "Lines matching string:"
+msgstr "Строки с совпадениями:"
+
+msgid "PLEASE, WAIT. SEARCHING..."
+msgstr "ПОЖАЛУЙСТА, ПОДОЖДИТЕ. ИДЁТ ПОИСК..."
+
+msgid " PLEASE, WAIT. Searching... (%d lines matching '%s' so far in %d processed lines) "
+msgstr " ПОЖАЛУЙСТА, ПОДОЖДИТЕ. Идёт поиск... (совпадений: %d ('%s'), обработано строк: %d) "
+
+msgid "STOP SEARCH"
+msgstr "Остановить поиск"
+
+msgid " SEARCH WAS STOPPED WITH %d LINES MATCHING '%s' SO FAR!! "
+msgstr " ПОИСК ОСТАНОВЛЕН. Совпадений: %d ('%s') "
+
+msgid "Starting %s (v%s)"
+msgstr "Запуск %s (v%s)"
+
+msgid "Reading config..."
+msgstr "Чтение настроек..."
+
+msgid "Waiting for password..."
+msgstr "Ожидание пароля..."
+
+msgid "Building GUI..."
+msgstr "Собирается интерфейс..."
+
+msgid "Loading Connections..."
+msgstr "Загрузка соединений..."
+
+msgid "Finalizing..."
+msgstr "Завершение..."
+
+msgid ""
+"Enter string of kind: system | phone | 'dir' or\n"
+"leave empty and use the 'Line' option under the 'cu options' tab on the left"
+msgstr ""
+"Введите строку вида: system | phone | 'dir' или\n"
+"оставьте пустым и используйте опцию «Line» на вкладке параметров cu слева"
+
+msgid "Enter a TTY / Serial socket (eg: /dev/tty*)"
+msgstr "Введите TTY / сокет последовательного порта (например: /dev/tty*)"
+
+msgid "User name cannot be empty if User/Password authentication method selected"
+msgstr "Имя пользователя не может быть пустым, если выбран метод аутентификации User/Password"
+
+msgid "Full command line"
+msgstr "Полная командная строка"
+
+msgid "Full command line: "
+msgstr "Полная командная строка: "
+
+msgid ""
+"Full command line to execute, example:\n"
+"firefox http://www.google.es\n"
+"or\n"
+"xdg-open $HOME/Pictures/mounaint.jpg\n"
+"or\n"
+"/bin/bash -login\n"
+"etc..."
+msgstr ""
+"Полная командная строка для запуска, пример:\n"
+"firefox http://www.google.es\n"
+"или\n"
+"xdg-open $HOME/Pictures/mounaint.jpg\n"
+"или\n"
+"/bin/bash -login\n"
+"и т.д..."
+
+msgid "Selected saved MAC"
+msgstr "Выбран сохранённый MAC"
+
+
+msgid "Separate this connection window from the tabbed view, and put it in a separate window"
+msgstr "Отделить окно этого соединения от общего вида с вкладками и поместить в отдельное окно"
+
+msgid "Remove the split view and put each connection into its own tab"
+msgstr "Убрать разделение экрана и вернуть каждое соединение в отдельную вкладку"
+
+msgid "Resize terminals equally"
+msgstr "Выровнять размеры терминалов"
+
+msgid "Put this connection window into main tabbed window"
+msgstr "Вернуть окно соединения в основное окно с вкладками"
+
+msgid "Create a new cluster and put this connection in it"
+msgstr "Создать новый кластер и добавить это соединение в него"
+
+msgid "Bring up the Power Cluster Controller GUI"
+msgstr "Открыть интерфейс Power Cluster Controller"
+
+msgid "Exec the CONNECTIONS part of '%s' in this connection"
+msgstr "Выполнить часть CONNECTIONS для '%s' в этом соединении"
+
+msgid "Execute selected Ásbrú Script in this connection"
+msgstr "Выполнить выбранный скрипт Ásbrú в этом соединении"
+
+msgid "Send to this connection the selected command (keypresses)"
+msgstr "Отправить в это соединение выбранную команду (нажатия клавиш)"
+
+msgid "Send selected local/global/environment value to terminal"
+msgstr "Отправить в терминал выбранное локальное/глобальное значение или переменную окружения"
+
+msgid "Paste clipboard contents, but remove any Perl RegExp matching string from the appearing prompt GUI"
+msgstr "Вставить содержимое буфера обмена, удалив в появляющемся окне строки по Perl-регулярному выражению"
+
+msgid "Select file to save session log"
+msgstr "Выберите файл для сохранения журнала сессии"
+
+msgid "Interactive user input"
+msgstr "Интерактивный ввод пользователем"
+
+msgid "User will be prompted to provide a value with a text box (free data type)"
+msgstr "Пользователю будет предложено ввести значение в текстовом поле (произвольный тип данных)"
+
+msgid "Tee remote output to a local file"
+msgstr "Записать удалённый вывод в локальный файл"
+
+msgid "The given command line will be executed, and its output will be saved in provided file (after TEE:...) LOCALLY"
+msgstr "Указанная команда будет выполнена, а её вывод — сохранён в указанный файл (после TEE:...) ЛОКАЛЬНО"
+
+msgid "Pipe remote output throught local command"
+msgstr "Направить удалённый вывод через локальную команду"
+
+msgid "The given command line will be remotely executed, and its output will be piped throught the provide command (after PIPE:...) LOCALLY"
+msgstr "Указанная команда будет выполнена удалённо, а её вывод — передан через указанную команду (после PIPE:...) ЛОКАЛЬНО"
+
+msgid "This allows you to select the value to be returned, based on another value's match againt a Perl Regular Expression"
+msgstr "Позволяет выбрать возвращаемое значение по совпадению другого значения с Perl-регулярным выражением"
+
+msgid "Save picture as..."
+msgstr "Сохранить изображение как..."
+
+msgid "Select file to save screenshot"
+msgstr "Выберите файл для сохранения снимка экрана"
+
+msgid "This keybind will not be available when <b>%s</b> is visible."
+msgstr "Это сочетание клавиш будет недоступно, пока открыто окно <b>%s</b>."
+
+msgid ""
+"This keybind will not be available for window <b>%s</b>\n"
+"when <b>%s</b> is visible."
+msgstr ""
+"Это сочетание клавиш будет недоступно для окна <b>%s</b>\n"
+"когда <b>%s</b> открыто."
+
+msgid "Connect to"
+msgstr "Подключиться к"
+
+msgid "Perl files (.pl)"
+msgstr "Файлы Perl (.pl)"
+
+msgid "Bad key/master password"
+msgstr "Неверный ключ/мастер-пароль"
+
+msgid ""
+"These entries accept Regular Expressions,like:\n"
+"^server\\d+\n"
+"or\n"
+"conn.*\\d{1,3}$\n"
+"or any other Perl RegExp"
+msgstr ""
+"Эти поля принимают регулярные выражения, например:\n"
+"^server\\d+\n"
+"или\n"
+"conn.*\\d{1,3}$\n"
+"или любое другое Perl-регулярное выражение"
+
+msgid "Chinese for Taiwan Multi-byte set."
+msgstr "Китайская многобайтовая кодировка для Тайваня."
+
+msgid "Used in Japan.  Each character is 2 octets."
+msgstr "Используется в Японии. Каждый символ занимает 2 октета."
+
+msgid "Standardized by OSF, UNIX International, and UNIX Systems"
+msgstr "Стандартизировано консорциумом OSF, UNIX International и UNIX Systems"
+
+msgid "Chinese for People's Republic of China (PRC) mixed one byte,"
+msgstr "Китайская кодировка для КНР, смешанная однобайтовая,"
+
+msgid "This charset is an extension of csHalfWidthKatakana"
+msgstr "Эта кодировка является расширением csHalfWidthKatakana"

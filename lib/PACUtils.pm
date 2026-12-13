@@ -1,5 +1,7 @@
 package PACUtils;
 
+use Locale::gettext;
+
 ###############################################################################
 # This file is part of Ásbrú Connection Manager
 #
@@ -57,8 +59,10 @@ use vars qw($VERSION @ISA @EXPORT @EXPORT_OK);
 require Exporter;
 @ISA        = qw(Exporter);
 @EXPORT     = qw(
+    __t_desc
     _
     __
+    __t
     _screenshot
     _scale
     _pixBufFromFile
@@ -116,6 +120,14 @@ require Exporter;
 
 # END: Import Modules
 ###################################################################
+
+use POSIX qw(setlocale LC_ALL);
+use Locale::Messages ();
+my $I18N_DIR = -d "$RealBin/po" ? "$RealBin/po" : "$RealBin/../po";
+Locale::Messages::bindtextdomain('asbru-cm', $I18N_DIR);
+Locale::Messages::bind_textdomain_codeset('asbru-cm', 'UTF-8');
+$ENV{'LANG'} ||= $ENV{'LC_ALL'} || 'en_US.UTF-8';
+setlocale(LC_ALL, $ENV{'LANG'});
 
 ###################################################################
 # Define GLOBAL CLASS variables
@@ -259,7 +271,13 @@ sub __ {
     $str =~ s/>/&gt;/go;
 
     return $str;
-};
+}
+sub __t {
+    my $str = shift // '';
+
+    return Encode::decode('UTF-8', dgettext('asbru-cm', $str));
+}
+;
 
 sub __text {
     my $str = shift // '';
@@ -415,7 +433,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 3389);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryIP')->set_text($$cfg{ip} // '');
             _($self, 'entryUser')->set_sensitive(1);
@@ -442,7 +460,7 @@ sub _getMethods {
             _($self, 'labelLocalMacros')->set_sensitive(0);
             _($self, 'labelVariables')->set_sensitive(0);
             _($self, 'labelTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -486,7 +504,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 3389);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryIP')->set_text($$cfg{ip} // '');
             _($self, 'entryUser')->set_sensitive(1);
@@ -513,7 +531,7 @@ sub _getMethods {
             _($self, 'labelLocalMacros')->set_sensitive(0);
             _($self, 'labelVariables')->set_sensitive(0);
             _($self, 'labelTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -554,7 +572,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 5900);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryIP')->set_text($$cfg{ip} // '');
             _($self, 'vboxAuthMethod')->set_sensitive(1);
@@ -581,7 +599,7 @@ sub _getMethods {
             _($self, 'labelLocalMacros')->set_sensitive(0);
             _($self, 'labelVariables')->set_sensitive(0);
             _($self, 'labelTerminalOptions')->set_sensitive(0);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -610,7 +628,7 @@ sub _getMethods {
             _($self, 'framePort')->set_sensitive(0);
             _($self, 'entryPort')->set_value(0);
             _($self, 'labelIP')->set_text('System / Phone / "dir": ');
-            _($self, 'entryIP')->set_property('tooltip-markup', "Enter string of kind: system | phone | 'dir' or\nleave empty and use the 'Line' option under the 'cu options' tab on the left");
+            _($self, 'entryIP')->set_property('tooltip-markup', __t("Enter string of kind: system | phone | 'dir' or\nleave empty and use the 'Line' option under the 'cu options' tab on the left"));
             _($self, 'entryIP')->set_text($$cfg{ip} // '');
             _($self, 'entryUser')->set_text('');
             _($self, 'entryPassword')->set_text('');
@@ -631,7 +649,7 @@ sub _getMethods {
             _($self, 'frameLocalMacros')->set_sensitive(1);
             _($self, 'frameVariables')->set_sensitive(1);
             _($self, 'frameTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -673,7 +691,7 @@ sub _getMethods {
             _($self, 'framePort')->set_sensitive(0);
             _($self, 'entryPort')->set_value(0);
             _($self, 'labelIP')->set_text('TTY Socket: ');
-            _($self, 'entryIP')->set_property('tooltip-markup', 'Enter a TTY / Serial socket (eg: /dev/tty*)');
+            _($self, 'entryIP')->set_property('tooltip-markup', __t('Enter a TTY / Serial socket (eg: /dev/tty*)'));
             _($self, 'entryIP')->set_text($$cfg{ip} // '');
             _($self, 'entryUser')->set_text($$cfg{user} // '');
             _($self, 'entryPassword')->set_text($$cfg{pass} // '');
@@ -698,7 +716,7 @@ sub _getMethods {
             _($self, 'frameLocalMacros')->set_sensitive(1);
             _($self, 'frameVariables')->set_sensitive(1);
             _($self, 'frameTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -729,7 +747,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_value(23);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the host to connect to');
             _($self, 'entryUser')->set_text('');
             _($self, 'entryPassword')->set_text('');
@@ -745,7 +763,7 @@ sub _getMethods {
             _($self, 'labelLocalMacros')->set_sensitive(1);
             _($self, 'labelVariables')->set_sensitive(1);
             _($self, 'labelTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'frameExpect')->set_sensitive(1);
             _($self, 'frameRemoteMacros')->set_sensitive(1);
             _($self, 'frameLocalMacros')->set_sensitive(1);
@@ -769,7 +787,7 @@ sub _getMethods {
                 push(@faults, 'IP/Hostname cannot be empty');
             }
             if (_($self, 'rbCfgAuthUserPass')->get_active() && !_($self, 'entryUser')->get_chars(0, -1)) {
-                push(@faults, 'User name cannot be empty if User/Password authentication method selected');
+                push(@faults, __t('User name cannot be empty if User/Password authentication method selected'));
             }
 
             return @faults;
@@ -786,7 +804,7 @@ sub _getMethods {
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_range(0, 65536);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 22);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryUser')->set_text($$cfg{user} // '');
             _($self, 'entryPassword')->set_text($$cfg{pass} // '');
@@ -812,7 +830,7 @@ sub _getMethods {
             _($self, 'frameLocalMacros')->set_sensitive(1);
             _($self, 'frameVariables')->set_sensitive(1);
             _($self, 'frameTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive($autossh);
             _($self, 'cbAutossh')->set_active($$cfg{'autossh'});
         },
@@ -850,7 +868,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 22);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryUser')->set_text($$cfg{user} // '');
             _($self, 'entryPassword')->set_text($$cfg{pass} // '');
@@ -877,7 +895,7 @@ sub _getMethods {
             _($self, 'frameLocalMacros')->set_sensitive(1);
             _($self, 'frameVariables')->set_sensitive(1);
             _($self, 'frameTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -915,7 +933,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(0);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 80);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryUser')->set_text($$cfg{user} // '');
             _($self, 'entryPassword')->set_text($$cfg{pass} // '');
@@ -942,7 +960,7 @@ sub _getMethods {
             _($self, 'frameLocalMacros')->set_sensitive(1);
             _($self, 'frameVariables')->set_sensitive(1);
             _($self, 'frameTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -982,7 +1000,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 23);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryIP')->set_text($$cfg{ip} // '');
             _($self, 'entryUser')->set_text($$cfg{user} // '');
@@ -1009,7 +1027,7 @@ sub _getMethods {
             _($self, 'frameLocalMacros')->set_sensitive(1);
             _($self, 'frameVariables')->set_sensitive(1);
             _($self, 'frameTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -1053,7 +1071,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 22);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryUser')->set_text($$cfg{user} // '');
             _($self, 'entryPassword')->set_text($$cfg{pass} // '');
@@ -1080,7 +1098,7 @@ sub _getMethods {
             _($self, 'frameLocalMacros')->set_sensitive(1);
             _($self, 'frameVariables')->set_sensitive(1);
             _($self, 'frameTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -1119,7 +1137,7 @@ sub _getMethods {
             #_($self, 'vboxVarious')->set_sensitive(1);
             _($self, 'framePort')->set_sensitive(1);
             _($self, 'entryPort')->set_value($method eq $$cfg{method} ? $$cfg{port} : 21);
-            _($self, 'labelIP')->set_text('Host: ');
+            _($self, 'labelIP')->set_text(__t('Host: '));
             _($self, 'entryIP')->set_property('tooltip-markup', 'IP or Hostname of the machine to connect to');
             _($self, 'entryUser')->set_text($$cfg{user} // '');
             _($self, 'entryPassword')->set_text($$cfg{pass} // '');
@@ -1145,7 +1163,7 @@ sub _getMethods {
             _($self, 'frameLocalMacros')->set_sensitive(1);
             _($self, 'frameVariables')->set_sensitive(1);
             _($self, 'frameTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -1160,7 +1178,7 @@ sub _getMethods {
             my @faults;
 
             if (_($self, 'entryIP')->get_chars(0, -1) eq '') {
-                push(@faults, 'Full command line');
+                push(@faults, __t('Full command line'));
             }
 
             return @faults;
@@ -1172,8 +1190,8 @@ sub _getMethods {
             _($self, 'imageMethod')->set_from_pixbuf($pixbuf);
             _($self, 'imageConnOptions')->set_from_pixbuf($pixbuf);
             #_($self, 'vboxVarious')->set_sensitive(0);
-            _($self, 'labelIP')->set_text('Full command line: ');
-            _($self, 'entryIP')->set_property('tooltip-markup', "Full command line to execute, example:\nfirefox http://www.google.es\nor\nxdg-open \$HOME/Pictures/mounaint.jpg\nor\n/bin/bash -login\netc...");
+            _($self, 'labelIP')->set_text(__t('Full command line: '));
+            _($self, 'entryIP')->set_property('tooltip-markup', __t("Full command line to execute, example:\nfirefox http://www.google.es\nor\nxdg-open \$HOME/Pictures/mounaint.jpg\nor\n/bin/bash -login\netc..."));
             _($self, 'framePort')->set_sensitive(0);
             _($self, 'entryPort')->set_value(0);
             _($self, 'entryUser')->set_text('');
@@ -1195,7 +1213,7 @@ sub _getMethods {
             _($self, 'labelLocalMacros')->set_sensitive(1);
             _($self, 'labelVariables')->set_sensitive(1);
             _($self, 'labelTerminalOptions')->set_sensitive(1);
-            _($self, 'labelCmdLineOptions')->set_markup(" <b>$method</b> command line options");
+            _($self, 'labelCmdLineOptions')->set_markup(sprintf(__t(" <b>%s</b> command line options"), $method));
             _($self, 'cbAutossh')->set_sensitive(0);
             _($self, 'cbAutossh')->set_active(0);
         },
@@ -1336,15 +1354,15 @@ sub _menuFavouriteConnections {
             push(@fav, {
                 label => $name,
                 stockicon => $PACMain::UNITY ? '' : "asbru-method-$$cfg{'environments'}{$uuid}{'method'}",
-                tooltip => $$cfg{'environments'}{$uuid}{'description'},
+                tooltip => __t_desc($$cfg{'environments'}{$uuid}{'description'}),
                 submenu => [
-                    {label => 'Start',
+                    {label => __t('Start'),
                         stockicon => $PACMain::UNITY ? '' : 'gtk-media-play',
                         code => sub {
                             $PACMain::FUNCS{_MAIN}->_launchTerminals([[$uuid]]);
                         }
                     }, {
-                        label => "Chain with '$$terminal{_NAME}'",
+                        label => sprintf(__t(qq{Chain with '%s'}), $$terminal{_NAME}),
                         stockicon => $PACMain::UNITY ? '' : 'asbru-chain',
                         sensitive => $$terminal{CONNECTED},
                         code => sub {
@@ -1357,7 +1375,7 @@ sub _menuFavouriteConnections {
             push(@fav, {
                 label => $name,
                 stockicon => $PACMain::UNITY ? '' : "asbru-method-$$cfg{'environments'}{$uuid}{'method'}",
-                tooltip => $$cfg{'environments'}{$uuid}{'description'},
+                tooltip => __t_desc($$cfg{'environments'}{$uuid}{'description'}),
                 code => sub {
                     $PACMain::FUNCS{_MAIN}->_launchTerminals([[$uuid]]);
                 }
@@ -1414,22 +1432,22 @@ sub _menuAvailableConnections {
             push(@tray_menu_items, {
                 label => $this_name,
                 stockicon => $PACMain::UNITY ? '' : 'asbru-group-closed',
-                tooltip => $$cfg{'environments'}{$this_uuid}{'description'} // '',
+                tooltip => __t_desc($$cfg{'environments'}{$this_uuid}{'description'}) // '',
                 submenu => _menuAvailableConnections($$elem_hash{'children'}, $terminal)
             });
         } elsif ($terminal) {
             push(@tray_menu_items, {
                 label => $this_name,
                 stockicon => $PACMain::UNITY ? '' : "asbru-method-$$cfg{'environments'}{$this_uuid}{'method'}",
-                tooltip => $$cfg{'environments'}{$this_uuid}{'description'},
+                tooltip => __t_desc($$cfg{'environments'}{$this_uuid}{'description'}),
                 submenu => [{
-                        label => 'Start',
+                        label => __t('Start'),
                         stockicon => $PACMain::UNITY ? '' : 'gtk-media-play',
                         code => sub {
                             $PACMain::FUNCS{_MAIN}->_launchTerminals([[$this_uuid]]);
                         }
                     }, {
-                        label => "Chain with '$$terminal{_NAME}'",
+                        label => sprintf(__t(qq{Chain with '%s'}), $$terminal{_NAME}),
                         stockicon => $PACMain::UNITY ? '' : 'asbru-chain',
                         sensitive => $$terminal{CONNECTED},
                         code => sub {
@@ -1442,7 +1460,7 @@ sub _menuAvailableConnections {
             push(@tray_menu_items, {
                 label => $this_name,
                 stockicon => $PACMain::UNITY ? '' : "asbru-method-$$cfg{'environments'}{$this_uuid}{'method'}",
-                tooltip => $$cfg{'environments'}{$this_uuid}{'description'},
+                tooltip => __t_desc($$cfg{'environments'}{$this_uuid}{'description'}),
                 code => sub {
                     $PACMain::FUNCS{_MAIN}->_launchTerminals([[$this_uuid]]);
                 }
@@ -1589,12 +1607,12 @@ sub _wAddRenameNode {
         $name = $$cfg{'environments'}{$uuid}{'name'};
         $parent_name = $$cfg{'environments'}{$$cfg{'environments'}{$uuid}{'parent'}}{'name'} // '';
         $title = $$cfg{'environments'}{$uuid}{'title'};
-        $lblup = "Renaming node <b>@{[__($name)]}</b>";
+        $lblup = __t('Renaming node') . " <b>@{[__($name)]}</b>";
     } elsif ($action eq 'add') {
         $name = '';
         $parent_name = $$cfg{'environments'}{$uuid}{'name'};
         $title = $uuid eq '__PAC__ROOT__' || ! $$cfg{defaults}{'append group name'} ? '' : ($parent_name eq '' ? '' : " - $parent_name");
-        $lblup = "Adding new node into <b>" . ($uuid eq '__PAC__ROOT__' ? 'ROOT' : __($parent_name)) . "</b>";
+        $lblup = __t("Adding new node into <b>") . ($uuid eq '__PAC__ROOT__' ? __t('ROOT') : __($parent_name)) . __t("</b>");
     }
 
     my %w;
@@ -1639,7 +1657,7 @@ sub _wAddRenameNode {
     # Create label
     $w{window}{gui}{lbl1} = Gtk3::Label->new();
     $w{window}{gui}{hbox1}->pack_start($w{window}{gui}{lbl1}, 0, 1, 0);
-    $w{window}{gui}{lbl1}->set_text('Enter new NAME ');
+    $w{window}{gui}{lbl1}->set_text(__t('Enter new NAME '));
 
     # Create the entry widget
     $w{window}{gui}{entry1} = Gtk3::Entry->new();
@@ -1659,7 +1677,7 @@ sub _wAddRenameNode {
     # Create label
     $w{window}{gui}{lbl2} = Gtk3::Label->new();
     $w{window}{gui}{hbox2}->pack_start($w{window}{gui}{lbl2}, 0, 1, 0);
-    $w{window}{gui}{lbl2}->set_text('Enter new TITLE ');
+    $w{window}{gui}{lbl2}->set_text(__t('Enter new TITLE '));
 
     # Create the entry widget
     $w{window}{gui}{entry2} = Gtk3::Entry->new();
@@ -1840,7 +1858,7 @@ sub _wMessage {
     $windowConfirm->get_style_context()->add_class($class);
     $windowConfirm->set_markup($msg);
     $windowConfirm->set_icon_name('asbru-app-big');
-    $windowConfirm->set_title("$APPNAME : Message");
+    $windowConfirm->set_title(sprintf(__t("%s : Message"), $APPNAME));
 
     # The message can be selected by user (eg for copy/paste)
     if ($selectable) {
@@ -1959,7 +1977,7 @@ sub _wConfirm {
     $windowConfirm->set_markup($msg);
     $windowConfirm->add_buttons('gtk-cancel'=> 'no', 'gtk-ok' => 'yes');
     $windowConfirm->set_icon_name('asbru-app-big');
-    $windowConfirm->set_title("Confirm action : $APPNAME");
+    $windowConfirm->set_title(sprintf(__t("Confirm action : %s"), $APPNAME));
     $windowConfirm->set_default_response($default);
 
     $windowConfirm->show_all();
@@ -1989,7 +2007,7 @@ sub _wYesNoCancel {
     $windowConfirm->set_markup($msg);
     $windowConfirm->add_buttons('gtk-cancel'=> 'cancel','gtk-no'=> 'no','gtk-yes' => 'yes');
     $windowConfirm->set_icon_name('asbru-app-big');
-    $windowConfirm->set_title("Confirm action : $APPNAME");
+    $windowConfirm->set_title(sprintf(__t("Confirm action : %s"), $APPNAME));
 
     $windowConfirm->show_all();
     my $close = $windowConfirm->run();
@@ -2004,31 +2022,31 @@ sub _wSetPACPassword {
 
     # Ask for old password
     if ($ask_old) {
-        my $old_pass = _wEnterValue($$self{_WINDOWCONFIG}, 'GUI Password Change', "Please, enter <b>OLD</b> GUI Password...", undef, 0, 'asbru-protected');
+        my $old_pass = _wEnterValue($$self{_WINDOWCONFIG}, __t('GUI Password Change'), __t("Please, enter <b>OLD</b> GUI Password..."), undef, 0, 'asbru-protected');
         if (!defined $old_pass) {
             return 0;
         }
 
         if ($CIPHER->encrypt_hex($old_pass) ne $$self{_CFG}{'defaults'}{'gui password'}) {
-            _wMessage($$self{_WINDOWCONFIG}, "ERROR: Wrong <b>OLD</b> password!!");
+            _wMessage($$self{_WINDOWCONFIG}, __t("ERROR: Wrong <b>OLD</b> password!!"));
             return 0;
         }
     }
 
     # Ask for new password
-    my $new_pass1 = _wEnterValue($$self{_WINDOWCONFIG}, '<b>GUI Password Change</b>', "Please, enter <b>NEW</b> GUI Password...", undef, 0, 'asbru-protected');
+    my $new_pass1 = _wEnterValue($$self{_WINDOWCONFIG}, __t('<b>GUI Password Change</b>'), __t("Please, enter <b>NEW</b> GUI Password..."), undef, 0, 'asbru-protected');
     if (!defined $new_pass1) {
         return 0;
     }
 
     # Re-type new password
-    my $new_pass2 = _wEnterValue($$self{_WINDOWCONFIG}, '<b>GUI Password Change</b>', "Please, <b>confirm NEW</b> GUI Password...", undef, 0, 'asbru-protected');
+    my $new_pass2 = _wEnterValue($$self{_WINDOWCONFIG}, __t('<b>GUI Password Change</b>'), __t("Please, <b>confirm NEW</b> GUI Password..."), undef, 0, 'asbru-protected');
     if (!defined $new_pass2) {
         return 0;
     }
 
     if ($new_pass1 ne $new_pass2) {
-        _wMessage($$self{_WINDOWCONFIG}, '<b>ERROR</b>: Provided <b>NEW</b> passwords <span color="red"><b>DO NOT MATCH</b></span>!!!');
+        _wMessage($$self{_WINDOWCONFIG}, __t('<b>ERROR</b>: Provided <b>NEW</b> passwords <span color="red"><b>DO NOT MATCH</b></span>!!!'));
         return 0;
     }
 
@@ -2304,7 +2322,7 @@ sub _cfgSanityCheck {
 
         $$cfg{'environments'}{$uuid}{'_protected'} //= 0;
         $$cfg{'environments'}{$uuid}{'parent'} //= '__PAC__ROOT__';
-        $$cfg{'environments'}{$uuid}{'description'} //= "Connection with '$$cfg{'environments'}{$uuid}{'name'}'";
+        $$cfg{'environments'}{$uuid}{'description'} //= sprintf(__t("Connection with '%s'"), $$cfg{'environments'}{$uuid}{'name'});
         $$cfg{'environments'}{$uuid}{'title'} //= $$cfg{'environments'}{$uuid}{'name'};
         $$cfg{'environments'}{$uuid}{'ip'} //= '';
         $$cfg{'environments'}{$uuid}{'port'} = defined $$cfg{'environments'}{$uuid}{'port'} ? $$cfg{'environments'}{$uuid}{'port'} || '0' : 22;
@@ -2964,7 +2982,7 @@ sub _subst {
             my $desc = $1;
             my $var = $2;
             my @list = split('\|', $var);
-            ($ret, $pos) = _wEnterValue(undef, "<b>Choose variable value:</b>" , $desc, \@list);
+            ($ret, $pos) = _wEnterValue(undef, __t("<b>Choose variable value:</b>") , $desc, \@list);
             $string =~ s/<ASK:(.+?)\|(.+?)>/$ret/;
             $ret = $string;
         }
@@ -3066,7 +3084,7 @@ sub _wakeOnLan {
 
     # Create the dialog window,
     $w{window}{data} = Gtk3::Dialog->new_with_buttons(
-        "$APPNAME (v$APPVERSION) : Wake On LAN",
+        sprintf('%s (v%s) : %s', $APPNAME, $APPVERSION, __t('Wake On LAN')),
         undef,
         'modal',
         'gtk-cancel' => 'cancel',
@@ -3081,7 +3099,7 @@ sub _wakeOnLan {
     $w{window}{data}->set_transient_for($PACMain::FUNCS{_MAIN}{_GUI}{main});
 
     # Banner
-    $w{window}{gui}{banner} = PACUtils::_createBanner('asbru-wol.svg', 'Wake On LAN');
+    $w{window}{gui}{banner} = PACUtils::_createBanner('asbru-wol.svg', __t('Wake On LAN'));
     $w{window}{data}->get_content_area->pack_start($w{window}{gui}{banner}, 0, 1, 0);
 
     # Create an HBox to contain a picture and a label
@@ -3093,7 +3111,7 @@ sub _wakeOnLan {
     # Create 1st label
     $w{window}{gui}{lblup} = Gtk3::Label->new();
     $w{window}{gui}{hbox}->pack_start($w{window}{gui}{lblup}, 1, 1, 0);
-    $w{window}{gui}{lblup}->set_markup("<b>Enter the following data and press 'OK' to send Magic Packet:</b>");
+    $w{window}{gui}{lblup}->set_markup(__t("<b>Enter the following data and press 'OK' to send Magic Packet:</b>"));
 
     $w{window}{gui}{table} = Gtk3::Table->new(3, 3, 0);
     $w{window}{gui}{table}->set_margin_top(10);
@@ -3103,7 +3121,7 @@ sub _wakeOnLan {
     # Create MAC label
     $w{window}{gui}{lblmac} = Gtk3::Label->new();
     $w{window}{gui}{table}->attach_defaults($w{window}{gui}{lblmac}, 0, 1, 0, 1);
-    $w{window}{gui}{lblmac}->set_text('MAC Address: ');
+    $w{window}{gui}{lblmac}->set_text(__t('MAC Address: '));
 
     # Create MAC entry widget
     $w{window}{gui}{entrymac} = Gtk3::Entry->new();
@@ -3119,7 +3137,7 @@ sub _wakeOnLan {
     # Create HOST label
     $w{window}{gui}{lblip} = Gtk3::Label->new();
     $w{window}{gui}{table}->attach_defaults($w{window}{gui}{lblip}, 0, 1, 1, 2);
-    $w{window}{gui}{lblip}->set_text('Host: ');
+    $w{window}{gui}{lblip}->set_text(__t('Host: '));
 
     # Create HOST entry widget
     $w{window}{gui}{entryip} = Gtk3::Entry->new();
@@ -3135,7 +3153,7 @@ sub _wakeOnLan {
     # Create PORT label
     $w{window}{gui}{lblport} = Gtk3::Label->new();
     $w{window}{gui}{table}->attach_defaults($w{window}{gui}{lblport}, 0, 1, 2, 3);
-    $w{window}{gui}{lblport}->set_text('Port Number: ');
+    $w{window}{gui}{lblport}->set_text(__t('Port Number: '));
 
     # Create PORT entry widget
     $w{window}{gui}{entryport} = Gtk3::SpinButton->new_with_range(1, 65535, 1);
@@ -3144,7 +3162,7 @@ sub _wakeOnLan {
     $w{window}{gui}{entryport}->set_activates_default(1);
 
     # Send to broadcast
-    $w{window}{gui}{cbbroadcast} = Gtk3::CheckButton->new_with_label('Send to broadcast');
+    $w{window}{gui}{cbbroadcast} = Gtk3::CheckButton->new_with_label(__t('Send to broadcast'));
     $w{window}{gui}{cbbroadcast}->set_active(1);
     $w{window}{gui}{cbbroadcast}->set_sensitive($ip);
     $w{window}{gui}{hbox2} = Gtk3::HBox->new(0, 0);
@@ -3211,11 +3229,11 @@ sub _wakeOnLan {
     } elsif (! $ip) {
         $w{window}{gui}{entrymac}->set_text($mac);
         $w{window}{gui}{entrymac}->select_region(0, length($mac));
-        $w{window}{gui}{lblstatus}->set_text('No IP/hostname to test reachability');
+        $w{window}{gui}{lblstatus}->set_text(__t('No IP/hostname to test reachability'));
     } else {
         $w{window}{gui}{entrymac}->set_text($mac);
         $w{window}{gui}{entrymac}->select_region(0, length($mac));
-        $w{window}{gui}{lblstatus}->set_text("Selected saved MAC");
+        $w{window}{gui}{lblstatus}->set_text(__t("Selected saved MAC"));
     }
 
     ##########################################################
@@ -3236,9 +3254,9 @@ sub _wakeOnLan {
     my $broadcast = $w{window}{gui}{cbbroadcast}->get_active();
 
     # Prepare UDP socket
-    socket(S, PF_INET, SOCK_DGRAM, getprotobyname('udp')) || die "ERROR: Can't create socket ($!)";
+    socket(S, PF_INET, SOCK_DGRAM, getprotobyname('udp')) || die __t("ERROR: Can't create socket") . " ($!)";
     if ($broadcast) {
-        setsockopt(S, SOL_SOCKET, SO_BROADCAST, 1) || die "ERROR: Can't change socket properties ($!)";
+        setsockopt(S, SOL_SOCKET, SO_BROADCAST, 1) || die __t("ERROR: Can't change socket properties") . " ($!)";
     }
 
     # Prepare the magic packet (6 times the hex 'ff' and 16 times the 'clean' MAC addresss)
@@ -3255,13 +3273,13 @@ sub _wakeOnLan {
     } else {
         $SIZE = length($MAGIC);
         if ($ip) {
-            $ipaddr = inet_aton($ip) || die "ERROR: Unknown host: $ip";
+            $ipaddr = inet_aton($ip) || die sprintf(__t("ERROR: Unknown host: %s"), $ip);
         }
-        $paddr = sockaddr_in($port, $ipaddr) || die "ERROR: Sockaddr_in failed ($!)";
+        $paddr = sockaddr_in($port, $ipaddr) || die __t("ERROR: Sockaddr_in failed") . " ($!)";
     }
 
     if (! send(S, $MAGIC, $SIZE, $paddr)) {
-        _wMessage($PACMain::FUNCS{_MAIN}{_GUI}{main}, "ERROR: Sending magic packet to $ip (MAC: $mac) failed:\n$!");
+        _wMessage($PACMain::FUNCS{_MAIN}{_GUI}{main}, sprintf(__t("ERROR: Sending magic packet to %s (MAC: %s) failed:\n"), $ip, $mac) . $!);
         return $mac;
     } else {
         send(S, $MAGIC, $SIZE, $paddr);
@@ -3278,7 +3296,7 @@ sub _wakeOnLan {
             send(S, $MAGIC, $SIZE, sockaddr_in(9, $ipaddr));
         }
 
-        _wMessage($PACMain::FUNCS{_MAIN}{_GUI}{main}, "Wake On Lan 'Magic Packet'\nCORRECTLY sent to " . ($broadcast ? 'BROADCAST' : "IP: $ip") . "\n(MAC: $mac)");
+        _wMessage($PACMain::FUNCS{_MAIN}{_GUI}{main}, sprintf(__t("Wake On Lan 'Magic Packet'\nCORRECTLY sent to %s\n(MAC: %s)"), ($broadcast ? __t('BROADCAST') : "IP: $ip"), $mac));
     }
 
     return $mac;
@@ -3294,7 +3312,7 @@ sub _deleteOldestSessionLog {
         return 1;
     }
 
-    opendir(my $F, $folder) or die "ERROR: Could not open folder '$folder' for reading: $!";
+    opendir(my $F, $folder) or die __t("ERROR: Could not open folder") . " '$folder' for reading: $!";
 
     my @total;
     foreach my $file (readdir $F) {
@@ -3313,7 +3331,7 @@ sub _deleteOldestSessionLog {
 
     my $i = 0;
     foreach my $file (sort {$a cmp $b} @total) {
-        unlink $file or die "ERROR: Could not delete oldest log file '$file': $!";
+        unlink $file or die __t("ERROR: Could not delete oldest log file") . " '$file': $!";
         if ((scalar(@total) - $max) <= $i++) {
             last;
         }
@@ -3394,7 +3412,7 @@ sub _purgeUnusedOrMissingScreenshots {
         }
     }
 
-    opendir(my $dir, "$CFG_DIR/screenshots") or die "ERROR: Could not open dir '$CFG_DIR/screenshots' for reading: $!";
+    opendir(my $dir, "$CFG_DIR/screenshots") or die __t("ERROR: Could not open dir") . " '$CFG_DIR/screenshots' for reading: $!";
     while (my $file = readdir($dir)) {
         if ($file =~ /^\.|\.\.$/go) {
             next;
@@ -3459,7 +3477,7 @@ sub _getEncodings {
         "ANSI_X3.110-1983" => "ECMA registry",
         "ANSI_X3.4-1968" => "ECMA registry",
         "ASMO_449" => "ECMA registry",
-        "Big5" => "Chinese for Taiwan Multi-byte set.",
+        "Big5" => __t("Chinese for Taiwan Multi-byte set."),
         "Big5-HKSCS" => "See (http://www.iana.org/assignments/charset-reg/Big5-HKSCS)",
         "BOCU-1" => "http://www.unicode.org/notes/tn6/",
         "BRF" => "See <http://www.iana.org/assignments/charset-reg/BRF>",
@@ -3494,12 +3512,12 @@ sub _getEncodings {
         "ES2" => "ECMA registry",
         "ES" => "ECMA registry",
         "EUC-KR" => "RFC-1557 (see also KS_C_5861-1992)",
-        "Extended_UNIX_Code_Fixed_Width_for_Japanese" => "Used in Japan.  Each character is 2 octets.",
-        "Extended_UNIX_Code_Packed_Format_for_Japanese" => "Standardized by OSF, UNIX International, and UNIX Systems",
+        "Extended_UNIX_Code_Fixed_Width_for_Japanese" => __t("Used in Japan.  Each character is 2 octets."),
+        "Extended_UNIX_Code_Packed_Format_for_Japanese" => __t("Standardized by OSF, UNIX International, and UNIX Systems"),
         "GB18030" => "Chinese IT Standardization Technical Committee",
         "GB_1988-80" => "ECMA registry",
         "GB_2312-80" => "ECMA registry",
-        "GB2312" => "Chinese for People's Republic of China (PRC) mixed one byte,",
+        "GB2312" => __t("Chinese for People's Republic of China (PRC) mixed one byte,"),
         "GBK" => "Chinese IT Standardization Technical Committee",
         "GOST_19768-74" => "ECMA registry",
         "greek7" => "ECMA registry",
@@ -3674,7 +3692,7 @@ sub _getEncodings {
         "SCSU" => "SCSU See (http://www.iana.org/assignments/charset-reg/SCSU)",
         "SEN_850200_B" => "ECMA registry",
         "SEN_850200_C" => "ECMA registry",
-        "Shift_JIS" => "This charset is an extension of csHalfWidthKatakana",
+        "Shift_JIS" => __t("This charset is an extension of csHalfWidthKatakana"),
         "T.101-G2" => "ECMA registry",
         "T.61-7bit" => "ECMA registry",
         "T.61-8bit" => "ECMA registry",
@@ -3915,6 +3933,21 @@ sub _doShellEscape {
 }
 
 1;
+
+sub __t_desc {
+    # Единственный разбор служебных шаблонов description для показа в UI
+    my $desc = shift // '';
+    if ($desc =~ /^Connection group '(.*)'$/) {
+        return sprintf(__t(qq{Connection group '%s'}), $1);
+    } elsif ($desc =~ /^Connection with '(.*)'$/) {
+        return sprintf(__t(qq{Connection with '%s'}), $1);
+    } elsif ($desc eq 'Quick Connection') {
+        return __t(qq{Quick Connection});
+    } elsif ($desc eq __t('Insert your comments for this connection here ...')) {
+        return __t(qq{Insert your comments for this connection here ...});
+    }
+    return $desc;
+}
 
 __END__
 
