@@ -3551,7 +3551,9 @@ sub _wPrePostExec {
                 next;
             }
         }
-        _vteFeed($$self{_GUI}{_VTE}, "${COL_YELL}Execute:${COL_RESET} $command ");
+        _vteFeed($$self{_GUI}{_VTE}, "${COL_YELL}Executing:${COL_RESET} $command ... ");
+        # Update GUI to show the command before executing it...
+        Gtk3::main_iteration() while Gtk3::events_pending();
         my $cmd = _subst($command, $$self{_CFG}, $$self{_UUID}, $$self{_UUID_TMP});
         # Launch the local command
         if ($wait) {
