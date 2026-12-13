@@ -4337,3 +4337,15 @@ msgstr "Китайская кодировка для КНР, смешанная 
 
 msgid "This charset is an extension of csHalfWidthKatakana"
 msgstr "Эта кодировка является расширением csHalfWidthKatakana"
+
+msgid "Preferences..."
+msgstr "Настройки..."
+
+msgid "Clusters..."
+msgstr "Кластеры..."
+
+msgid "Show Window"
+msgstr "Показать окно"
+
+msgid "Exit"
+msgstr "Выход"
