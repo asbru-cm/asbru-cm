@@ -199,7 +199,7 @@ sub _buildVar {
     $w{hbox} = Gtk3::HBox->new(0, 0);
 
     # Build label
-    $w{lbl1} = Gtk3::Label->new('Variable:');
+    $w{lbl1} = Gtk3::Label->new(__t('Variable:'));
     $w{hbox}->pack_start($w{lbl1}, 0, 1, 0);
 
     # Build entry
@@ -208,7 +208,7 @@ sub _buildVar {
     $w{var}->set_text($var);
 
     # Build label
-    $w{lbl2} = Gtk3::Label->new(' Value:');
+    $w{lbl2} = Gtk3::Label->new(__t('Value:'));
     $w{hbox}->pack_start($w{lbl2}, 0, 1, 0);
 
     # Build entry
@@ -216,7 +216,7 @@ sub _buildVar {
     $w{hbox}->pack_start($w{val}, 1, 1, 0);
     $w{val}->set_text($val);
 
-    $w{hide} = Gtk3::CheckButton->new('Hide');
+    $w{hide} = Gtk3::CheckButton->new(__t('Hide'));
     $w{hbox}->pack_start($w{hide}, 0, 1, 0);
     $w{hide}->set_active($hide);
     $w{hide}->signal_connect(toggled => sub {$w{val}->set_visibility(! $w{hide}->get_active);});

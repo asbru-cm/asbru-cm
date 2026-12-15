@@ -120,6 +120,18 @@ our $CFG_FILE_OLD   = "pac.yml";
 our $CFG_FILE       = "$CFG_DIR/$CFG_FILE_NAME";
 our $BACKUP_DIR     = "bak";
 our $APP_NAME       = PACUtils::_appName();
+# --- i18n pilot: use system locale for UI, keep ASBRU_LANG for terminal encoding ---
+$ENV{'LANG'} ||= $ENV{'LC_ALL'} || 'en_US.UTF-8';
+use POSIX qw(setlocale LC_ALL);
+# --- i18n pilot ---
+use FindBin qw($RealBin);
+use Locale::Messages qw(bindtextdomain textdomain bind_textdomain_codeset);
+bindtextdomain('asbru-cm', "$RealBin/po");
+bind_textdomain_codeset('asbru-cm', 'UTF-8');
+textdomain('asbru-cm');
+# --- end i18n pilot ---
+setlocale(LC_ALL, $ENV{'LANG'} || 'en_US.UTF-8');
+# --- end i18n pilot ---
 our $ASBRU_LANG     = 'en_US.UTF-8'; # no i18n support yet
 our $ASBRU;
 our $VERBOSE        = 0;
@@ -141,8 +153,8 @@ foreach my $arg (@ARGV) {
 }
 
 # Detect language
-print STDERR "INFO: Language detected : $ENV{'LANG'}, forcing to ${ASBRU_LANG}\n";
-$ENV{'LANG'} = $ASBRU_LANG;
+# print STDERR "INFO: Language detected : $ENV{'LANG'}, forcing to ${ASBRU_LANG}\n";  # i18n pilot: keep user locale
+# $ENV{'LANG'} = $ASBRU_LANG;  # i18n pilot: keep user locale
 
 # Check for Unity's systray-whitelist presence of 'asbru'
 my $wl = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} gsettings get com.canonical.Unity.Panel systray-whitelist 2>/dev/null`;

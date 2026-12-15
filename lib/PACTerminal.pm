@@ -252,7 +252,7 @@ sub new {
             if (defined $self->{_SOCKET_CONN}) {
                 $self->{_SOCKET_CONN}->close();
             }
-            _wMessage($$self{_PARENTWINDOW}, 'Master socket at port ' . $self->{_SOCKET_PORT} . ' was closed !!');
+            _wMessage($$self{_PARENTWINDOW}, sprintf(__t('Master socket at port %s was closed !!'), $self->{_SOCKET_PORT}));
             return 0;
         }
 
@@ -335,7 +335,7 @@ sub start {
         $reconnect_msg = 'RE';
         $reconnect_count = " ${COL_RED}attempt:$$self{'_RECONNECTS'}${COL_RESET}";
     }
-    my $string = $method eq 'generic' ? encode('UTF-8', "${COL_GREEN}${reconnect_msg}LAUNCHING${COL_RESET} ${COL_YELL}$title${COL_RESET}") : encode('UTF-8', "${COL_GREEN}${reconnect_msg}CONNECTING WITH${COL_RESET} ${COL_YELL}$title${COL_RESET}");
+    my $string = $method eq 'generic' ? encode('UTF-8', "${COL_GREEN}${reconnect_msg}${\__t('LAUNCHING')}${COL_RESET} ${COL_YELL}$title${COL_RESET}") : encode('UTF-8', "${COL_GREEN}${reconnect_msg}${\__t('CONNECTING WITH')}${COL_RESET} ${COL_YELL}$title${COL_RESET}");
     _vteFeed($$self{_GUI}{_VTE}, "\r\n$string (" . (localtime(time)) . ")$reconnect_count\r\n\n");
 
     $$self{_PULSE} = 1;
@@ -413,7 +413,7 @@ sub start {
         $PACMain::SOCKS5PORTS{$$self{_UUID_TMP}} = $SOCKS5PORT;
         $new_cfg{'tmp'}{'randomSocksTunnel'} = $SOCKS5PORT;
     }
-    nstore(\%new_cfg, $$self{_TMPCFG}) or die"ERROR: Could not save Ásbrú config file '$$self{_TMPCFG}': $!";
+    nstore(\%new_cfg, $$self{_TMPCFG}) or die sprintf(__t("ERROR: Could not save Ásbrú config file '%s'"), $$self{_TMPCFG}) . ": $!";
     undef %new_cfg;
 
     # Delete the oldest auto-saved session log
@@ -455,7 +455,7 @@ sub start {
         $spawnSyncResult = $$self{_GUI}{_VTE}->spawn_sync([], undef, @args, \@arr_spawn_env, 'G_SPAWN_FILE_AND_ARGV_ZERO', undef, undef, undef);
     };
     if (!$spawnSyncResult || $@) {
-        $$self{ERROR} = "ERROR: VTE could not fork command '$PAC_CONN $$self{_TMPCFG} $$self{_UUID} $isCluster $subCwd'!! at: $@";
+        $$self{ERROR} = sprintf(__t("ERROR: VTE could not fork command '%s %s %s %s %s'!!"), $PAC_CONN, $$self{_TMPCFG}, $$self{_UUID}, $isCluster, $subCwd) . " at: $@";
         $$self{CONNECTING} = 0;
         return 0;
     }
@@ -534,7 +534,7 @@ sub stop {
     # May be user wants to close without confirmation...
     if ((! $force) && ($self->{CONNECTED})) {
         # Ask for confirmation
-        if (!_wConfirm($$self{_WINDOWTERMINAL}, "Are you sure you want to close '" . ($$self{_SPLIT} ? 'this split tab' : __($$self{_TITLE})) . "'?", 'yes')) {
+        if (!_wConfirm($$self{_WINDOWTERMINAL}, __t("Are you sure you want to close '") . ($$self{_SPLIT} ? __t('this split tab') : __($$self{_TITLE})) . "'?", 'yes')) {
             return 1;
         }
 
@@ -1134,8 +1134,8 @@ sub _setupCallbacks {
             my $text = $$self{_GUI}{_VTE}->get_clipboard(Gtk3::Gdk::Atom::intern_static_string('CLIPBOARD'))->wait_for_text();
             my $delete = _wEnterValue(
                 $$self{_PARENTWINDOW},
-                "Enter the String/RegExp of text to be *deleted* when pasting.\nUseful for, for example, deleting 'carriage return' from the text before pasting it.",
-                'Use string or Perl RegExps (ex: \n means "carriage return")',
+                __t("Enter the String/RegExp of text to be *deleted* when pasting.\nUseful for, for example, deleting 'carriage return' from the text before pasting it."),
+                __t('Use string or Perl RegExps (ex: \n means "carriage return")'),
                 '\n|\f|\r'
             ) or return 1;
             $text =~ s/$delete//g;
@@ -1266,17 +1266,17 @@ sub _setupCallbacks {
     $$self{_GUI}{_VTE}->drag_dest_set('GTK_DEST_DEFAULT_ALL', \@targets, ['move']);
     $$self{_GUI}{_VTE}->signal_connect('drag_drop' => sub {
         if (!$$self{CONNECTED}) {
-            _wMessage($$self{_PARENTWINDOW}, "This terminal is <b>DISCONNECTED</b>.\nPlease, start the connection before trying to <b>chain</b>.", 1);
+            _wMessage($$self{_PARENTWINDOW}, __t("This terminal is <b>DISCONNECTED</b>.\nPlease, start the connection before trying to <b>chain</b>."), 1);
             return 0;
         } elsif ($$self{CONNECTING}) {
-            _wMessage($$self{_PARENTWINDOW}, "Please, <b>WAIT for current chain to finish</b> before starting a new one.", 1);
+            _wMessage($$self{_PARENTWINDOW}, __t("Please, <b>WAIT for current chain to finish</b> before starting a new one."), 1);
             return 0;
         } elsif ($$self{CONNECTED} && (scalar @{$PACMain::{FUNCS}{_MAIN}{'DND'}{'selection'}} == 1)) {
             my $sel = shift @{$PACMain::{FUNCS}{_MAIN}{'DND'}{'selection'}};
             my $name = $$self{_CFG}{environments}{$sel}{name};
             my $title = $$self{_CFG}{environments}{$sel}{title};
             if (!$self->_wSelectChain($sel)) {
-                _wMessage($$self{_PARENTWINDOW}, "No '<b>Expect/Send</b>' data available in:\n<b>$name ($title)</b>\nSo, there are <b>no commands to chain</b>");
+                _wMessage($$self{_PARENTWINDOW}, sprintf(__t("No '<b>Expect/Send</b>' data available in:\n<b>%s (%s)</b>\nSo, there are <b>no commands to chain</b>"), $name, $title));
             }
             if ($$self{_FOCUSED}) {
                 $$self{FOCUS}->child_focus('GTK_DIR_TAB_FORWARD');
@@ -1576,7 +1576,7 @@ sub _watchConnectionData {
             select($rin, undef, undef, 2) or return 1;
             $$self{_EXEC}{RECEIVED} = undef;
             eval {$$self{_EXEC}{RECEIVED} = ${fd_retrieve($$self{_SOCKET_CLIENT_EXEC})};};
-            if ($@) {_wMessage($$self{_PARENTWINDOW}, "ERROR: Could not retrieve output from command execution:\n$@"); return 1;}
+            if ($@) {_wMessage($$self{_PARENTWINDOW}, __t("ERROR: Could not retrieve output from command execution:") . "\n$@"); return 1;}
             if (defined $$self{_EXEC}{RECEIVED}) {
                 $$self{_EXEC_PROCESS} = Glib::Timeout->add(100, sub {
                     $self->_pipeExecOutput();
@@ -1717,7 +1717,7 @@ sub _vteMenu {
     my @vte_menu_items;
 
     push(@vte_menu_items, {
-        label => "Show Terminal Keybindings",
+        label => __t("Show Terminal Keybindings"),
         stockicon => 'gtk-help',
         sensitive => 1,
         code => sub {
@@ -1743,22 +1743,22 @@ sub _vteMenu {
     if (!$$self{_CFG}{'defaults'}{'hide connections submenu'}) {
         # Add a submenu with available connections (including: LOCAL SHELL) and chaining connections
         push(@vte_menu_items, {
-            label => 'Connection',
+            label => __t('Connection'),
             stockicon => 'asbru-group',
             submenu =>
             [
                 {
-                    label => 'Favourites',
+                    label => __t('Favourites'),
                     stockicon => 'asbru-favourite-on',
                     submenu => _menuFavouriteConnections($self)
                 },
                 {
-                    label => 'All',
+                    label => __t('All'),
                     stockicon => 'asbru-treelist',
                     submenu =>
                     [
                         {
-                            label => 'Local Shell', stockicon => 'gtk-home', code => sub {
+                            label => __t('Local Shell'), stockicon => 'gtk-home', code => sub {
                                 $PACMain::FUNCS{_MAIN}{_GUI}{shellBtn}->clicked;
                             }
                         },
@@ -1808,10 +1808,10 @@ sub _vteMenu {
         push(@vte_menu_items,
         {
             sensitive => 1,
-            label => 'Detach tab to a new Window',
+            label => __t('Detach tab to a new Window'),
             stockicon => 'gtk-fullscreen',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'fullscreen'),
-            tooltip => 'Separate this connection window from the tabbed view, and put it in a separate window',
+            tooltip => __t('Separate this connection window from the tabbed view, and put it in a separate window'),
             code => sub {
                 $self->_tabToWin();
             }
@@ -1820,18 +1820,18 @@ sub _vteMenu {
         if ($$self{_SPLIT}) {
             push(@vte_menu_items,
             {
-                label => 'Unsplit',
+                label => __t('Unsplit'),
                 stockicon => 'gtk-zoom-fit',
-                tooltip => "Remove the split view and put each connection into its own tab",
+                tooltip => __t("Remove the split view and put each connection into its own tab"),
                 code => sub {
                     $self->_unsplit();
                 }
             });
             push(@vte_menu_items,
             {
-                label => 'Equally resize terminals',
+                label => __t('Equally resize terminals'),
                 stockicon => 'gtk-zoom-fit',
-                tooltip => "Resize terminals equally",
+                tooltip => __t("Resize terminals equally"),
                 code => sub {
                     $self->_equalresize();
                 }
@@ -1839,19 +1839,19 @@ sub _vteMenu {
         } else {
             push(@vte_menu_items,
             {
-                label => 'Split',
+                label => __t('Split'),
                 stockicon => 'gtk-zoom-fit',
                 sensitive => scalar(@submenu_split_v) && scalar(@submenu_split_h),
                 submenu =>
                 [
                     {
-                        label => 'Vertically',
+                        label => __t('Vertically'),
                         stockicon => 'gtk-zoom-fit',
                         submenu => \@submenu_split_v,
                         sensitive => scalar(@submenu_split_v)
                     },
                     {
-                        label => 'Horizontally',
+                        label => __t('Horizontally'),
                         stockicon => 'gtk-zoom-fit',
                         submenu => \@submenu_split_h,
                         sensitive => scalar(@submenu_split_h)
@@ -1863,9 +1863,9 @@ sub _vteMenu {
     } else {
         push(@vte_menu_items,
         {
-            label => 'Attach Window to main tab bar',
+            label => __t('Attach Window to main tab bar'),
             stockicon => 'gtk-leave-fullscreen',
-            tooltip => 'Put this connection window into main tabbed window',
+            tooltip => __t('Put this connection window into main tabbed window'),
             code => sub {
                 _winToTab($self);
             }
@@ -1878,11 +1878,11 @@ sub _vteMenu {
     my %clusters;
     push(@submenu_cluster,
     {
-        label => 'New Cluster...',
+        label => __t('New Cluster...'),
         stockicon => 'gtk-new',
-        tooltip => 'Create a new cluster and put this connection in it',
+        tooltip => __t('Create a new cluster and put this connection in it'),
         code => sub {
-            my $cluster = _wEnterValue($$self{_PARENTWINDOW}, 'Enter a name for the <b>New Cluster</b>');
+            my $cluster = _wEnterValue($$self{_PARENTWINDOW}, __t('Enter a name for the <b>New Cluster</b>'));
             if ((! defined $cluster) || ($cluster =~ /^\s*$/go)) {
                 return 1;
             }
@@ -1901,7 +1901,7 @@ sub _vteMenu {
         push(@submenu_cluster,
         {
             label => "$cluster ($clusters{$cluster}{total} terminals connected)",
-            tooltip => "Add to selected cluster, with connections:\n" . $clusters{$cluster}{connections},
+            tooltip => __t("Add to selected cluster, with connections:") . "\n" . $clusters{$cluster}{connections},
             sensitive => $cluster ne $$self{_CLUSTER},
             code => sub {
                 $PACMain::FUNCS{_CLUSTER}->addToCluster($$self{_UUID_TMP}, $tmp);
@@ -1911,7 +1911,7 @@ sub _vteMenu {
     # Add to cluster
     push(@vte_menu_items,
     {
-        label => ($$self{_CLUSTER} eq '' ? 'Add' : 'Change') . ' to Cluster',
+        label => ($$self{_CLUSTER} eq '' ? __t('Add to Cluster') : __t('Change to Cluster')),
         stockicon => 'gtk-add',
         sensitive => 1,
         submenu => \@submenu_cluster
@@ -1919,7 +1919,7 @@ sub _vteMenu {
     # Remove from cluster
     push(@vte_menu_items,
     {
-        label => 'Remove from Cluster',
+        label => __t('Remove from Cluster'),
         stockicon => 'gtk-delete',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'remove_from_cluster'),
         tooltip => $$self{_CLUSTER} ne '' ? "Remove this connection from cluster '$$self{_CLUSTER}'" : '',
@@ -1931,10 +1931,10 @@ sub _vteMenu {
     # Show the PCC
     push(@vte_menu_items,
     {
-        label => 'Power Cluster Controller',
+        label => __t('Power Cluster Controller'),
         stockicon => 'gtk-justify-fill',
         sensitive => 1,
-        tooltip => 'Bring up the Power Cluster Controller GUI',
+        tooltip => __t('Bring up the Power Cluster Controller GUI'),
         code => sub {
             $PACMain::FUNCS{_PCC}->show();
         }
@@ -1951,7 +1951,7 @@ sub _vteMenu {
             label => $name,
             stockicon => 'gtk-execute',
             sensitive => $$self{CONNECTED},
-            tooltip => "Exec the CONNECTIONS part of '$name' in this connection",
+            tooltip => sprintf(__t("Exec the CONNECTIONS part of '%s' in this connection"), $name),
             code => sub {
                 $PACMain::FUNCS{_SCRIPTS}->_execScript($name, $self->{_PARENTWINDOW}, $$self{_UUID_TMP});
             }
@@ -1959,9 +1959,9 @@ sub _vteMenu {
     }
     push(@vte_menu_items,
     {
-        label => 'Execute Script',
+        label => __t('Execute Script'),
         stockicon => 'asbru-script',
-        tooltip => 'Execute selected Ásbrú Script in this connection',
+        tooltip => __t('Execute selected Ásbrú Script in this connection'),
         submenu => \@scripts_sub_menu,
     });
 
@@ -2017,9 +2017,9 @@ sub _vteMenu {
         push(@cmd_remote_sub_menu, @{$hgs{'Other???'}});
     }
     push(@vte_menu_items, {
-        label => 'Remote commands',
+        label => __t('Remote commands'),
         stockicon => 'gtk-execute',
-        tooltip => 'Send to this connection the selected command (keypresses)',
+        tooltip => __t('Send to this connection the selected command (keypresses)'),
         submenu => \@cmd_remote_sub_menu,
     });
 
@@ -2062,7 +2062,7 @@ sub _vteMenu {
     }
     push(@vte_menu_items,
     {
-        label => 'Local commands',
+        label => __t('Local commands'),
         stockicon => 'gtk-execute',
         tooltip => 'Execute LOCALLY (in YOUR computer) the selected command',
         submenu => \@cmd_local_sub_menu,
@@ -2090,7 +2090,7 @@ sub _vteMenu {
     }
     push(@insert_menu_items,
     {
-        label => 'User variables...',
+        label => __t('User variables...'),
         sensitive => scalar @{$$self{variables}},
         submenu => \@variables_menu
     });
@@ -2111,7 +2111,7 @@ sub _vteMenu {
     }
     push(@insert_menu_items,
     {
-        label => 'Global variables...',
+        label => __t('Global variables...'),
         sensitive => scalar(@global_variables_menu),
         submenu => \@global_variables_menu
     });
@@ -2136,15 +2136,15 @@ sub _vteMenu {
     }
     push(@insert_menu_items,
     {
-        label => 'Environment variables...',
+        label => __t('Environment variables...'),
         submenu => \@environment_menu
     });
 
     push(@vte_menu_items,
     {
-        label => 'Insert value',
+        label => __t('Insert value'),
         stockicon => 'gtk-edit',
-        tooltip => 'Send selected local/global/environment value to terminal',
+        tooltip => __t('Send selected local/global/environment value to terminal'),
         submenu => \@insert_menu_items,
     });
 
@@ -2153,7 +2153,7 @@ sub _vteMenu {
     # Copy
     push(@vte_menu_items,
     {
-        label => 'Copy',
+        label => __t('Copy'),
         stockicon => 'gtk-copy',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'copy'),
         code => sub {
@@ -2163,7 +2163,7 @@ sub _vteMenu {
     # Copy Connection Password
     if (($$self{_CFG}{environments}{$$self{_UUID}}{'pass'} ne '')||($$self{_CFG}{environments}{$$self{_UUID}}{'passphrase'} ne '')) {
         push(@vte_menu_items, {
-            label => 'Copy Connection Password',
+            label => __t('Copy Connection Password'),
             stockicon => 'gtk-copy',
             sensitive => $$self{CONNECTED},
             code => sub {
@@ -2174,7 +2174,7 @@ sub _vteMenu {
     # Paste
     push(@vte_menu_items,
     {
-        label => 'Paste',
+        label => __t('Paste'),
         stockicon => 'gtk-paste',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'paste'),
         sensitive => $$self{CONNECTED} && $$self{_GUI}{_VTE}->get_clipboard(Gtk3::Gdk::Atom::intern_static_string('CLIPBOARD'))->wait_is_text_available(),
@@ -2186,7 +2186,7 @@ sub _vteMenu {
     if (($$self{_CFG}{environments}{$$self{_UUID}}{'pass'} ne '')||($$self{_CFG}{environments}{$$self{_UUID}}{'passphrase'} ne '')) {
         push(@vte_menu_items,
         {
-            label => 'Paste Connection Password',
+            label => __t('Paste Connection Password'),
             stockicon => 'gtk-paste',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'paste-passwd'),
             code => sub {
@@ -2197,17 +2197,17 @@ sub _vteMenu {
     # Paste Special
     push(@vte_menu_items,
     {
-        label => 'Paste and Delete...',
+        label => __t('Paste and Delete...'),
         stockicon => 'gtk-paste',
         shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'paste-delete'),
-        tooltip => 'Paste clipboard contents, but remove any Perl RegExp matching string from the appearing prompt GUI',
+        tooltip => __t('Paste clipboard contents, but remove any Perl RegExp matching string from the appearing prompt GUI'),
         sensitive => $$self{CONNECTED} && $$self{_GUI}{_VTE}->get_clipboard(Gtk3::Gdk::Atom::intern_static_string('CLIPBOARD'))->wait_is_text_available(),
         code => sub {
             my $text = $$self{_GUI}{_VTE}->get_clipboard(Gtk3::Gdk::Atom::intern_static_string('CLIPBOARD'))->wait_for_text();
             my $delete = _wEnterValue(
                 $$self{_PARENTWINDOW},
-                "Enter the String/RegExp of text to be *deleted* when pasting.\nUseful for, for example, deleting 'carriage return' from the text before pasting it.",
-                'Use string or Perl RegExps (ex: \n means "carriage return")',
+                __t("Enter the String/RegExp of text to be *deleted* when pasting.\nUseful for, for example, deleting 'carriage return' from the text before pasting it."),
+                __t('Use string or Perl RegExps (ex: \n means "carriage return")'),
                 '\n|\f|\r'
             ) or return 1;
             $text =~ s/$delete//g;
@@ -2217,27 +2217,27 @@ sub _vteMenu {
 
     # Add find string
     push(@vte_menu_items, {separator => 1});
-    push(@vte_menu_items, {label => 'Find...', stockicon => 'gtk-find', shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'find-terminal'), code => sub {
+    push(@vte_menu_items, {label => __t('Find...'), stockicon => 'gtk-find', shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'find-terminal'), code => sub {
         $self->_wFindInTerminal(); return 1;
     }});
 
     # Add save session log
-    push(@vte_menu_items, {label => 'Save session log...', stockicon => 'gtk-save', code => sub {
+    push(@vte_menu_items, {label => __t('Save session log...'), stockicon => 'gtk-save', code => sub {
         $self->_saveSessionLog();
     }});
 
     # Add edit session
-    push(@vte_menu_items, {label => 'Edit session...', stockicon => 'gtk-edit', sensitive => $$self{_UUID} ne '__PAC_SHELL__', code => sub {
+    push(@vte_menu_items, {label => __t('Edit session...'), stockicon => 'gtk-edit', sensitive => $$self{_UUID} ne '__PAC_SHELL__', code => sub {
         $PACMain::FUNCS{_EDIT}->show($$self{_UUID});
     }});
 
     # Add change temporary tab label
-    push(@vte_menu_items, {label => 'Temporary TAB Label change...', stockicon => 'gtk-edit', code => sub {
+    push(@vte_menu_items, {label => __t('Temporary TAB Label change...'), stockicon => 'gtk-edit', code => sub {
         # Prepare the input window
         my $new_label = _wEnterValue(
             $$self{_PARENTWINDOW},
             "<b>Temporaly renaming label '@{[__($$self{_TITLE})]}'</b>",
-            'Enter the new temporal label:', $$self{_TITLE}
+            __t('Enter the new temporal label:'), $$self{_TITLE}
         );
         if ((defined $new_label) && ($new_label !~ /^\s*$/go)) {
             $$self{_TITLE} = $new_label;
@@ -2246,17 +2246,17 @@ sub _vteMenu {
     }});
 
     # Change title with guessed hostname
-    push(@vte_menu_items, {label => 'Set title with guessed hostname', sensitive => ($$self{CONNECTED} && ! $$self{CONNECTING}), code => sub {
+    push(@vte_menu_items, {label => __t('Set title with guessed hostname'), sensitive => ($$self{CONNECTED} && ! $$self{CONNECTING}), code => sub {
         $self->_execute('remote', '<CTRL_TITLE:hostname>', undef, undef, undef);
     }});
 
     # Open file explorer on current directory (for PAC Shells only)
-    $$self{_UUID} eq '__PAC_SHELL__' and push(@vte_menu_items, {label => 'Open file manager on current dir', stockicon => 'gtk-open', sensitive => ($$self{CONNECTED} && ! $$self{CONNECTING}), code => sub {
+    $$self{_UUID} eq '__PAC_SHELL__' and push(@vte_menu_items, {label => __t('Open file manager on current dir'), stockicon => 'gtk-open', sensitive => ($$self{CONNECTED} && ! $$self{CONNECTING}), code => sub {
         $self->_execute('remote', 'xdg-open .', undef, undef, undef);
     }});
 
     # Add take screenshot
-    push(@vte_menu_items, {label => 'Take Screenshot', stockicon => 'gtk-media-record', sensitive => $$self{_UUID} ne '__PAC_SHELL__', code => sub {
+    push(@vte_menu_items, {label => __t('Take Screenshot'), stockicon => 'gtk-media-record', sensitive => $$self{_UUID} ne '__PAC_SHELL__', code => sub {
         my $screenshot_file = '';
         $screenshot_file = '/tmp/asbru_screenshot_' . rand(123456789). '.png';
         while(-f $screenshot_file) {
@@ -2273,7 +2273,7 @@ sub _vteMenu {
     if (($$self{_CFG}{environments}{$$self{_UUID}}{method} =~ /^.*ssh.*$/) || ($$self{_CFG}{environments}{$$self{_UUID}}{method} eq 'SSH')) {
         # Open SFTP to this connection if it is SSH
         push(@vte_menu_items, {
-            label => 'Open new SFTP window',
+            label => __t('Open new SFTP window'),
             stockicon => 'asbru-method-SFTP',
             shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'sftp'),
             sensitive => 1,
@@ -2286,13 +2286,13 @@ sub _vteMenu {
     # Terminal reset options
     push(@vte_menu_items,
     {
-        label => 'Terminal',
+        label => __t('Terminal'),
         stockicon => 'asbru-shell',
         sensitive => 1,
         submenu =>
         [
             {
-                label => 'Reset',
+                label => __t('Reset'),
                 stockicon => 'gtk-refresh',
                 shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'reset'),
                 sensitive => 1,
@@ -2301,7 +2301,7 @@ sub _vteMenu {
                 }
             },
             {
-                label => 'Reset and clear',
+                label => __t('Reset and clear'),
                 stockicon => 'gtk-refresh',
                 shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'reset-clear'),
                 sensitive => 1,
@@ -2315,7 +2315,7 @@ sub _vteMenu {
     # Session options
     push(@vte_menu_items,
     {
-        label => 'Session',
+        label => __t('Session'),
         stockicon => 'asbru-method-' . $$self{_CFG}{environments}{$$self{_UUID}}{method},
         sensitive => 1,
         submenu =>
@@ -2337,7 +2337,7 @@ sub _vteMenu {
             },
             # Duplicate connection
             {
-                label => 'Duplicate connection',
+                label => __t('Duplicate connection'),
                 stockicon => 'gtk-copy',
                 code => sub {
                     $PACMain::FUNCS{_MAIN}->_launchTerminals([[$$self{_UUID}]]);
@@ -2345,7 +2345,7 @@ sub _vteMenu {
             },
             # Restart session
             {
-                label => 'Restart session',
+                label => __t('Restart session'),
                 stockicon => 'gtk-execute',
                 sensitive => ! $$self{CONNECTED} || ! $$self{_PID},
                 code => sub {
@@ -2354,7 +2354,7 @@ sub _vteMenu {
             },
             # Disconnect
             {
-                label => 'Disconnect',
+                label => __t('Disconnect'),
                 stockicon => 'gtk-stop',
                 shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'disconnect'),
                 sensitive => $$self{_PID},
@@ -2364,7 +2364,7 @@ sub _vteMenu {
             },
             # Disconnect and restart session
             {
-                label => 'Disconnect and Restart session',
+                label => __t('Disconnect and Restart session'),
                 stockicon => 'gtk-refresh',
                 shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'restart'),
                 sensitive => $$self{CONNECTED} && $$self{_PID},
@@ -2374,7 +2374,7 @@ sub _vteMenu {
             },
             # Close terminal
             {
-                label => 'Close Terminal',
+                label => __t('Close Terminal'),
                 stockicon => 'gtk-close',
                 shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'close'),
                 code => sub {
@@ -2383,7 +2383,7 @@ sub _vteMenu {
             },
             # Close other terminals
             {
-                label => 'Close Other Terminals',
+                label => __t('Close Other Terminals'),
                 shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'closeotherterminals'),
                 stockicon => 'gtk-close',
                 sensitive => $self->_hasOtherTerminals(),
@@ -2393,7 +2393,7 @@ sub _vteMenu {
             },
             # Close all terminals
             {
-                label => 'Close All Terminals',
+                label => __t('Close All Terminals'),
                 shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'closeallterminals'),
                 stockicon => 'gtk-close',
                 sensitive => $self->_hasOtherTerminals(),
@@ -2403,7 +2403,7 @@ sub _vteMenu {
             },
             # Close disconnected terminals
             {
-                label => 'Close Disconnected Terminals',
+                label => __t('Close Disconnected Terminals'),
                 stockicon => 'gtk-close',
                 shortcut => $PACMain::FUNCS{_KEYBINDS}->GetAccelerator('terminal', 'close-disconected'),
                 sensitive => $self->_hasDisconnectedTerminals(),
@@ -2522,9 +2522,13 @@ sub _updateStatus {
 
     # Control CLUSTER status
     if ($$self{_CLUSTER} ne '') {
-        $$self{_GUI}{status}->push(0, "[IN CLUSTER: $$self{_CLUSTER}] - Status: $$self{_LAST_STATUS} $forward_ports");
+        my $status_txt = $$self{_LAST_STATUS} // '';
+        $status_txt =~ s/^(?:(?:CONNECTING|CONNECTED|DISCONNECTING|DISCONNECTED|SPAWNING|SPAWNED|TITLE|LOGIN|PASSWORD|HOSTKEY|PRESSKEY|EXPECT|WAITING|ON_FAIL|ON_MATCH|SENDING|CHAIN|CLOSE|ERROR|EXEC|RESTART|HIDE_TERMINAL|PIPE_WAIT|WENTER|SCRIPT_START|SCRIPT_STOP|SCRIPT_STOPPED_MANUALLY|SCRIPT_SUB_[A-Z_]+)(?::|\[|$))+//;
+        $$self{_GUI}{status}->push(0, "[IN CLUSTER: $$self{_CLUSTER}] - " . __t('Status:') . " $status_txt $forward_ports");
     } else {
-        $$self{_GUI}{status}->push(0, "Status: $$self{_LAST_STATUS} $forward_ports");
+        my $status_txt = $$self{_LAST_STATUS} // '';
+        $status_txt =~ s/^(?:(?:CONNECTING|CONNECTED|DISCONNECTING|DISCONNECTED|SPAWNING|SPAWNED|TITLE|LOGIN|PASSWORD|HOSTKEY|PRESSKEY|EXPECT|WAITING|ON_FAIL|ON_MATCH|SENDING|CHAIN|CLOSE|ERROR|EXEC|RESTART|HIDE_TERMINAL|PIPE_WAIT|WENTER|SCRIPT_START|SCRIPT_STOP|SCRIPT_STOPPED_MANUALLY|SCRIPT_SUB_[A-Z_]+)(?::|\[|$))+//;
+        $$self{_GUI}{status}->push(0, __t('Status:') . " $status_txt $forward_ports");
     }
 
     if (defined $$self{_GUI}{status}) {
@@ -2767,7 +2771,7 @@ sub _tabMenu {
     @submenu_goto = sort {$$a{label} cmp $$b{label}} @submenu_goto;
     push(@vte_menu_items,
     {
-        label => 'Goto TAB',
+        label => __t('Goto TAB'),
         stockicon => 'gtk-jump-to',
         submenu => \@submenu_goto,
         sensitive => scalar(@submenu_goto)
@@ -2823,7 +2827,7 @@ sub _tabMenu {
             @submenu_split_v = sort {$$a{label} cmp $$b{label}} @submenu_split_v;
             @submenu_split_h = sort {$$a{label} cmp $$b{label}} @submenu_split_h;
 
-            push(@vte_menu_items, {label => 'Detach TAB to a new Window', stockicon => 'gtk-fullscreen', code => sub {
+            push(@vte_menu_items, {label => __t('Detach TAB to a new Window'), stockicon => 'gtk-fullscreen', code => sub {
                 _tabToWin($self);
                 return 1;
             }});
@@ -2831,7 +2835,7 @@ sub _tabMenu {
             if ($$self{_SPLIT}) {
                 push(@vte_menu_items,
                 {
-                    label => 'Unsplit',
+                    label => __t('Unsplit'),
                     stockicon => 'gtk-zoom-fit',
                     code => sub {
                         $self->_unsplit();
@@ -2839,7 +2843,7 @@ sub _tabMenu {
                 });
                 push(@vte_menu_items,
                 {
-                    label => 'Equally resize terminals',
+                    label => __t('Equally resize terminals'),
                     stockicon => 'gtk-zoom-fit',
                     code => sub {
                         $self->_equalresize();
@@ -2848,19 +2852,19 @@ sub _tabMenu {
             } else {
                 push(@vte_menu_items,
                 {
-                    label => 'Split',
+                    label => __t('Split'),
                     stockicon => 'gtk-zoom-fit',
                     sensitive => scalar(@submenu_split_v) && scalar(@submenu_split_h),
                     submenu =>
                     [
                         {
-                            label => 'Vertically ',
+                            label => __t('Vertically '),
                             stockicon => 'gtk-zoom-fit',
                             submenu => \@submenu_split_v,
                             sensitive => scalar(@submenu_split_v)
                         },
                         {
-                            label => 'Horizontally',
+                            label => __t('Horizontally'),
                             stockicon => 'gtk-zoom-fit',
                             submenu => \@submenu_split_h,
                             sensitive => scalar(@submenu_split_h)
@@ -2870,7 +2874,7 @@ sub _tabMenu {
             }
             push(@vte_menu_items, {separator => 1});
         } else {
-            push(@vte_menu_items, {label => 'Attach Window to main TAB bar', stockicon => 'gtk-leave-fullscreen', code => sub {
+            push(@vte_menu_items, {label => __t('Attach Window to main TAB bar'), stockicon => 'gtk-leave-fullscreen', code => sub {
                 _winToTab($self);
                 return 1;
             }});
@@ -2883,10 +2887,10 @@ sub _tabMenu {
     my %clusters;
     push(@submenu_cluster,
     {
-        label => 'New Cluster...',
+        label => __t('New Cluster...'),
         stockicon => 'gtk-new',
         code => sub {
-            my $cluster = _wEnterValue($$self{_PARENTWINDOW}, 'Enter a name for the <b>New Cluster</b>');
+            my $cluster = _wEnterValue($$self{_PARENTWINDOW}, __t('Enter a name for the <b>New Cluster</b>'));
             if ((! defined $cluster) || ($cluster =~ /^\s*$/go)) {
                 return 1;
             }
@@ -2914,14 +2918,14 @@ sub _tabMenu {
     }
     push(@vte_menu_items,
     {
-        label => ($$self{_CLUSTER} eq '' ? 'Add' : 'Change') . ' to Cluster',
+        label => ($$self{_CLUSTER} eq '' ? __t('Add to Cluster') : __t('Change to Cluster')),
         stockicon => 'gtk-add',
         sensitive => 1,
         submenu => \@submenu_cluster
     });
     push(@vte_menu_items,
     {
-        label => 'Remove from Cluster',
+        label => __t('Remove from Cluster'),
         stockicon => 'gtk-delete',
         sensitive => $$self{_CLUSTER} ne '',
         code => sub {
@@ -2930,7 +2934,7 @@ sub _tabMenu {
     });
     push(@vte_menu_items,
     {
-        label => 'Cluster Admin...',
+        label => __t('Cluster Admin...'),
         stockicon => 'gtk-justify-fill',
         sensitive => 1,
         code => sub {
@@ -2939,28 +2943,28 @@ sub _tabMenu {
     });
     push(@vte_menu_items, {separator => 1});
 
-    push(@vte_menu_items, {label => 'Find...', stockicon => 'gtk-find', code => sub {
+    push(@vte_menu_items, {label => __t('Find...'), stockicon => 'gtk-find', code => sub {
         $self->_wFindInTerminal();
         return 1;
     }});
 
     # Add save session log
-    push(@vte_menu_items, {label => 'Save session log...', stockicon => 'gtk-save', code => sub {
+    push(@vte_menu_items, {label => __t('Save session log...'), stockicon => 'gtk-save', code => sub {
         $self->_saveSessionLog();
     }});
 
     # Add edit session
-    push(@vte_menu_items, {label => 'Edit session...', stockicon => 'gtk-edit', sensitive => $$self{_UUID} ne '__PAC_SHELL__', code => sub {
+    push(@vte_menu_items, {label => __t('Edit session...'), stockicon => 'gtk-edit', sensitive => $$self{_UUID} ne '__PAC_SHELL__', code => sub {
         $PACMain::FUNCS{_EDIT}->show($$self{_UUID});
     }});
 
     # Add change temporary tab label
-    push(@vte_menu_items, {label => 'Temporary TAB Label change...', stockicon => 'gtk-edit', code => sub {
+    push(@vte_menu_items, {label => __t('Temporary TAB Label change...'), stockicon => 'gtk-edit', code => sub {
         # Prepare the input window
         my $new_label = _wEnterValue(
             $$self{_PARENTWINDOW},
             "<b>Temporaly renaming label '@{[__($$self{_TITLE})]}'</b>",
-            'Enter the new temporal label:',
+            __t('Enter the new temporal label:'),
             $$self{_TITLE}
         );
 
@@ -2972,29 +2976,29 @@ sub _tabMenu {
 
     # Add a submenu with available connections
     push(@vte_menu_items, {separator => 1});
-    push(@vte_menu_items, {label => 'New connection', stockicon => 'gtk-connect', submenu => &_menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data})});
+    push(@vte_menu_items, {label => __t('New connection'), stockicon => 'gtk-connect', submenu => &_menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data})});
 
     # Add a 'duplicate connection' button
-    push(@vte_menu_items, {label => 'Duplicate connection', stockicon => 'gtk-copy', sensitive => 1, code => sub {
+    push(@vte_menu_items, {label => __t('Duplicate connection'), stockicon => 'gtk-copy', sensitive => 1, code => sub {
         $PACMain::FUNCS{_MAIN}->_launchTerminals([[$$self{_UUID}]]);
     }});
 
     # Add close terminal
     push(@vte_menu_items, {separator => 1});
     # Add a 'disconnect' button to disconnect without closing the terminal
-    push(@vte_menu_items, {label => 'Disconnect session', stockicon => 'gtk-stop', sensitive => $$self{_PID}, code => sub {
+    push(@vte_menu_items, {label => __t('Disconnect session'), stockicon => 'gtk-stop', sensitive => $$self{_PID}, code => sub {
         $self->_disconnectTerminal();
     }});
-    push(@vte_menu_items, {label => 'Restart session', stockicon => 'gtk-execute', sensitive => !$$self{CONNECTED} || !$$self{_PID}, code => sub {
+    push(@vte_menu_items, {label => __t('Restart session'), stockicon => 'gtk-execute', sensitive => !$$self{CONNECTED} || !$$self{_PID}, code => sub {
         $self->start();
     }});
-    push(@vte_menu_items, {label => 'Close terminal', stockicon => 'gtk-close', code => sub {
+    push(@vte_menu_items, {label => __t('Close terminal'), stockicon => 'gtk-close', code => sub {
         $self->stop(undef, 1);
     }});
-    push(@vte_menu_items, {label => 'Close other terminals', stockicon => 'gtk-close', code => sub {
+    push(@vte_menu_items, {label => __t('Close other terminals'), stockicon => 'gtk-close', code => sub {
         return $self->_closeOtherTerminals();
     }});
-    push(@vte_menu_items, {label => 'Close all terminals', stockicon => 'gtk-close', code => sub {
+    push(@vte_menu_items, {label => __t('Close all terminals'), stockicon => 'gtk-close', code => sub {
         return $self->_closeAllTerminals();
     }});
 
@@ -3250,7 +3254,7 @@ sub _saveSessionLog {
     $new_file =~ s/.*\///go;
 
     my $dialog = Gtk3::FileChooserDialog->new (
-        'Select file to save session log',
+        __t('Select file to save session log'),
         undef,
         'select-folder',
         'gtk-cancel' => 'GTK_RESPONSE_CANCEL',
@@ -3272,14 +3276,14 @@ sub _saveSessionLog {
 
     if ($confirm eq 'yes') {
         if (!open(F, "$$self{_LOGFILE}")) {
-            _wMessage($$self{_PARENTWINDOW}, "ERROR: Could not open file '$$self{_LOGFILE}' for reading!! ($!)");
+            _wMessage($$self{_PARENTWINDOW}, sprintf(__t("ERROR: Could not open file '%s' for reading!!"), $$self{_LOGFILE}) . " ($!)");
             return 1;
         }
         my @lines = <F>;
         close F;
 
         if (!open(F, ">$new_file")) {
-            _wMessage($$self{_PARENTWINDOW}, "ERROR: Could not open file '$new_file' for writting!! ($!)");
+            _wMessage($$self{_PARENTWINDOW}, sprintf(__t("ERROR: Could not open file '%s' for writting!!"), $new_file) . " ($!)");
             return 1;
         }
         print F _removeEscapeSeqs(join('', @lines));
@@ -3302,13 +3306,13 @@ sub _execute {
     my $intro = shift // 1;
 
     # Ask for confirmation
-    if (($confirm) && (!_wConfirm($$self{_WINDOWTERMINAL}, "Execute <b>'$comm'</b> " . ($where ne 'remote' ? 'LOCALLY' : 'REMOTELY')))) {
+    if (($confirm) && (!_wConfirm($$self{_WINDOWTERMINAL}, sprintf(__t("Execute <b>'%s'</b> %s"), $comm, ($where ne 'remote' ? __t('LOCALLY') : __t('REMOTELY')))))) {
         return 0;
     }
 
     my ($cmd, $data) = _subst($comm, $$self{_CFG}, $$self{_UUID}, $$self{_UUID_TMP});
     if (!defined $cmd) {
-        _wMessage($$self{_PARENTWINDOW}, "Canceled '<b>$where</b>' execution of '<b>$comm</b>'");
+        _wMessage($$self{_PARENTWINDOW}, sprintf(__t("Canceled '<b>%s</b>' execution of '<b>%s</b>'"), $where, $comm));
         return 0;
     }
 
@@ -3323,13 +3327,13 @@ sub _execute {
         # Prevent "Remote Executions storms" (half a second between interruptions to spawned processes)
         my $time = join('.', gettimeofday());
         if (($time - $$self{_EXEC_LAST}) <= $EXEC_STORM_TIME) {
-            _wMessage($$self{_PARENTWINDOW}, "Please, wait at least <b>$EXEC_STORM_TIME</b> seconds between Remote Commands Executions", 1);
+            _wMessage($$self{_PARENTWINDOW}, sprintf(__t("Please, wait at least <b>%s</b> seconds between Remote Commands Executions"), $EXEC_STORM_TIME), 1);
             return 0;
         }
         $$self{_EXEC_LAST} = $time;
 
         if (!kill('USR1', $$self{_PID})) {
-            _wMessage($$self{_PARENTWINDOW}, "ERROR: Could not signal process '$$self{_PID}'\nInconsistent state!\nPlease, restart PAC!!", 1);
+            _wMessage($$self{_PARENTWINDOW}, sprintf(__t("ERROR: Could not signal process '%s'\nInconsistent state!\nPlease, restart PAC!!"), $$self{_PID}), 1);
             return 0;
         }
         my %tmp;
@@ -3486,7 +3490,7 @@ sub _wPrePostExec {
         # Create frame
         $w{window}{gui}{frame} = Gtk3::Frame->new();
         $w{window}{data}->get_content_area->pack_start($w{window}{gui}{frame}, 1, 1, 0);
-        $w{window}{gui}{frame}->set_label('Select local command(s) to execute:');
+        $w{window}{gui}{frame}->set_label(__t('Select local command(s) to execute:'));
         $w{window}{gui}{frame}->set_border_width(5);
 
         # Create a GtkScrolledWindow,
@@ -3619,7 +3623,7 @@ sub _wSelectChain {
         if ($ppe{window}{gui}{cbExecInCluster}->get_active) {
             foreach my $cluster_uuid (keys %PACMain::RUNNING) {
                 if (! kill('HUP', $PACMain::RUNNING{$cluster_uuid}{terminal}{_PID})) {
-                    _wMessage($$self{_PARENTWINDOW}, "ERROR: Could not signal process '$PACMain::RUNNING{$cluster_uuid}{terminal}{_PID}'\nInconsistent state!\nPlease, restart PAC!!", 1);
+                    _wMessage($$self{_PARENTWINDOW}, sprintf(__t("ERROR: Could not signal process '%s'\nInconsistent state!\nPlease, restart PAC!!"), $PACMain::RUNNING{$cluster_uuid}{terminal}{_PID}), 1);
                     return 0;
                 }
 
@@ -3630,7 +3634,7 @@ sub _wSelectChain {
             }
         } else {
             if (! kill('HUP', $$self{_PID})) {
-                _wMessage($$self{_PARENTWINDOW}, "ERROR: Could not signal process '$$self{_PID}'\nInconsistent state!\nPlease, restart PAC!!", 1);
+                _wMessage($$self{_PARENTWINDOW}, sprintf(__t("ERROR: Could not signal process '%s'\nInconsistent state!\nPlease, restart PAC!!"), $$self{_PID}), 1);
                 return 0;
             }
 
@@ -4039,7 +4043,7 @@ sub _wFindInTerminal {
             $text = _removeEscapeSeqs(join('', @{$$self{_TEXT}}));
             close F;
         } else {
-            $text = "ERROR: Could not open file '$$self{_LOGFILE}': $!";
+            $text = sprintf(__t("ERROR: Could not open file '%s'"), $$self{_LOGFILE}) . ": $!";
         }
         $w{window}{buffer}->set_text($text // '');
 
@@ -4068,7 +4072,7 @@ sub _wFindInTerminal {
     });
 
     # and setup some dialog properties.
-    $w{window}{data}->set_title("$$self{_TITLE} : $APPNAME : Find in Terminal");
+    $w{window}{data}->set_title(sprintf(__t("%s : %s : Find in Terminal"), $$self{_TITLE}, $APPNAME));
     $w{window}{data}->set_position('center');
     $w{window}{data}->set_icon_from_file($APPICON);
     $w{window}{data}->set_default_size(600, 400);
@@ -4087,7 +4091,7 @@ sub _wFindInTerminal {
     # Create frame 1
     $w{window}{gui}{frame1} = Gtk3::Frame->new();
     $w{window}{gui}{vbox}->pack_start($w{window}{gui}{frame1}, 0, 1, 0);
-    $w{window}{gui}{frame1}->set_label(' Enter Regular Expression to look for: ');
+    $w{window}{gui}{frame1}->set_label(' ' . __t('Enter Regular Expression to look for:') . ' ');
     $w{window}{gui}{frame1}->set_border_width(5);
 
     $w{window}{gui}{hbox} = Gtk3::HBox->new(0, 0);
@@ -4105,7 +4109,7 @@ sub _wFindInTerminal {
     $w{window}{gui}{entry}->has_focus();
 
     # Create 'case sensitive search' checkbutton
-    $w{window}{gui}{cbCaseSensitive} = Gtk3::CheckButton->new_with_label('Case sensitive');
+    $w{window}{gui}{cbCaseSensitive} = Gtk3::CheckButton->new_with_label(__t('Case sensitive'));
     $w{window}{gui}{hbox}->pack_start($w{window}{gui}{cbCaseSensitive}, 0, 1, 0);
     $w{window}{gui}{cbCaseSensitive}->set_active(0);
 
@@ -4127,7 +4131,7 @@ sub _wFindInTerminal {
     # Create frame 2
     $w{window}{gui}{frame2} = Gtk3::Frame->new();
     $w{window}{gui}{vbox}->pack_start($w{window}{gui}{frame2}, 1, 1, 0);
-    $w{window}{gui}{frame2}->set_label(' Lines matching string: ');
+    $w{window}{gui}{frame2}->set_label(' ' . __t('Lines matching string:') . ' ');
     $w{window}{gui}{frame2}->set_border_width(5);
 
     # Create a GtkScrolledWindow,
@@ -4140,8 +4144,8 @@ sub _wFindInTerminal {
     # Create treefound
     $w{window}{gui}{treefound} = Gtk3::SimpleList->new_from_treeview (
         Gtk3::TreeView->new(),
-        ' Line # ' => 'text',
-        ' Line contents ' => 'text'
+        ' ' . __t('Line #') . ' ' => 'text',
+        ' ' . __t('Line contents') . ' ' => 'text'
     );
     $w{window}{gui}{treefound}->set_headers_visible(1);
     $w{window}{gui}{treefound}->set_grid_lines('both');
@@ -4194,7 +4198,7 @@ sub _wFindInTerminal {
     $w{window}{gui}{frame3} = Gtk3::Frame->new();
     $w{window}{gui}{frame3}->set_size_request(200, 200);
     $w{window}{gui}{hboxmain}->pack2($w{window}{gui}{frame3}, 1, 0);
-    $w{window}{gui}{frame3}->set_label(' Contents of current log: ');
+    $w{window}{gui}{frame3}->set_label(' ' . __t('Contents of current log:') . ' ');
     $w{window}{gui}{frame3}->set_border_width(5);
 
     $w{window}{gui}{scroll} = Gtk3::ScrolledWindow->new();
@@ -4225,7 +4229,7 @@ sub _wFindInTerminal {
         $text = _removeEscapeSeqs(join('', @{$$self{_TEXT}}));
         close F;
     } else {
-        $text = "ERROR: Could not open file '$$self{_LOGFILE}': $!";
+        $text = sprintf(__t("ERROR: Could not open file '%s'"), $$self{_LOGFILE}) . ": $!";
     }
     $w{window}{buffer}->set_text($text);
 
@@ -4251,8 +4255,8 @@ sub _wFindInTerminal {
 
         $w{window}{gui}{vbox}->get_window()->set_cursor(Gtk3::Gdk::Cursor->new('watch'));
         $w{window}{gui}{hbtnbox}->set_sensitive(0);
-        $w{window}{gui}{frame2}->set_label(' PLEASE, WAIT. SEARCHING... ');
-        $w{window}{gui}{btnfind}->set_label('STOP SEARCH');
+        $w{window}{gui}{frame2}->set_label(' ' . __t('PLEASE, WAIT. SEARCHING...') . ' ');
+        $w{window}{gui}{btnfind}->set_label(__t('STOP SEARCH'));
         $w{window}{gui}{btnfind}->set_image(Gtk3::Image->new_from_stock('gtk-close', 'GTK_ICON_SIZE_BUTTON'));
 
         # Empty previous found lines
@@ -4271,7 +4275,7 @@ sub _wFindInTerminal {
             }
             if (++$i >= 1000) {
                 $i = 0;
-                $w{window}{gui}{frame2}->set_label(' PLEASE, WAIT. Searching... (' . scalar(keys %found) . " lines matching '$val' so far in $l processed lines) ");
+                $w{window}{gui}{frame2}->set_label(sprintf(__t(' PLEASE, WAIT. Searching... (%d lines matching \'%s\' so far in %d processed lines) '), scalar(keys %found), $val, $l));
                 Gtk3::main_iteration;
             }
             chomp $line;
@@ -4283,7 +4287,7 @@ sub _wFindInTerminal {
 
         if ($stop) {
             # Update label text to announce that search was stopped
-            $w{window}{gui}{frame2}->set_label(' SEARCH WAS STOPPED WITH ' . scalar(keys %found) . " LINES MATCHING '$val' SO FAR!! ");
+            $w{window}{gui}{frame2}->set_label(sprintf(__t(' SEARCH WAS STOPPED WITH %d LINES MATCHING \'%s\' SO FAR!! '), scalar(keys %found), $val));
             Gtk3::main_iteration;
             $stop = 0;
         } else {
@@ -4298,8 +4302,8 @@ sub _wFindInTerminal {
 
         $w{window}{gui}{vbox}->get_window()->set_cursor(Gtk3::Gdk::Cursor->new('left-ptr'));
         $w{window}{gui}{hbtnbox}->set_sensitive(1);
-        $w{window}{gui}{frame2}->set_label(' ' . scalar(keys %found) . " lines matching '$val': ");
-        $w{window}{gui}{btnfind}->set_label('Find');
+        $w{window}{gui}{frame2}->set_label(sprintf(__t(' %d lines matching \'%s\': '), scalar(keys %found), $val));
+        $w{window}{gui}{btnfind}->set_label(__t('Find'));
         $w{window}{gui}{btnfind}->set_image(Gtk3::Image->new_from_stock('gtk-find', 'GTK_ICON_SIZE_BUTTON'));
 
         $w{window}{gui}{entry}->has_focus();
@@ -4392,7 +4396,7 @@ sub _closeOtherTerminals {
     my $self = shift;
     my @list = keys %PACMain::RUNNING;
 
-    if (!(scalar(@list) > 1 && _wConfirm($$self{_PARENTWINDOW}, "Are you sure you want to close <b>other</b> terminals?"))) {
+    if (!(scalar(@list) > 1 && _wConfirm($$self{_PARENTWINDOW}, __t("Are you sure you want to close <b>other</b> terminals?")))) {
         return 1;
     }
     foreach my $uuid (@list) {
@@ -4409,7 +4413,7 @@ sub _closeAllTerminals {
     my $self = shift;
     my @list = keys %PACMain::RUNNING;
 
-    if (!(scalar(@list) && _wConfirm($$self{_PARENTWINDOW}, "Are you sure you want to close <b>all</b> terminals?"))) {
+    if (!(scalar(@list) && _wConfirm($$self{_PARENTWINDOW}, __t("Are you sure you want to close <b>all</b> terminals?")))) {
         return 1;
     }
     foreach my $uuid (@list) {
@@ -4474,7 +4478,7 @@ sub _hideEmbedMessages {
     $$self{_GUI}{_BTNFOCUS}->set_sensitive(1);
 
     # Next time we click on the button, it will be to hide messages
-    $$self{_GUI}{_BTNLOG}->set_label('Show _messages');
+    $$self{_GUI}{_BTNLOG}->set_label(__t('Show _messages'));
 }
 
 sub _showEmbedMessages {
@@ -4492,7 +4496,7 @@ sub _showEmbedMessages {
     $$self{_GUI}{_BTNFOCUS}->set_sensitive(0);
 
     # Next time we click on the button, it will be to hide messages
-    $$self{_GUI}{_BTNLOG}->set_label('Hide _messages');
+    $$self{_GUI}{_BTNLOG}->set_label(__t('Hide _messages'));
 }
 
 sub _zoomHandler {

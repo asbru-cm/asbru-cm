@@ -3,3 +3,6 @@
 lib/lib
 lib/res
 /out
+asbru-cm.mo
+*.mo
+po/ru/

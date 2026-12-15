@@ -203,12 +203,12 @@ sub _buildPrePost {
     $w{hbox} = Gtk3::HBox->new(0, 0);
 
     # Build checkbox
-    $w{ask} = Gtk3::CheckButton->new_with_label('Ask: ' . ($ask ? 'YES' : 'NO') );
+    $w{ask} = Gtk3::CheckButton->new_with_label(__t('Ask: ') . ($ask ? __t('YES') : __t('NO')) );
     $w{hbox}->pack_start($w{ask}, 0, 1, 0);
     $w{ask}->set_active($ask);
 
     # Build checkbox
-    $w{default} = Gtk3::CheckButton->new_with_label('Default: ' . ($def ? 'YES' : 'NO') );
+    $w{default} = Gtk3::CheckButton->new_with_label(__t('Default: ') . ($def ? __t('YES') : __t('NO')) );
     $w{hbox}->pack_start($w{default}, 0, 1, 0);
     $w{default}->set_active($def);
 

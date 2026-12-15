@@ -33,7 +33,7 @@ $|++;
 use strict;
 use warnings;
 use FindBin qw ($RealBin $Bin $Script);
-use Encode qw (encode);
+use Encode qw (encode decode);
 use File::Copy;
 use File::Basename;
 use Storable qw (dclone nstore_fd);
@@ -61,207 +61,206 @@ my $CFG_DIR = $ENV{"ASBRU_CFG"};
 my $SCRIPTS_DIR = $CFG_DIR . '/scripts';
 
 # PAC Help
-my $PAC_SCRIPTS_HELP = '#Ásbrú Scripts are simple Perl programs, so:
-use strict;        # Get serious :)
-use warnings;    # Really serious! ;)
+my $PAC_SCRIPTS_HELP = '#Скрипты Ásbrú — это простые программы на Perl, поэтому:
+use strict;        # Серьёзно :)
+use warnings;    # Очень серьёзно! ;)
 
-# Inherited Variables, containing both variables and subroutine references
-# It is *MANDATORY* to declare them (as "our" or "local")
+# Унаследованные переменные, содержащие как переменные, так и ссылки на подпрограммы
+# Обязательно объявите их (как "our" или "local")
 
-our %SHARED;    # Hash to pass data from SESSION to CONNECTION
-our %COMMON;    # Common Ásbrú utilities (substitutions, etc...) to be used *ANYWHERE* in script
-our %PAC;        # GUI/Terminals manipulation to be used under *SESSION* subroutine
-our %TERMINAL;    # Command/Prompt manipulation to be used under *CONNECTION* subroutine
+our %SHARED;    # Хэш для передачи данных из SESSION в CONNECTION
+our %COMMON;    # Общие утилиты Ásbrú (подстановки и т. д.), доступные *В ЛЮБОМ МЕСТЕ* скрипта
+our %PAC;        # Управление интерфейсом и терминалами — внутри подпрограммы *SESSION*
+our %TERMINAL;    # Работа с командами/приглашениями — внутри подпрограммы *CONNECTION*
 
-# *ATTENTION* Anything written OUT of SESSION and CONNECTION, will be executed *at least*:
-# once for SESSION management and once for every started/selected CONNECTION.
-# As a rule of thumb, you should not write big chunks of code outside SESSION or CONNECTION
-# (For all you Perl Gurus: in fact, this script is "eval\'ed" twice)
+# *ВНИМАНИЕ* Всё, что написано ВНЕ SESSION и CONNECTION, будет выполнено *как минимум*:
+# один раз для управления SESSION и один раз для каждого запущенного/выбранного CONNECTION.
+# Как правило, не стоит писать большие куски кода вне SESSION или CONNECTION
+# (Для гуру Perl: на самом деле этот скрипт исполняется дважды — "eval\'ed")
 
 ####################################################
-# %SHARED hash definition
+# Определение хэша %SHARED
 ####################################################
 
-# %SHARED hash is a simple container to pass data from SESSION
-# to CONNECTION subroutine, which do not share any other variable.
-# So, if want to retrieve any data at sessions start/selection, use
-# %SHARED as your data storage
+# Хэш %SHARED — простой контейнер для передачи данных из подпрограммы SESSION
+# в подпрограмму CONNECTION, которые не делятся никакими другими переменными.
+# Поэтому, если нужно получить данные при старте/выборе сессии, используйте
+# %SHARED как своё хранилище
 
 %{$list} = $SHARED{_list_};
-# This special pre-populated variable contains the list of connections
-# started/selected at SESSION subroutine.
-# It will only be populated once SESSION has been executed, so,
-# it will *only* be availabe on CONNECTION subroutine
+# Эта специальная предзаполненная переменная содержит список соединений,
+# запущенных/выбранных в подпрограмме SESSION.
+# Она заполняется только после выполнения SESSION, поэтому доступна
+# *только* в подпрограмме CONNECTION
 
 ####################################################
-# %COMMON hash definition
+# Определение хэша %COMMON
 ####################################################
 
 %{$cfg} = $COMMON{cfg}([0|1]);
-# Retrieve a copy (0->default) or a reference (1) to *whole* PAC\'s configuration
-# *ATTENTION* Retrieving a REFERENCE (1) to PAC\'s config may lead to Ásbrú misconfiguration!!
-# NOT RECOMMENDED!! USE AT YOUR VERY OWN RISK!!!!!!
+# Получить копию (0->по умолчанию) или ссылку (1) на *всю* конфигурацию PAC
+# *ВНИМАНИЕ* Получение ССЫЛКИ (1) на конфигурацию PAC может привести к порче настроек Ásbrú!!
+# НЕ РЕКОМЕНДУЕТСЯ!! ИСПОЛЬЗУЙТЕ НА СВОЙ СТРАХ И РИСК!!!!!!
 
 $txt = $COMMON{subst}(<text>);
-# Substitute given text with internal variables (<ASK:desc|opt1|opt2|...|optN>, <GV:2>, ...)
-# Returns a string
+# Подставить в указанный текст внутренние переменные (<ASK:desc|opt1|opt2|...|optN>, <GV:2>, ...)
+# Возвращает строку
 
 $txt = $COMMON{del_esc}(<text>)
-# Remove ESCape sequences (mainly used for removing ANSI colouring output)
-# Returns a string
+# Удалить ESC-последовательности (в основном для очистки вывода от ANSI-цветов)
+# Возвращает строку
 
 $COMMON{cfg_sanity}(\%cfg);
-# Perform a sanity check for given %cfg (reference!), which may be empty, in which case it will
-# construct an empty Ásbrú cfg skeleton over *referenced* %cfg variable
-# Returns a string
+# Выполнить проверку переданного %cfg (ссылка!), который может быть пуст —
+# в этом случае на основе *ссылки* %cfg будет построен пустой скелет конфигурации Ásbrú
+# Возвращает строку
 
 ####################################################
-# %PAC hash definition
+# Определение хэша %PAC
 ####################################################
 
 ($uuid, $tmp_uuid) = $PAC{start_uuid}(<UUID>[, <cluster>]);
-# Start session with given "UUID" (optionally in cluster "cluster")
-# Returns an array with UUID and temporal UUID of started connection
+# Запустить сессию с указанным "UUID" (при необходимости в кластере "cluster")
+# Возвращает массив из UUID и временного UUID запущенного соединения
 
 ($uuid, $tmp_uuid) = $PAC{start_uuid_manual}(<UUID>);
-# Start session with given "UUID" with manual login flag set
-# Returns an array with UUID and temporal UUID of started connection
+# Запустить сессию с указанным "UUID" с установленным флагом ручного входа
+# Возвращает массив из UUID и временного UUID запущенного соединения
 
 ($uuid, $tmp_uuid) = $PAC{start}(<name>[, <cluster>]);
-# Start session named "name" (optionally in cluster "cluster")
-# Returns an array with UUID and temporal UUID of started connection
+# Запустить сессию с именем "name" (при необходимости в кластере "cluster")
+# Возвращает массив из UUID и временного UUID запущенного соединения
 
 ($uuid, $tmp_uuid) = $PAC{start_manual}(<name>);
-# Start session named "name" with manual login flag set
-# Returns an array with UUID and temporal UUID of started connection
+# Запустить сессию с именем "name" с установленным флагом ручного входа
+# Возвращает массив из UUID и временного UUID запущенного соединения
 
 ($uuid, $tmp_uuid) = $PAC{select}(<name>);
-# Select an existing session named "name"
-# Returns an array with UUID and temporal UUID of selected connection
+# Выбрать существующую сессию с именем "name"
+# Возвращает массив из UUID и временного UUID выбранного соединения
 
 %{$connections_list} = $PAC{select}("*ALL*");
-# Select ALL open sessions
-# Return a hash ref {tmp_uuid => uuid} with the list of selected terminals
+# Выбрать ВСЕ открытые сессии
+# Возвращает ссылку на хэш {tmp_uuid => uuid} со списком выбранных терминалов
 
 $PAC{stop}(<$tmp_uuid>);
-# Stop and close session identified by $tmp_uuid
+# Остановить и закрыть сессию, определяемую $tmp_uuid
 
 $PAC{msg}([<message text>[, 0|1]]);
-# Shows a message window with given "message_text" or
-# hide any existing message window if no "message_text" is provided, and
-# an OK (1) or not (0->default) button
+# Показать окно сообщения с текстом "message_text" и
+# кнопкой OK (1) или без неё (0->по умолчанию), либо скрыть существующее окно,
+# если текст не указан
 
 $PAC{split}(<$tmp_uuid1>, <$tmp_uuid2>[, 0|1]);
-# Split horizontally (0->default) or vertically (1) given connections
+# Разделить указанные соединения горизонтально (0->по умолчанию) или вертикально (1)
 
 $PAC{unsplit}(<$tmp_uuid>);
-# Unsplit given connection
+# Отменить разделение указанного соединения
 
 $PAC{to_window}(<$tmp_uuid>);
-# Untab given connection
+# Вынести указанное соединение из вкладки в отдельное окно
 
 $PAC{to_tab}(<$tmp_uuid>);
-# Retab given connection
+# Вернуть указанное соединение обратно во вкладку
 
 $file = $PAC{cfg_save}();
-# Save current Ásbrú cfg to standard Ásbrú config file.
-# Returns the name of such file
+# Сохранить текущую конфигурацию Ásbrú в стандартный файл настроек.
+# Возвращает имя этого файла
 
 $file = $PAC{cfg_export}([file]);
-# Save current Ásbrú cfg to given file (or ask for a file through a GUI if no file provided)
-# in YAML format, suitable to be imported in any PAC instance
-# Returns the name of saved file
+# Сохранить текущую конфигурацию Ásbrú в указанный файл (или запросить файл через GUI, если не указан)
+# в формате YAML, пригодном для импорта в любой экземпляр PAC
+# Возвращает имя сохранённого файла
 
 ####################################################
-# %TERMINAL hash definition
+# Определение хэша %TERMINAL
 ####################################################
 
 $filehandle = $TERMINAL{log}([<log file>]);
-# Function to set/remove output log file
-# Returns the filehandle for given log file
+# Функция для установки/снятия файла журнала вывода
+# Возвращает дескриптор файла для указанного журнала
 
 $input = $TERMINAL{ask}(<text>[, 0|1]);
-# Ask user for input, showing (1->default) or not (0)  user input
-# Returns a string with user provided text, or undef
+# Запросить ввод у пользователя, показывая (1->по умолчанию) или не показывая (0) ввод
+# Возвращает строку с введённым пользователем текстом или undef
 
 $expect_obj = $TERMINAL{exp}();
-# Returns the Perl Expect object for this connection (see "perldoc Expect")
-# *WARNING*, Low level! Not recommended!
+# Возвращает Perl-объект Expect для этого соединения (см. "perldoc Expect")
+# *ВНИМАНИЕ*, низкий уровень! Не рекомендуется!
 
 $TERMINAL{name};
-# Constant with the Name of the connection
+# Константа с именем соединения
 
 $TERMINAL{uuid};
-# Constant with the UUID of the connection
+# Константа с UUID соединения
 
 $TERMINAL{tmp_uuid};
-# Constant with the Temporal UUID of current executing connection
+# Константа с временным UUID текущего исполняемого соединения
 
 $TERMINAL{error};
-# Variable with the latest error from the "expect" function
+# Переменная с последней ошибкой функции "expect"
 
 $TERMINAL{msg}(<text>);
-# Function to print an ANSI coloured message on the Terminal
+# Функция печати ANSI-окрашенного сообщения в терминал
 
 $prompt = $TERMINAL{get_prompt}([0|1]);
-# Function to GUESS this connection prompt and remove (1->default) or not (0) any ESCape sequence (tipically for colouring)
-# Returns a Quoted string "\Qprompt_sting\E" valid for RegExp matching or $TERMINAL{expect}($prompt) API function
-# Prompt is guessed by simply sending an INTRO to the connection, and checking the difference between current and previous line,
-# so, it may not work for dynamic or menu-driven prompts
+# Функция попытки УГАДАТЬ приглашение этого соединения и удалить (1->по умолчанию) или не удалять (0) ESC-последовательности (обычно для цветов)
+# Возвращает строку в виде "\Qprompt_sting\E", пригодную для RegExp-сопоставления или для функции $TERMINAL{expect}($prompt)
+# Приглашение угадывается простой отправкой INTRO в соединение и сравнением текущей и предыдущей строк,
+# поэтому может не сработать для динамических или меню-ориентированных приглашений
 
 $TERMINAL{send}(<string[\n]>);
-# Function to SEND some string (input) to the connection (\n sends a <INTRO>)
+# Функция ОТПРАВКИ строки (ввода) в соединение (\n отправляет <INTRO>)
 
 $out = $TERMINAL{send_get}(<string>[, 0]);
-# Function to SEND some string (input) to the connection (\n is auto-inserted unless ", 0" is appended as parameter) and RETRIEVE
-# its output in a best-effort manner (may not work on some kind of terminals), or UNDEF otherwise.
-# First line of $out (which contains the command executed) is removed, and the
-# $COMMON{del_esq} function is applied, in order to remove every "ugly" character
-# This function has a timeout to retrieve the output defined by any "default" PAC config
-# or per connection defined on "time out command" variable (40 seconds default)
+# Функция ОТПРАВКИ строки (ввода) в соединение (\n вставляется автоматически, если не добавить ", 0" как параметр) и ПОЛУЧЕНИЯ
+# её вывода наилучшим образом (может не работать на некоторых типах терминалов), либо UNDEF.
+# Первая строка $out (содержащая выполненную команду) удаляется, и
+# применяется функция $COMMON{del_esq}, чтобы убрать все "некрасивые" символы
+# У этой функции есть таймаут получения вывода, заданный в конфигурации PAC по умолчанию
+# или для конкретного соединения переменной "time out command" (по умолчанию 40 секунд)
 
 $res = $TERMINAL{expect}(<string>[, <seconds>]);
-# Function to EXPECT for some STRING (Perl RegExp) from the connection for given SECONDS, or 1 second if undefined
-# Returns, TRUE (1) on STRING found or FALSE (0) otherwise
-# Sets $TERMINAL{error} variable with the error that produced the EXPECT not matching given STRING.
-# If STRINGS matches, then other two variables are set:
-# $TERMINAL{out1}->contains the output of the latest string sent UP TO the matched STRING (the one you usually want!)
-#                     Its first line will probably be the command executed
-# $TERMINAL{out2}->contains the output of the latest string sent FROM the matched STRING onwards
-# It is *CRUCIAL* that "string" matches correctly what you want or you will end up with
-# wrong data collected in $TERMINAL{out1} and $TERMINAL{out2}, and an unresponsive terminal (until TIMEOUT reaches)
-# All $TERMINAL{error|out1|out2} are resetted every time a SEND command is executed
+# Функция ОЖИДАНИЯ (EXPECT) СТРОКИ (Perl RegExp) от соединения в течение указанных СЕКУНД, или 1 секунды, если не задано
+# Возвращает TRUE (1), если СТРОКА найдена, иначе FALSE (0)
+# Устанавливает переменную $TERMINAL{error} с ошибкой, из-за которой EXPECT не нашёл указанную СТРОКУ.
+# Если СТРОКА совпала, устанавливаются ещё две переменные:
+# $TERMINAL{out1}->содержит вывод последней отправленной строки ДО совпавшей СТРОКИ (обычно именно то, что нужно!)
+#                     Её первая строка, скорее всего, — выполненная команда
+# $TERMINAL{out2}->содержит вывод последней отправленной строки С СОВПАВШЕЙ СТРОКИ и далее
+# КРАЙНЕ важно, чтобы "string" точно совпадал с тем, что нужно, иначе получите
+# неверные данные в $TERMINAL{out1} и $TERMINAL{out2} и неотзывающийся терминал (до срабатывания TIMEOUT)
+# Все $TERMINAL{error|out1|out2} сбрасываются при каждом выполнении команды SEND
 
 sub SESSION
 {
-    # Subroutine SESSION->return 1 (true) to identify a good ending, or 0 (false) to notice a controlled bad ending
-    # Here you START (or SELECT alreday started) connections where you want to run this script (the CONNECTION subroutine)
-    # This definition is mandatory if you want to execute this script from PAC\'s "Scripts" GUI, but optional
-    # if you want to execute it from a connection\'s right-click context menu
-    # This routine is executed *ONCE*
-    # If you want to ask for some variable and then reuse the output on every connection, you should
-    # write something like:
+    # Подпрограмма SESSION->возврат 1 (истина) означает успешное завершение, 0 (ложь) — контролируемое неудачное
+    # Здесь вы ЗАПУСКАЕТЕ (или ВЫБИРАЕТЕ уже запущенные) соединения, на которых хотите выполнить этот скрипт (подпрограмму CONNECTION)
+    # Это объявление обязательно, если хотите выполнять скрипт из GUI "Скрипты" PAC, и необязательно,
+    # если выполняете его из контекстного меню соединения (по правой кнопке)
+    # Эта подпрограмма выполняется *ОДИН РАЗ*
+    # Если нужно запросить какую-то переменную и затем переиспользовать результат на каждом соединении, напишите что-то вроде:
     # my $SHARE{cmd} = $COMMON{subst}("<ASK:Command to send|ls -laF|df -h|uptime|date>");
-    # From now on, $SHARE{cmd} will contain the output from the user input, and will be also available
-    # on the CONNECTION subroutine
+    # С этого момента $SHARE{cmd} содержит результат пользовательского ввода и будет также доступен
+    # в подпрограмме CONNECTION
     #
-    # Here you can use: %COMMON, %PAC and %SHARED (NOT pre-populated at all)
+    # Здесь доступны: %COMMON, %PAC и %SHARED (совсем не предзаполнен)
 
     return 1;
 }
 
 sub CONNECTION
 {
-    # Subroutine CONNECTION->return 1 (true) to identify a good ending, or 0 (false) to notice a controlled bad ending
-    # Here you decide what to do on every previously selected connection(what to send, what to expect for, ...)
-    # This subroutine will be executed on *every started/selected* connection from the SESSION definition above,
-    # so you may want to make some kind of check before sending/expecting anything.
-    # %SHARED hash is available under CONNECTION
+    # Подпрограмма CONNECTION->возврат 1 (истина) означает успешное завершение, 0 (ложь) — контролируемое неудачное
+    # Здесь вы решаете, что делать на каждом ранее выбранном соединении (что отправлять, чего ожидать и т. д.)
+    # Эта подпрограмма выполняется на *каждом запущенном/выбранном* соединении из определения SESSION выше,
+    # поэтому стоит сделать какие-то проверки, прежде чем что-то отправлять/ожидать.
+    # Хэш %SHARED доступен внутри CONNECTION
     #
-    # Here you can use: %COMMON, %TERMINAL and %SHARED (pre-populated with $SHARED{_list_})
+    # Здесь доступны: %COMMON, %TERMINAL и %SHARED (предзаполнен значением $SHARED{_list_})
     #
-    # It is always a *GOOD* idea to start the scripts by EXPECting a regular command prompt IF the connection was
-    # started by us (the script, with $PAC{start}). Other else ($PAC{select}), you should not need to make any initial expect.
+    # Всегда *ХОРОШАЯ* идея начинать скрипт с EXPECT обычного приглашения командной строки, ЕСЛИ соединение было
+    # запущено нами (скриптом, через $PAC{start}). Иначе ($PAC{select}) начальный expect обычно не нужен.
     # $TERMINAL{expect}("\[your_user_name@your_hostname ~\]");
 
     return 1;
@@ -270,22 +269,22 @@ sub CONNECTION
 return 1;';
 
 # PAC New Script Body
-my $PAC_SCRIPTS_NEW = '# PAC Script
-use strict;        # Get serious :)
-use warnings;    # Really serious! ;)
+my $PAC_SCRIPTS_NEW = '# Скрипт PAC
+use strict;        # Серьёзно :)
+use warnings;    # Очень серьёзно! ;)
 
 our (%COMMON, %PAC, %TERMINAL, %SHARED);
 
 sub SESSION
 {
-    # Start/select connections
+    # Запустите/выберите соединения
 
     return 1;
 }
 
 sub CONNECTION
 {
-    # Do things on every started/selected connection
+    # Выполните действия на каждом запущенном/выбранном соединении
     # my $prompt = $TERMINAL{get_prompt}();
 
     return 1;
@@ -362,8 +361,9 @@ sub show {
         my $tmpfile = $CFG_DIR . '/tmp/' . $name . '.check';
         $self->_saveFile($sel[0], $tmpfile);
 
-        my @lines = `'$^X' -cw $tmpfile 2>&1`;
+        my @lines = `'$^X' -cw '$tmpfile' 2>&1`;
         my $err = $?;
+        utf8::decode($_) for @lines;
         my $result = pop(@lines); chomp $result;
         $result =~ s/^\Q$tmpfile\E\s+(.+)$/$1/g;
 
@@ -392,7 +392,7 @@ sub _initGUI {
     $$self{_WINDOWSCRIPTS}{main} = Gtk3::Window->new;
 
     # and setup some dialog properties.
-    $$self{_WINDOWSCRIPTS}{main}->set_title("$APPNAME (v$APPVERSION) : Scripts");
+    $$self{_WINDOWSCRIPTS}{main}->set_title(sprintf(__t('%s (v%s) : Scripts'), $APPNAME, $APPVERSION));
     $$self{_WINDOWSCRIPTS}{main}->set_position('center');
     $$self{_WINDOWSCRIPTS}{main}->set_icon_from_file($APPICON);
     $$self{_WINDOWSCRIPTS}{main}->set_default_size(800, 500);
@@ -404,7 +404,7 @@ sub _initGUI {
 
             my $hboxaux = Gtk3::HBox->new(0, 0);
             $$self{_WINDOWSCRIPTS}{gui}{vbox}->pack_start($hboxaux, 0, 1, 0);
-            $hboxaux->pack_start(PACUtils::_createBanner('asbru-scripts-manager.svg', 'Scripts Manager'), 1, 1, 0);
+            $hboxaux->pack_start(PACUtils::_createBanner('asbru-scripts-manager.svg', __t('Scripts Manager')), 1, 1, 0);
 
             # Create an hpane
             $$self{_WINDOWSCRIPTS}{gui}{hpane} = Gtk3::HPaned->new;
@@ -418,11 +418,11 @@ sub _initGUI {
                     $$self{_WINDOWSCRIPTS}{treeScripts} = Gtk3::SimpleList->new_from_treeview (
                         Gtk3::TreeView->new,
                         'FILE' => 'hidden',
-                        'SCRIPT' => 'text'
+                        __t('SCRIPT') => 'text'
                     );
 
                     $$self{_WINDOWSCRIPTS}{gui}{scroll2}->add($$self{_WINDOWSCRIPTS}{treeScripts});
-                    $$self{_WINDOWSCRIPTS}{treeScripts}->set_tooltip_text('Ásbrú Scripts. You may Drag \'n Drop Perl (.pl) files here to import them.');
+                    $$self{_WINDOWSCRIPTS}{treeScripts}->set_tooltip_text(__t('Ásbrú Scripts. You may Drag \'n Drop Perl (.pl) files here to import them.'));
                     $$self{_WINDOWSCRIPTS}{treeScripts}->set_headers_visible(1);
                     $$self{_WINDOWSCRIPTS}{treeScripts}->get_selection->set_mode('GTK_SELECTION_MULTIPLE');
 
@@ -433,7 +433,7 @@ sub _initGUI {
                     # PAC Script Editor
 
                     my $tablbl = Gtk3::HBox->new(0, 0);
-                    $tablbl->pack_start(Gtk3::Label->new(' Script Editor '), 1, 1, 0);
+                    $tablbl->pack_start(Gtk3::Label->new(__t(' Script Editor ')), 1, 1, 0);
                     $tablbl->pack_start(Gtk3::Image->new_from_stock('asbru-script', 'menu'), 0, 1, 0);
                     $tablbl->show_all;
 
@@ -476,7 +476,7 @@ sub _initGUI {
                             if (! $SOURCEVIEW) {
                                 $$self{_WINDOWSCRIPTS}{gui}{statusLib} = Gtk3::Statusbar->new;
                                 $$self{_WINDOWSCRIPTS}{gui}{vboxedit}->pack_start($$self{_WINDOWSCRIPTS}{gui}{statusLib}, 0, 1, 0);
-                                $$self{_WINDOWSCRIPTS}{gui}{statusLib}->push(1, "Install 'libgtk2-sourceview2-perl' to enjoy Syntax Highlight");
+                                $$self{_WINDOWSCRIPTS}{gui}{statusLib}->push(1, __t("Install 'libgtk2-sourceview2-perl' to enjoy Syntax Highlight"));
                             }
 
                             $$self{_WINDOWSCRIPTS}{gui}{status} = Gtk3::Label->new;
@@ -491,7 +491,7 @@ sub _initGUI {
                             $$self{_WINDOWSCRIPTS}{treeFuncs} = Gtk3::SimpleList->new_from_treeview (
                                 Gtk3::TreeView->new,
                                 'API NAME' => 'hidden',
-                                'API CALL' => 'markup',
+                                __t('API CALL') => 'markup',
                             );
                             $$self{_WINDOWSCRIPTS}{gui}{scrollfunc}->add($$self{_WINDOWSCRIPTS}{treeFuncs});
                             $$self{_WINDOWSCRIPTS}{treeFuncs}->set_headers_visible(1);
@@ -534,7 +534,7 @@ sub _initGUI {
                     # PAC Script Help
 
                     my $tablbl2 = Gtk3::HBox->new(0, 0);
-                    $tablbl2->pack_start(Gtk3::Label->new(' Ásbrú Script Help '), 1, 1, 0);
+                    $tablbl2->pack_start(Gtk3::Label->new(__t(' Ásbrú Script Help ')), 1, 1, 0);
                     $tablbl2->pack_start(Gtk3::Image->new_from_stock('gtk-help', 'menu'), 0, 1, 0);
                     $tablbl2->show_all;
 
@@ -589,7 +589,7 @@ sub _initGUI {
             $$self{_WINDOWSCRIPTS}{gui}{vbox}->pack_start($$self{_WINDOWSCRIPTS}{gui}{btnbox}, 0, 1, 0);
 
                 # Put a 'execute' button
-                $$self{_WINDOWSCRIPTS}{gui}{btnexec} = Gtk3::Button->new('E_xecute');
+                $$self{_WINDOWSCRIPTS}{gui}{btnexec} = Gtk3::Button->new(__t('E_xecute'));
                 $$self{_WINDOWSCRIPTS}{gui}{btnexec}->set_image(Gtk3::Image->new_from_stock('gtk-media-play', 'button') );
                 $$self{_WINDOWSCRIPTS}{gui}{btnexec}->set('can_focus', 0);
                 $$self{_WINDOWSCRIPTS}{gui}{btnbox}->pack_start($$self{_WINDOWSCRIPTS}{gui}{btnexec}, 1, 1, 0);
@@ -600,7 +600,7 @@ sub _initGUI {
                 $$self{_WINDOWSCRIPTS}{gui}{btnbox}->pack_start($$self{_WINDOWSCRIPTS}{gui}{btnadd}, 1, 1, 0);
 
                 # Put a 'import' button
-                $$self{_WINDOWSCRIPTS}{gui}{btnimport} = Gtk3::Button->new('Import...');
+                $$self{_WINDOWSCRIPTS}{gui}{btnimport} = Gtk3::Button->new(__t('Import...'));
                 $$self{_WINDOWSCRIPTS}{gui}{btnimport}->set('can_focus', 0);
                 $$self{_WINDOWSCRIPTS}{gui}{btnimport}->set_image(Gtk3::Image->new_from_stock('gtk-open', 'button') );
                 $$self{_WINDOWSCRIPTS}{gui}{btnbox}->pack_start($$self{_WINDOWSCRIPTS}{gui}{btnimport}, 1, 1, 0);
@@ -646,37 +646,37 @@ sub _setupCallbacks {
         my @comm_menu_items;
         push(@comm_menu_items,
         {
-            label => 'Del ESCape sequences ($COMMON{del_esc}(<text>) )',
-            tooltip => "Remove ESCape sequences (mainly used for removing ANSI colouring output)",
+            label => __t('Del ESCape sequences ($COMMON{del_esc}(<text>) )'),
+            tooltip => __t("Remove ESCape sequences (mainly used for removing ANSI colouring output)"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$COMMON{del_esc}(<text>) ");}
         });
 
         push(@comm_menu_items,
         {
-            label => 'Var substitution ($COMMON{subst}(<text>) )',
-            tooltip => "Substitute given text with internal variables (<ASK:a>, <GV:2>, ...)",
+            label => __t('Var substitution ($COMMON{subst}(<text>) )'),
+            tooltip => __t("Substitute given text with internal variables (<ASK:a>, <GV:2>, ...)"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$COMMON{subst}(<text>) ");}
         });
 
         push(@comm_menu_items,
         {
-            label => 'Get Ásbrú Config ($COMMON{cfg}([0|1]) )',
-            tooltip => "Retrieve a copy (0->default) or a reference (1) to *whole* PAC's configuration
+            label => __t('Get Ásbrú Config ($COMMON{cfg}([0|1]) )'),
+            tooltip => __t("Retrieve a copy (0->default) or a reference (1) to *whole* PAC's configuration
 *ATTENTION* Retrieving a REFERENCE (1) to PAC's config may lead to Ásbrú misconfiguration!!
-NOT RECOMMENDED!! USE AT YOUR VERY OWN RISK!!!!!!",
+NOT RECOMMENDED!! USE AT YOUR VERY OWN RISK!!!!!!"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$COMMON{cfg}([0|1]) ");}
         });
 
         push(@comm_menu_items,
         {
-            label => 'Run Config sanity check($COMMON{sanity}(\%cfg) )',
-            tooltip => "Perform a sanity check for given %cfg, which may be empty, in which case it will",
+            label => __t('Run Config sanity check($COMMON{sanity}(\%cfg) )'),
+            tooltip => __t("Perform a sanity check for given %cfg, which may be empty, in which case it will"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$COMMON{sanity}(\%sanity]) ");}
         });
 
         push(@menu_items,
         {
-            label => 'COMMON methods',
+            label => __t('COMMON methods'),
             stockicon => 'asbru-script',
             submenu => \@comm_menu_items
         });
@@ -685,105 +685,105 @@ NOT RECOMMENDED!! USE AT YOUR VERY OWN RISK!!!!!!",
         my @session_menu_items;
         push(@session_menu_items,
         {
-            label => 'Start session with "UUID"($PAC{start_uuid}(<UUID>[, <cluster>]) )',
-            tooltip => "Start session with 'UUID' (optionally in cluster 'cluster')",
+            label => __t('Start session with "UUID"($PAC{start_uuid}(<UUID>[, <cluster>]) )'),
+            tooltip => __t("Start session with 'UUID' (optionally in cluster 'cluster')"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{start_uuid}(<UUID>[, <cluster>])");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Start session "UUID" with manual login(""PAC{start_uuid_manual}(<UUID>) )',
-            tooltip => "Start session with 'UUID' with manual login (you must write your login code under CONNECTION)",
+            label => __t('Start session "UUID" with manual login(""PAC{start_uuid_manual}(<UUID>) )'),
+            tooltip => __t("Start session with 'UUID' with manual login (you must write your login code under CONNECTION)"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{start_uuid_manual}(<UUID>)");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Start session named "name"($PAC{start}(<name>[, <cluster>]) )',
-            tooltip => "Start session named 'name' (optionally in cluster 'cluster')",
+            label => __t('Start session named "name"($PAC{start}(<name>[, <cluster>]) )'),
+            tooltip => __t("Start session named 'name' (optionally in cluster 'cluster')"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{start}(<name>[, <cluster>])");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Start session "name" with manual login(""PAC{start_manual}(<name>) )',
-            tooltip => "Start session named 'name' with manual login (you must write your login code under CONNECTION)",
+            label => __t('Start session "name" with manual login(""PAC{start_manual}(<name>) )'),
+            tooltip => __t("Start session named 'name' with manual login (you must write your login code under CONNECTION)"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{start_manual}(<name>)");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Select existing session "name"($PAC{select}(<name>) )',
-            tooltip => "Select an existing session named 'name', returning (uuid, \$tmp_uuid) (array)",
+            label => __t('Select existing session "name"($PAC{select}(<name>) )'),
+            tooltip => __t("Select an existing session named 'name', returning (uuid, \$tmp_uuid) (array)"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{select}(<name>)");}
         });
 
         push(@session_menu_items,
         {
-            label => "Select ALL open sessions(\$PAC{select}('*ALL*') )",
-            tooltip => "Select ALL open sessions, return (hash ref) the whole list {tmp_uuid => uuid}",
+            label => __t("Select ALL open sessions(\$PAC{select}('*ALL*') )"),
+            tooltip => __t("Select ALL open sessions, return (hash ref) the whole list {tmp_uuid => uuid}"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{select}('*ALL*')");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Stop session $tmp_uuid($PAC{stop}(<$tmp_uuid>) )',
-            tooltip => 'Stop and close session identified by $tmp_uuid',
+            label => __t('Stop session $tmp_uuid($PAC{stop}(<$tmp_uuid>) )'),
+            tooltip => __t('Stop and close session identified by $tmp_uuid'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{stop}(<\$tmp_uuid>)");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Show/hide a message($PAC{msg}([<message text>[, 0|1]]) )',
-            tooltip => "Show/hide a message window with an OK (1) or not (0 - default) button",
+            label => __t('Show/hide a message($PAC{msg}([<message text>[, 0|1]]) )'),
+            tooltip => __t("Show/hide a message window with an OK (1) or not (0 - default) button"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{msg}([<message text>[, 0|1]])");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Split connections($PAC{split}(<$tmp_uuid1>, <$tmp_uuid2>[, 0|1]) )',
-            tooltip => "Split horizontally (0->default) or vertically (1) given connections",
+            label => __t('Split connections($PAC{split}(<$tmp_uuid1>, <$tmp_uuid2>[, 0|1]) )'),
+            tooltip => __t("Split horizontally (0->default) or vertically (1) given connections"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{split}(<\$tmp_uuid1>, <\$tmp_uuid2>[, 0|1])");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Unsplit($PAC{unsplit}(<$tmp_uuid>) )',
-            tooltip => "Unsplit given connection",
+            label => __t('Unsplit($PAC{unsplit}(<$tmp_uuid>) )'),
+            tooltip => __t("Unsplit given connection"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{unsplit}(<\$tmp_uuid>)");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Untab($PAC{to_window}(<$tmp_uuid>) )',
-            tooltip => "Untab given connection",
+            label => __t('Untab($PAC{to_window}(<$tmp_uuid>) )'),
+            tooltip => __t("Untab given connection"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{to_window}(<\$tmp_uuid>)");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Retab($PAC{to_tab}(<$tmp_uuid>) )',
-            tooltip => "Retab given connection",
+            label => __t('Retab($PAC{to_tab}(<$tmp_uuid>) )'),
+            tooltip => __t("Retab given connection"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{to_tab}(<\$tmp_uuid>)");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Save current Ásbrú CFG($PAC{cfg_save}())',
-            tooltip => "Save current Ásbrú cfg to standard Ásbrú config file",
+            label => __t('Save current Ásbrú CFG($PAC{cfg_save}())'),
+            tooltip => __t("Save current Ásbrú cfg to standard Ásbrú config file"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{cfg_save}()");}
         });
 
         push(@session_menu_items,
         {
-            label => 'Export Ásbrú CFG to file($PAC{cfg_export}([file]) )',
-            tooltip => "Save current Ásbrú cfg to given file (or ask for a file through a GUI if no file provided)",
+            label => __t('Export Ásbrú CFG to file($PAC{cfg_export}([file]) )'),
+            tooltip => __t("Save current Ásbrú cfg to given file (or ask for a file through a GUI if no file provided)"),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$PAC{cfg_export}([file])");}
         });
 
         push(@menu_items,
         {
-            label => 'Ásbrú methods',
+            label => __t('Ásbrú methods'),
             stockicon => 'asbru-tab',
             submenu => \@session_menu_items
         });
@@ -792,97 +792,97 @@ NOT RECOMMENDED!! USE AT YOUR VERY OWN RISK!!!!!!",
         my @connection_menu_items;
         push(@connection_menu_items,
         {
-            label => 'Set output log file($TERMINAL{log}([<log file>]) )',
-            tooltip => 'Function to set/remove output log file. Returns the log filehandle applied',
+            label => __t('Set output log file($TERMINAL{log}([<log file>]) )'),
+            tooltip => __t('Function to set/remove output log file. Returns the log filehandle applied'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{log}([<log file>])");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'User input($TERMINAL{ask}(<text>[, 0|1]) )',
-            tooltip => 'Ask user for input, showing (1->default) or not (0)  user input',
+            label => __t('User input($TERMINAL{ask}(<text>[, 0|1]) )'),
+            tooltip => __t('Ask user for input, showing (1->default) or not (0)  user input'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{ask}(<text>[, 0|1])");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Get EXPecxt object($TERMINAL{exp}())',
-            tooltip => 'Returns the Perl Expect object for this connection (*WARNING*, dangerous function! Not recommended!)',
+            label => __t('Get EXPecxt object($TERMINAL{exp}())'),
+            tooltip => __t('Returns the Perl Expect object for this connection (*WARNING*, dangerous function! Not recommended!)'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{exp}()");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Connection name($TERMINAL{name})',
-            tooltip => 'Variable with the Name of the connection',
+            label => __t('Connection name($TERMINAL{name})'),
+            tooltip => __t('Variable with the Name of the connection'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{name}");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Connection UUID($TERMINAL{uuid})',
-            tooltip => 'Variable with the UUID of the connection',
+            label => __t('Connection UUID($TERMINAL{uuid})'),
+            tooltip => __t('Variable with the UUID of the connection'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{uuid}");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Connection TMP_UUID($TERMINAL{tmp_uuid})',
-            tooltip => 'Variable with the Temporal UUID of current executing connection',
+            label => __t('Connection TMP_UUID($TERMINAL{tmp_uuid})'),
+            tooltip => __t('Variable with the Temporal UUID of current executing connection'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{tmp_uuid}");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Latest error($TERMINAL{error})',
-            tooltip => 'Variable with the latest error from the "expect" function',
+            label => __t('Latest error($TERMINAL{error})'),
+            tooltip => __t('Variable with the latest error from the "expect" function'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{error}");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Print MSG on terminal($TERMINAL{msg}(<message>) )',
-            tooltip => 'Function to print a message on the Terminal',
+            label => __t('Print MSG on terminal($TERMINAL{msg}(<message>) )'),
+            tooltip => __t('Function to print a message on the Terminal'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{msg}(<message>)");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Guess connection prompt($TERMINAL{get_prompt}([0|1]) )',
-            tooltip => 'Function retrieve connection prompt and remove (1) or not (0->default) any ESCape sequence. Returns a Quoted string \Qprompt_sting\E valid for RegExp matching',
+            label => __t('Guess connection prompt($TERMINAL{get_prompt}([0|1]) )'),
+            tooltip => __t('Function retrieve connection prompt and remove (1) or not (0->default) any ESCape sequence. Returns a Quoted string \Qprompt_sting\E valid for RegExp matching'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{get_prompt}([0|1])");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Send input to terminal($TERMINAL{send}(<string[\n]>) )',
-            tooltip => 'Function to SEND some string (input) to the connection (\n sends a <INTRO>)',
+            label => __t('Send input to terminal($TERMINAL{send}(<string[\n]>) )'),
+            tooltip => __t('Function to SEND some string (input) to the connection (\n sends a <INTRO>)'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{send}(<string[\n]>)");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Send input to terminal($TERMINAL{send_get}(<string>[, 0]) )',
-            tooltip => 'Function to SEND some string (input) to the connection (\n is automatically appended)',
+            label => __t('Send input to terminal($TERMINAL{send_get}(<string>[, 0]) )'),
+            tooltip => __t('Function to SEND some string (input) to the connection (\n is automatically appended)'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{send_get}(<string>[, 0])");}
         });
 
         push(@connection_menu_items,
         {
-            label => 'Send input to terminal($TERMINAL{expect}(<string>[, <seconds>]) )',
-            tooltip => 'Function to EXPECT for some STRING from the connection for given SECONDS, or indefinetly if undefined
+            label => __t('Send input to terminal($TERMINAL{expect}(<string>[, <seconds>]) )'),
+            tooltip => __t('Function to EXPECT for some STRING from the connection for given SECONDS, or indefinetly if undefined
 Returns, TRUE (1) on STRING found or FALSE (0) otherwise, setting the $TERMINAL{error} variable with
 the error that produced the EXPECT not matching given STRING.
 If STRINGS matches, then other two variables are set:
 $TERMINAL{out1}->contains the output of the latest string SENT UP TO the matched STRING
 $TERMINAL{out2}->contains the output of the latest string SENT FROM the matched STRING onwards
-All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is executed',
+All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is executed'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$TERMINAL{expect}(<string>[, <seconds>])");}
         });
 
         push(@menu_items,
         {
-            label => 'TERMINAL methods',
+            label => __t('TERMINAL methods'),
             stockicon => 'asbru-shell',
             submenu => \@connection_menu_items
         });
@@ -902,7 +902,7 @@ All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is exec
         }
         push(@menu_items,
         {
-            label => 'Global variables...',
+            label => __t('Global variables...'),
             sensitive => scalar(@global_variables_menu),
             submenu => \@global_variables_menu
         });
@@ -925,30 +925,30 @@ All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is exec
         }
         push(@menu_items,
         {
-            label => 'Environment variables...',
+            label => __t('Environment variables...'),
             submenu => \@environment_menu
         });
 
         # Put an option to ask user for variable substitution
         push(@menu_items,
         {
-            label => 'Runtime substitution (<ASK:change_by_number>)',
+            label => __t('Runtime substitution (<ASK:change_by_number>)'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$COMMON{subst}('<ASK:change_by_number>')");}
         });
 
         # Populate with <ASK:*|> special string
         push(@menu_items,
         {
-            label => 'Interactive user choose from list',
-            tooltip => 'User will be prompted to choose a value form a user defined list separated with "|" (pipes)',
+            label => __t('Interactive user choose from list'),
+            tooltip => __t('User will be prompted to choose a value form a user defined list separated with "|" (pipes)'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$COMMON{subst}('<ASK:descriptive_line|opt1|opt2|...|optN>')");}
         });
 
         # Populate with <CMD:*> special string
         push(@menu_items,
         {
-            label => 'Use a command output as value',
-            tooltip => 'The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value',
+            label => __t('Use a command output as value'),
+            tooltip => __t('The given command line will be locally executed, and its output (both STDOUT and STDERR) will be used to replace this value'),
             code => sub {$$self{_WINDOWSCRIPTS}{multiTextBuffer}->insert_at_cursor("\$SUBST('<CMD:command_to_launch>')");}
         });
 
@@ -1029,10 +1029,10 @@ All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is exec
 
             my ($filename, $directories, $suffix) = fileparse ($file, '.pl');
             if ($suffix ne '.pl') {
-                _wMessage($$self{_WINDOWSCRIPTS}{main}, "File '$file' does not end with a '.pl' Perl extension", 1);
+                _wMessage($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("File '%s' does not end with a '.pl' Perl extension"), $file), 1);
                 next;
             }
-            next if -f "$SCRIPTS_DIR/$filename.pl" && ! _wConfirm($$self{_WINDOWSCRIPTS}{main}, "File '$filename.pl' already exists. Overwrite it?");
+            next if -f "$SCRIPTS_DIR/$filename.pl" && ! _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("File '%s' already exists. Overwrite it?"), "$filename.pl"));
 
             $self->_import($file);
         }
@@ -1065,12 +1065,12 @@ All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is exec
         return 1;
     });
     $$self{_WINDOWSCRIPTS}{gui}{btnadd}->signal_connect('clicked' => sub {
-        my $name = _wEnterValue($$self{_WINDOWSCRIPTS}{main}, "<b>Creating new Script</b>"  , "Enter a name for the new Ásbrú Script");
+        my $name = _wEnterValue($$self{_WINDOWSCRIPTS}{main}, __t("<b>Creating new Script</b>"), __t("Enter a name for the new Ásbrú Script"));
         return 1 if ((! defined $name) || ($name =~ /^\s*$/go) );
-        return 1 if -f "$SCRIPTS_DIR/$name.pl" && ! _wConfirm($$self{_WINDOWSCRIPTS}{main}, "File '$name.pl' already exists. Overwrite it?");
+        return 1 if -f "$SCRIPTS_DIR/$name.pl" && ! _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("File '%s' already exists. Overwrite it?"), "$name.pl"));
 
         if (! open(F,">:utf8","$SCRIPTS_DIR/$name.pl")) {
-            _wMessage($$self{_WINDOWSCRIPTS}{main}, "ERROR: Can not open file '$name.pl' for writting ($!)");
+            _wMessage($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("ERROR: Can not open file '%s' for writting (%s)"), "$name.pl", $!));
             return 1;
         }
 
@@ -1084,7 +1084,7 @@ All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is exec
     });
     $$self{_WINDOWSCRIPTS}{gui}{btnimport}->signal_connect('clicked' => sub {
         my $choose = Gtk3::FileChooserDialog->new(
-            "$APPNAME (v.$APPVERSION) Choose a text file to Import",
+            sprintf(__t('%s (v.%s) Choose a text file to Import'), $APPNAME, $APPVERSION),
             $$self{_WINDOWSCRIPTS}{main},
             'GTK_FILE_CHOOSER_ACTION_OPEN',
             'Open' , 'GTK_RESPONSE_ACCEPT',
@@ -1094,7 +1094,7 @@ All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is exec
         $choose->set_select_multiple(1);
 
         my $filter = Gtk3::FileFilter->new;
-        $filter->set_name('Perl files (.pl)');
+        $filter->set_name(__t('Perl files (.pl)'));
         $filter->add_pattern('*.pl');
         $choose->add_filter($filter);
 
@@ -1132,13 +1132,13 @@ All $CONNECTIONS{error|out1|out2} are resetted every time a SEND command is exec
         # Check for changes before removing
         if ($$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_modified) {
             my $name = $model->get_value($model->get_iter($$self{_SELECTED}), 0);
-            $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, "Ásbrú Script '$name' has changed.\nSave data before loading another script?");
+            $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("Ásbrú Script '%s' has changed.\nSave data before loading another script?"), $name));
         }
 
         my @sel = _getSelectedRows($selection);
         return 1 unless scalar(@sel);
-        return 1 unless _wConfirm($$self{_WINDOWSCRIPTS}{main}, "Are you sure you want to remove ". (scalar(@sel) ) . " Ásbrú Scripts?");        
-        
+        return 1 unless _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("Are you sure you want to remove %d Ásbrú Scripts?"), scalar(@sel) ));
+
         # Delete selected files
         foreach my $path (@sel) {
             my ($file, $name) = $model->get_value($model->get_iter($path), 0);
@@ -1191,7 +1191,7 @@ sub _saveFile {
     my $file = shift // $$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_value($$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_iter($path), 0);
 
     if (!open(F,">:utf8",$file)) {
-        _wMessage($$self{_WINDOWSCRIPTS}{main}, "ERROR: Can not open for writting '$file' ($!)");
+        _wMessage($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("ERROR: Can not open for writting '%s' (%s)"), $file, $!));
         return 0;
     }
     print F $$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_text($$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_start_iter, $$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_end_iter, 0);
@@ -1213,7 +1213,7 @@ sub _loadFile {
     # Loading a file should not be undoable.
     my $content = '';
     if (!open(F,"<:utf8",$file)) {
-        $$self{_WINDOWSCRIPTS}{gui}{btnremove}->clicked if _wConfirm($$self{_WINDOWSCRIPTS}{main}, "ERROR: Can not read file '$file' ($!)\nDelete it?");
+        $$self{_WINDOWSCRIPTS}{gui}{btnremove}->clicked if _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("ERROR: Can not read file '%s' (%s)\nDelete it?"), $file, $!));
         return 0;
     }
     while (my $line = <F>) {$content .= $line;}
@@ -1223,7 +1223,7 @@ sub _loadFile {
         $$self{_WINDOWSCRIPTS}{multiTextBuffer}->begin_not_undoable_action;
         $$self{_WINDOWSCRIPTS}{multiTextBuffer}->set_text($content);
         if ($$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_text($$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_start_iter, $$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_end_iter, 0) eq '') {
-            _wMessage($$self{_WINDOWSCRIPTS}{main}, "WARNING: file '$file' is " . (-z $file ? 'empty' : 'not a valid text file!') );
+            _wMessage($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("WARNING: file '%s' is %s"), $file, (-z $file ? __t('empty') : __t('not a valid text file!')) ) );
         }
         $$self{_WINDOWSCRIPTS}{multiTextBuffer}->end_not_undoable_action;
         $$self{_WINDOWSCRIPTS}{multiTextBuffer}->place_cursor($$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_start_iter);
@@ -1250,8 +1250,8 @@ sub _import {
     my ($filename, $directories, $suffix) = fileparse ($file, '.pl');
     return 0 unless $suffix eq '.pl';
 
-    if (defined $$self{_SCRIPTS}{$filename})    {_wMessage($$self{_WINDOWSCRIPTS}{main}, "ERROR: It already exists a file named '$file' in '$SCRIPTS_DIR'");}
-    elsif (! copy($file, $SCRIPTS_DIR) )        {_wMessage($$self{_WINDOWSCRIPTS}{main}, "ERROR: Could not import file '$file' into '$SCRIPTS_DIR' ($!)");}
+    if (defined $$self{_SCRIPTS}{$filename})    {_wMessage($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("ERROR: It already exists a file named '%s' in '%s'"), $file, $SCRIPTS_DIR));}
+    elsif (! copy($file, $SCRIPTS_DIR) )        {_wMessage($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("ERROR: Could not import file '%s' into '%s' (%s)"), $file, $SCRIPTS_DIR, $!));}
     else                                        {return 1;}
     return 0;
 }
@@ -1262,7 +1262,7 @@ sub _reloadDir {
     # Check for changes before reloading
     if ($$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_modified && $$self{_SELECTED}) {
         my $name = $$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_value($$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_iter($$self{_SELECTED}), 0);
-        $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, "Ásbrú Script '$name' has changed.\nSave data before loading another script?");
+        $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("Ásbrú Script '%s' has changed.\nSave data before loading another script?"), $name));
     }
 
     my $dh;
@@ -1270,14 +1270,14 @@ sub _reloadDir {
 
     # Read file from the directory
     if (! opendir($dh, $SCRIPTS_DIR) ) {
-        _wMessage($$self{_WINDOWSCRIPTS}{main}, "ERROR: Could not open directory '$SCRIPTS_DIR' for reading ($!)");
+        _wMessage($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("ERROR: Could not open directory '%s' for reading"), $SCRIPTS_DIR) . " ($!)");
         return 0;
     }
     delete $$self{_SCRIPTS};
     while (my $f = readdir($dh) ) {
         my ($filename, $directories, $suffix) = fileparse ($SCRIPTS_DIR . '/' . $f, '.pl');
         next unless $suffix eq '.pl';
-        $$self{_SCRIPTS}{$f} = $SCRIPTS_DIR . '/' . $f;
+        $$self{_SCRIPTS}{decode('UTF-8', $f)} = $SCRIPTS_DIR . '/' . $f;
     }
     closedir $dh;
 
@@ -1301,18 +1301,18 @@ sub _updateGUI {
 
     my @sel = _getSelectedRows($$self{_WINDOWSCRIPTS}{treeScripts}->get_selection);
 
-    my $default = "* Ásbrú Scripts *\n
+    my $default = __t("* Ásbrú Scripts *\n
 - Take a look at Ásbrú example scripts to see how they work\n
 - Now, 'Import' or create your own brand 'New' scripts, and 'Execute' them!\n
 - You may also 'Import' scripts by Drag and Drop Perl '.pl' files to the scripts list on the left side of this window\n
 - Remember: only one script can be executed at a time, and while executing, connection will be user-unresponsive (non-interactive)
 
-Feel free to send me any Ásbrú Script you may find useful to the community!";
+Feel free to send me any Ásbrú Script you may find useful to the community!");
 
     if (! scalar(@sel) ) {
         if ($$self{_SELECTED} && $$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_modified) {
             my $name = $$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_value($$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_iter($$self{_SELECTED}), 0);
-            $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, "Ásbrú Script '$name' has changed.\nSave data before loading another script?");
+            $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("Ásbrú Script '%s' has changed.\nSave data before loading another script?"), $name));
         }
 
         $SOURCEVIEW and $$self{_WINDOWSCRIPTS}{multiTextBuffer}->begin_not_undoable_action;
@@ -1338,7 +1338,7 @@ Feel free to send me any Ásbrú Script you may find useful to the community!";
         my $name = $$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_value($$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_iter($sel[0]), 0);
 
         if ($$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_modified && ($sel[0] ne $$self{_SELECTED}) ) {
-            $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, "Ásbrú Script '$name' has changed.\nSave data before loading another script?");
+            $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("Ásbrú Script '%s' has changed.\nSave data before loading another script?"), $name));
         }
         $$self{_SELECTED} = $sel[0];
         $$self{_WINDOWSCRIPTS}{gui}{textScript}->set_sensitive(! $PACMain::FUNCS{_MAIN}{_READONLY});
@@ -1353,7 +1353,7 @@ Feel free to send me any Ásbrú Script you may find useful to the community!";
     } elsif (scalar(@sel) > 1) {
         if ($$self{_SELECTED} && $$self{_WINDOWSCRIPTS}{multiTextBuffer}->get_modified) {
             my $name = $$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_value($$self{_WINDOWSCRIPTS}{treeScripts}->get_model->get_iter($$self{_SELECTED}), 0);
-            $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, "Ásbrú Script '$name' has changed.\nSave data before loading another script?");
+            $self->_saveFile($$self{_SELECTED}) if _wConfirm($$self{_WINDOWSCRIPTS}{main}, sprintf(__t("Ásbrú Script '%s' has changed.\nSave data before loading another script?"), $name));
         }
 
         $SOURCEVIEW and $$self{_WINDOWSCRIPTS}{multiTextBuffer}->begin_not_undoable_action;
@@ -1566,7 +1566,7 @@ sub _execScript {
 
     defined &SESSION and undef &SESSION;
     if (! open(F,"<:utf8",$file)) {
-        _wMessage($parentWindow, "Could not open Ásbrú Script file '$file' for reading: $!");
+        _wMessage($parentWindow, sprintf(__t("Could not open Ásbrú Script file '%s' for reading: %s"), $file, $!));
         return 1;
     }
     my @lines = <F>;
@@ -1576,7 +1576,7 @@ sub _execScript {
     no warnings ('redefine');
     eval $txt;
     use warnings;
-    if ($@) {_wMessage($parentWindow, "Error parsing Ásbrú Script: $@"); $PAC{msg}(); return 0;}
+    if ($@) {_wMessage($parentWindow, sprintf(__t("Error parsing Ásbrú Script: %s"), $@)); $PAC{msg}(); return 0;}
 
     # SESSION execution (local)
     if (scalar @uuid_tmps) {
@@ -1586,12 +1586,12 @@ sub _execScript {
         }
     } else {
         if (! defined &SESSION) {
-            _wMessage($parentWindow, "Error executing Ásbrú Script:\nNo 'SESSION' function declaration found, and script not being executed directly from any Terminal!");
+            _wMessage($parentWindow, __t("Error executing Ásbrú Script:\nNo 'SESSION' function declaration found, and script not being executed directly from any Terminal!"));
             $PAC{msg}();
             return 0;
         } else {
             eval {&SESSION;};
-            if ($@) {_wMessage($parentWindow, "Error executing Ásbrú Script: $@"); $PAC{msg}(); return 0;}
+            if ($@) {_wMessage($parentWindow, sprintf(__t("Error executing Ásbrú Script: %s"), $@)); $PAC{msg}(); return 0;}
         }
     }
 
@@ -1602,7 +1602,7 @@ sub _execScript {
     foreach my $tmp_uuid (keys %{$PAC{list}}) {
         next unless defined $PACMain::RUNNING{$tmp_uuid};
         if ($PACMain::RUNNING{$tmp_uuid}{terminal}{_SCRIPT_STATUS} ne 'STOP') {
-            _wMessage($parentWindow, "ERROR: Can not start a new Ásbrú Script while another one is still running:\nTerminal '$PACMain::RUNNING{$tmp_uuid}{terminal}{_NAME}' is running '$PACMain::RUNNING{$tmp_uuid}{terminal}{_SCRIPT_NAME}'", 1) ;
+            _wMessage($parentWindow, sprintf(__t("ERROR: Can not start a new Ásbrú Script while another one is still running:\nTerminal '%s' is running '%s'"), $PACMain::RUNNING{$tmp_uuid}{terminal}{_NAME}, $PACMain::RUNNING{$tmp_uuid}{terminal}{_SCRIPT_NAME}), 1) ;
             next;
         }
 
