@@ -1,16 +1,22 @@
+# --------------------------------------------------------------------------
 # Traduzione italiana di Ásbrú Connection Manager.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the asbru-cm package.
-# Michele Salerno <mikysal78@gmail.com>, 2026.
-#
+# --------------------------------------------------------------------------
+# Copyright (C) 2026 Ásbrú Connection Manager team (https://asbru-cm.net)
+# --------------------------------------------------------------------------
+# This file is distributed under the same license
+# as the Ásbrú Connection Manager package.
+# --------------------------------------------------------------------------
+# With the valuable contribution of:
+#  - Michele Salerno <mikysal78@gmail.com>, 2026.
+# --------------------------------------------------------------------------
 msgid ""
 msgstr ""
-"Project-Id-Version: asbru-cm 6.4.2\n"
+"Project-Id-Version: asbru-cm 6.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/asbru-cm/asbru-cm/issues\n"
-"POT-Creation-Date: 2026-11-05 08:24+0100\n"
+"POT-Creation-Date: 2026-12-26 21:34+0100\n"
 "PO-Revision-Date: 2026-11-05 09:00+0100\n"
 "Last-Translator: Michele Salerno <mikysal78@gmail.com>\n"
-"Language-Team: Italian\n"
+"Language-Team: Ásbrú Connection Manager team (https://asbru-cm.net)\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -42,7 +48,7 @@ msgstr " <b>Terminali nei cluster</b>"
 msgid "Opened Terminal(s):"
 msgstr "Terminali aperti:"
 
-#: lib/PACCluster.pm:286 lib/PACCluster.pm:365
+#: lib/PACCluster.pm:286 lib/PACCluster.pm:365 lib/PACTerminal.pm:2647
 msgid "Status"
 msgstr "Stato"
 
@@ -173,8 +179,8 @@ msgstr ""
 " - creare un NUOVO cluster"
 
 #: lib/PACCluster.pm:776 lib/PACCluster.pm:805 lib/PACCluster.pm:995
-#: lib/PACMain.pm:2776 lib/PACMain.pm:3145 lib/PACTerminal.pm:2010
-#: lib/PACTerminal.pm:3015
+#: lib/PACMain.pm:2776 lib/PACMain.pm:3145 lib/PACTerminal.pm:2001
+#: lib/PACTerminal.pm:3009
 msgid "Enter a name for the <b>New Cluster</b>"
 msgstr "Inserisci un nome per il <b>nuovo cluster</b>"
 
@@ -327,23 +333,23 @@ msgid "Interactive Password input"
 msgstr "Inserimento interattivo della password"
 
 #: lib/PACConfig.pm:396 lib/PACEdit.pm:447 lib/PACEdit.pm:550
-#: lib/PACTerminal.pm:2218 lib/edit/PACExpectEntry.pm:668
-#: lib/edit/PACExpectEntry.pm:746 lib/edit/PACPrePostEntry.pm:279
+#: lib/PACTerminal.pm:2209 lib/edit/PACExpectEntry.pm:668
+#: lib/edit/PACExpectEntry.pm:746 lib/edit/PACPrePostEntry.pm:270
 msgid "User variables..."
 msgstr "Variabili utente..."
 
 #: lib/PACConfig.pm:412 lib/PACEdit.pm:462 lib/PACEdit.pm:565
 #: lib/PACMain.pm:4741 lib/PACMain.pm:4865 lib/PACPCC.pm:563
-#: lib/PACScripts.pm:905 lib/PACTerminal.pm:2239 lib/edit/PACExecEntry.pm:411
+#: lib/PACScripts.pm:905 lib/PACTerminal.pm:2230 lib/edit/PACExecEntry.pm:411
 #: lib/edit/PACExpectEntry.pm:683 lib/edit/PACExpectEntry.pm:761
-#: lib/edit/PACPrePostEntry.pm:294
+#: lib/edit/PACPrePostEntry.pm:285
 msgid "Global variables..."
 msgstr "Variabili globali..."
 
 #: lib/PACConfig.pm:432 lib/PACEdit.pm:482 lib/PACEdit.pm:582
 #: lib/PACMain.pm:4761 lib/PACMain.pm:4884 lib/PACPCC.pm:585
-#: lib/PACScripts.pm:928 lib/PACTerminal.pm:2264 lib/edit/PACExecEntry.pm:429
-#: lib/edit/PACExpectEntry.pm:777 lib/edit/PACPrePostEntry.pm:310
+#: lib/PACScripts.pm:928 lib/PACTerminal.pm:2255 lib/edit/PACExecEntry.pm:429
+#: lib/edit/PACExpectEntry.pm:777 lib/edit/PACPrePostEntry.pm:301
 msgid "Environment variables..."
 msgstr "Variabili d'ambiente..."
 
@@ -377,7 +383,7 @@ msgstr ""
 #: lib/PACMain.pm:4785 lib/PACMain.pm:4911 lib/PACPCC.pm:607
 #: lib/PACScripts.pm:950 lib/edit/PACExecEntry.pm:456
 #: lib/edit/PACExpectEntry.pm:690 lib/edit/PACExpectEntry.pm:807
-#: lib/edit/PACPrePostEntry.pm:316
+#: lib/edit/PACPrePostEntry.pm:307
 msgid "Use a command output as value"
 msgstr "Usa l'output di un comando come valore"
 
@@ -385,7 +391,7 @@ msgstr "Usa l'output di un comando come valore"
 #: lib/PACMain.pm:4786 lib/PACMain.pm:4912 lib/PACPCC.pm:608
 #: lib/PACScripts.pm:951 lib/edit/PACExecEntry.pm:457
 #: lib/edit/PACExpectEntry.pm:691 lib/edit/PACExpectEntry.pm:808
-#: lib/edit/PACPrePostEntry.pm:317
+#: lib/edit/PACPrePostEntry.pm:308
 msgid ""
 "The given command line will be locally executed, and its output (both STDOUT "
 "and STDERR) will be used to replace this value"
@@ -707,7 +713,7 @@ msgstr "Chiudi la finestra"
 msgid "Connection Tree"
 msgstr "Albero delle connessioni"
 
-#: lib/PACMain.pm:638 lib/PACTerminal.pm:1876 lib/PACTray.pm:232
+#: lib/PACMain.pm:638 lib/PACTerminal.pm:1867 lib/PACTray.pm:232
 #: lib/PACTrayUnity.pm:168
 msgid "Favourites"
 msgstr "Preferiti"
@@ -988,8 +994,8 @@ msgstr "Avvia"
 msgid "Execute in New Cluster..."
 msgstr "Esegui in un nuovo cluster..."
 
-#: lib/PACMain.pm:2804 lib/PACMain.pm:3180 lib/PACTerminal.pm:2028
-#: lib/PACTerminal.pm:3033
+#: lib/PACMain.pm:2804 lib/PACMain.pm:3180 lib/PACTerminal.pm:2019
+#: lib/PACTerminal.pm:3027
 #, perl-format
 msgid "%s (%d terminals connected)"
 msgstr "%s (%d terminali connessi)"
@@ -1267,8 +1273,8 @@ msgstr ""
 "connessioni (o clic destro sul GRUPPO selezionato)\n"
 "   3- segui le istruzioni\n"
 "\n"
-" - Per le ultime novità, visita il sito del progetto (https://asbru-"
-"cm.net/).\n"
+" - Per le ultime novità, visita il sito del progetto (https://asbru-cm."
+"net/).\n"
 "\n"
 
 #: lib/PACMain.pm:3967
@@ -1521,7 +1527,7 @@ msgstr "_Salva"
 msgid "Save your configuration"
 msgstr "Salva la configurazione"
 
-#: lib/PACPCC.pm:158 lib/PACTerminal.pm:2059
+#: lib/PACPCC.pm:158 lib/PACTerminal.pm:2050
 msgid "Power Cluster Controller"
 msgstr "Power Cluster Controller"
 
@@ -1696,11 +1702,11 @@ msgstr "Usa le variabili di Ásbrú"
 
 #: lib/PACPCC.pm:369
 msgid ""
-"Allow Ásbrú to replace standard known variables (ie: <GV:var_name>, "
-"<CMD:command>, ...)"
+"Allow Ásbrú to replace standard known variables (ie: <GV:var_name>, <CMD:"
+"command>, ...)"
 msgstr ""
-"Permetti ad Ásbrú di sostituire le variabili standard note (es.: "
-"<GV:nome_var>, <CMD:comando>, ...)"
+"Permetti ad Ásbrú di sostituire le variabili standard note (es.: <GV:"
+"nome_var>, <CMD:comando>, ...)"
 
 #: lib/PACPCC.pm:381
 msgid "Cl_usters"
@@ -1822,13 +1828,13 @@ msgstr " <b>Terminali:</b>"
 
 #: lib/PACPipe.pm:143 lib/edit/PACExecEntry.pm:476
 #: lib/edit/PACExpectEntry.pm:711 lib/edit/PACExpectEntry.pm:828
-#: lib/edit/PACPrePostEntry.pm:337
+#: lib/edit/PACPrePostEntry.pm:328
 msgid "NAME"
 msgstr "NOME"
 
 #: lib/PACPipe.pm:144 lib/edit/PACExecEntry.pm:477
 #: lib/edit/PACExpectEntry.pm:712 lib/edit/PACExpectEntry.pm:829
-#: lib/edit/PACPrePostEntry.pm:338
+#: lib/edit/PACPrePostEntry.pm:329
 msgid "TITLE"
 msgstr "TITOLO"
 
@@ -2537,19 +2543,19 @@ msgstr "_Remoto"
 msgid "Show/Hide button bar"
 msgstr "Mostra/nascondi la barra dei pulsanti"
 
-#: lib/PACTerminal.pm:882 lib/PACTerminal.pm:4676
+#: lib/PACTerminal.pm:882 lib/PACTerminal.pm:4551
 msgid "Hide _messages"
 msgstr "Nascondi i _messaggi"
 
-#: lib/PACTerminal.pm:888 lib/PACTerminal.pm:2730
+#: lib/PACTerminal.pm:888 lib/PACTerminal.pm:2724
 msgid "Set _keyboard focus"
 msgstr "Imposta il focus della _tastiera"
 
-#: lib/PACTerminal.pm:901 lib/PACTerminal.pm:906 lib/PACTerminal.pm:1459
+#: lib/PACTerminal.pm:901 lib/PACTerminal.pm:906 lib/PACTerminal.pm:1450
 msgid "Disconnected"
 msgstr "Disconnesso"
 
-#: lib/PACTerminal.pm:1218 lib/PACTerminal.pm:2334
+#: lib/PACTerminal.pm:1218 lib/PACTerminal.pm:2325
 msgid ""
 "Enter the String/RegExp of text to be *deleted* when pasting.\n"
 "Useful for, for example, deleting 'carriage return' from the text before "
@@ -2558,11 +2564,11 @@ msgstr ""
 "Inserisci la stringa/RegExp del testo da *eliminare* quando incolli.\n"
 "Utile, per esempio, per togliere gli 'a capo' dal testo prima di incollarlo."
 
-#: lib/PACTerminal.pm:1219 lib/PACTerminal.pm:2335
+#: lib/PACTerminal.pm:1219 lib/PACTerminal.pm:2326
 msgid "Use string or Perl RegExps (ex: \\n means \"carriage return\")"
 msgstr "Usa una stringa o RegExp Perl (es.: \\n significa \"a capo\")"
 
-#: lib/PACTerminal.pm:1382
+#: lib/PACTerminal.pm:1373
 msgid ""
 "This terminal is <b>DISCONNECTED</b>.\n"
 "Please, start the connection before trying to <b>chain</b>."
@@ -2570,13 +2576,13 @@ msgstr ""
 "Questo terminale è <b>DISCONNESSO</b>.\n"
 "Avvia la connessione prima di provare a <b>concatenare</b>."
 
-#: lib/PACTerminal.pm:1385
+#: lib/PACTerminal.pm:1376
 msgid ""
 "Please, <b>WAIT for current chain to finish</b> before starting a new one."
 msgstr ""
 "<b>ATTENDI che finisca la catena in corso</b> prima di avviarne una nuova."
 
-#: lib/PACTerminal.pm:1392
+#: lib/PACTerminal.pm:1383
 #, perl-format
 msgid ""
 "No '<b>Expect/Send</b>' data available in:\n"
@@ -2587,16 +2593,16 @@ msgstr ""
 "<b>%s (%s)</b>\n"
 "Quindi <b>non ci sono comandi da concatenare</b>"
 
-#: lib/PACTerminal.pm:1571
+#: lib/PACTerminal.pm:1562
 msgid "Connected"
 msgstr "Connesso"
 
-#: lib/PACTerminal.pm:1684
+#: lib/PACTerminal.pm:1675
 #, perl-format
 msgid "Expect / Execute: %s / %s"
 msgstr "Expect / Esecuzione: %s / %s"
 
-#: lib/PACTerminal.pm:1699
+#: lib/PACTerminal.pm:1690
 #, perl-format
 msgid ""
 "ERROR: Could not retrieve output from command execution:\n"
@@ -2605,33 +2611,33 @@ msgstr ""
 "ERRORE: impossibile leggere l'output dell'esecuzione del comando:\n"
 "%s"
 
-#: lib/PACTerminal.pm:1734
+#: lib/PACTerminal.pm:1725
 #, perl-format
 msgid "Expecting '%s'"
 msgstr "In attesa di '%s'"
 
-#: lib/PACTerminal.pm:1845
+#: lib/PACTerminal.pm:1836
 msgid "Show Terminal Keybindings"
 msgstr "Mostra le scorciatoie da tastiera del terminale"
 
-#: lib/PACTerminal.pm:1856 lib/PACTerminal.pm:2906
+#: lib/PACTerminal.pm:1847 lib/PACTerminal.pm:2900
 #, perl-format
 msgid "Stop script '%s'"
 msgstr "Arresta lo script '%s'"
 
-#: lib/PACTerminal.pm:1871
+#: lib/PACTerminal.pm:1862
 msgid "Connection"
 msgstr "Connessione"
 
-#: lib/PACTerminal.pm:1881
+#: lib/PACTerminal.pm:1872
 msgid "All"
 msgstr "Tutti"
 
-#: lib/PACTerminal.pm:1886 lib/PACTray.pm:229 lib/PACTrayUnity.pm:165
+#: lib/PACTerminal.pm:1877 lib/PACTray.pm:229 lib/PACTrayUnity.pm:165
 msgid "Local Shell"
 msgstr "Shell locale"
 
-#: lib/PACTerminal.pm:1916
+#: lib/PACTerminal.pm:1907
 #, perl-format
 msgid ""
 "Arrange both connections (%s) and (%s) into the same vertically split window."
@@ -2639,7 +2645,7 @@ msgstr ""
 "Disponi entrambe le connessioni (%s) e (%s) nella stessa finestra divisa in "
 "verticale."
 
-#: lib/PACTerminal.pm:1924
+#: lib/PACTerminal.pm:1915
 #, perl-format
 msgid ""
 "Arrange both connections (%s) and (%s) into the same horizontally split "
@@ -2648,11 +2654,11 @@ msgstr ""
 "Disponi entrambe le connessioni (%s) e (%s) nella stessa finestra divisa in "
 "orizzontale."
 
-#: lib/PACTerminal.pm:1936
+#: lib/PACTerminal.pm:1927
 msgid "Detach tab to a new Window"
 msgstr "Stacca la scheda in una nuova finestra"
 
-#: lib/PACTerminal.pm:1939
+#: lib/PACTerminal.pm:1930
 msgid ""
 "Separate this connection window from the tabbed view, and put it in a "
 "separate window"
@@ -2660,138 +2666,138 @@ msgstr ""
 "Separa la finestra di questa connessione dalla vista a schede e mettila in "
 "una finestra a parte"
 
-#: lib/PACTerminal.pm:1948 lib/PACTerminal.pm:2960
+#: lib/PACTerminal.pm:1939 lib/PACTerminal.pm:2954
 msgid "Unsplit"
 msgstr "Annulla divisione"
 
-#: lib/PACTerminal.pm:1950
+#: lib/PACTerminal.pm:1941
 msgid "Remove the split view and put each connection into its own tab"
 msgstr "Togli la vista divisa e metti ogni connessione nella sua scheda"
 
-#: lib/PACTerminal.pm:1957 lib/PACTerminal.pm:2968
+#: lib/PACTerminal.pm:1948 lib/PACTerminal.pm:2962
 msgid "Equally resize terminals"
 msgstr "Ridimensiona i terminali in parti uguali"
 
-#: lib/PACTerminal.pm:1959
+#: lib/PACTerminal.pm:1950
 msgid "Resize terminals equally"
 msgstr "Ridimensiona i terminali in parti uguali"
 
-#: lib/PACTerminal.pm:1967 lib/PACTerminal.pm:2977
+#: lib/PACTerminal.pm:1958 lib/PACTerminal.pm:2971
 msgid "Split"
 msgstr "Dividi"
 
-#: lib/PACTerminal.pm:1973
+#: lib/PACTerminal.pm:1964
 msgid "Vertically"
 msgstr "In verticale"
 
-#: lib/PACTerminal.pm:1979 lib/PACTerminal.pm:2989
+#: lib/PACTerminal.pm:1970 lib/PACTerminal.pm:2983
 msgid "Horizontally"
 msgstr "In orizzontale"
 
-#: lib/PACTerminal.pm:1991
+#: lib/PACTerminal.pm:1982
 msgid "Attach Window to main tab bar"
 msgstr "Aggancia la finestra alla barra delle schede principale"
 
-#: lib/PACTerminal.pm:1993
+#: lib/PACTerminal.pm:1984
 msgid "Put this connection window into main tabbed window"
 msgstr ""
 "Metti la finestra di questa connessione nella finestra principale a schede"
 
-#: lib/PACTerminal.pm:2006 lib/PACTerminal.pm:3012
+#: lib/PACTerminal.pm:1997 lib/PACTerminal.pm:3006
 msgid "New Cluster..."
 msgstr "Nuovo cluster..."
 
-#: lib/PACTerminal.pm:2008
+#: lib/PACTerminal.pm:1999
 msgid "Create a new cluster and put this connection in it"
 msgstr "Crea un nuovo cluster e mettici questa connessione"
 
-#: lib/PACTerminal.pm:2029
+#: lib/PACTerminal.pm:2020
 msgid "Add to selected cluster, with connections:\n"
 msgstr "Aggiungi al cluster selezionato, con le connessioni:\n"
 
-#: lib/PACTerminal.pm:2039 lib/PACTerminal.pm:3043
+#: lib/PACTerminal.pm:2030 lib/PACTerminal.pm:3037
 msgid "Add to Cluster"
 msgstr "Aggiungi al cluster"
 
-#: lib/PACTerminal.pm:2039 lib/PACTerminal.pm:3043
+#: lib/PACTerminal.pm:2030 lib/PACTerminal.pm:3037
 msgid "Change to Cluster"
 msgstr "Cambia cluster"
 
-#: lib/PACTerminal.pm:2047 lib/PACTerminal.pm:3050
+#: lib/PACTerminal.pm:2038 lib/PACTerminal.pm:3044
 msgid "Remove from Cluster"
 msgstr "Togli dal cluster"
 
-#: lib/PACTerminal.pm:2050
+#: lib/PACTerminal.pm:2041
 #, perl-format
 msgid "Remove this connection from cluster '%s'"
 msgstr "Togli questa connessione dal cluster '%s'"
 
-#: lib/PACTerminal.pm:2062
+#: lib/PACTerminal.pm:2053
 msgid "Bring up the Power Cluster Controller GUI"
 msgstr "Apri l'interfaccia del Power Cluster Controller"
 
-#: lib/PACTerminal.pm:2079
+#: lib/PACTerminal.pm:2070
 #, perl-format
 msgid "Exec the CONNECTIONS part of '%s' in this connection"
 msgstr "Esegui in questa connessione la parte CONNESSIONI di '%s'"
 
-#: lib/PACTerminal.pm:2087
+#: lib/PACTerminal.pm:2078
 msgid "Execute Script"
 msgstr "Esegui script"
 
-#: lib/PACTerminal.pm:2089
+#: lib/PACTerminal.pm:2080
 msgid "Execute selected Ásbrú Script in this connection"
 msgstr "Esegui in questa connessione lo script di Ásbrú selezionato"
 
-#: lib/PACTerminal.pm:2145
+#: lib/PACTerminal.pm:2136
 msgid "Remote commands"
 msgstr "Comandi remoti"
 
-#: lib/PACTerminal.pm:2147
+#: lib/PACTerminal.pm:2138
 msgid "Send to this connection the selected command (keypresses)"
 msgstr "Invia a questa connessione il comando selezionato (tasti)"
 
-#: lib/PACTerminal.pm:2162 lib/PACTerminal.pm:2179
+#: lib/PACTerminal.pm:2153 lib/PACTerminal.pm:2170
 msgid "CONFIRM: "
 msgstr "CONFERMA:"
 
-#: lib/PACTerminal.pm:2190
+#: lib/PACTerminal.pm:2181
 msgid "Local commands"
 msgstr "Comandi locali"
 
-#: lib/PACTerminal.pm:2192
+#: lib/PACTerminal.pm:2183
 msgid "Execute LOCALLY (in YOUR computer) the selected command"
 msgstr "Esegui IN LOCALE (sul TUO computer) il comando selezionato"
 
-#: lib/PACTerminal.pm:2270
+#: lib/PACTerminal.pm:2261
 msgid "Insert value"
 msgstr "Inserisci valore"
 
-#: lib/PACTerminal.pm:2272
+#: lib/PACTerminal.pm:2263
 msgid "Send selected local/global/environment value to terminal"
 msgstr "Invia al terminale il valore locale/globale/d'ambiente selezionato"
 
-#: lib/PACTerminal.pm:2281 lib/edit/PACExpectEntry.pm:436
+#: lib/PACTerminal.pm:2272 lib/edit/PACExpectEntry.pm:436
 msgid "Copy"
 msgstr "Copia"
 
-#: lib/PACTerminal.pm:2291
+#: lib/PACTerminal.pm:2282
 msgid "Copy connection password"
 msgstr "Copia la password della connessione"
 
-#: lib/PACTerminal.pm:2302 lib/edit/PACExpectEntry.pm:484
+#: lib/PACTerminal.pm:2293 lib/edit/PACExpectEntry.pm:484
 msgid "Paste"
 msgstr "Incolla"
 
-#: lib/PACTerminal.pm:2314
+#: lib/PACTerminal.pm:2305
 msgid "Paste Connection Password"
 msgstr "Incolla la password della connessione"
 
-#: lib/PACTerminal.pm:2325
+#: lib/PACTerminal.pm:2316
 msgid "Paste and delete..."
 msgstr "Incolla ed elimina..."
 
-#: lib/PACTerminal.pm:2328
+#: lib/PACTerminal.pm:2319
 msgid ""
 "Paste clipboard contents, but remove any Perl RegExp matching string from "
 "the appearing prompt GUI"
@@ -2799,169 +2805,184 @@ msgstr ""
 "Incolla il contenuto degli appunti, togliendo le stringhe che corrispondono "
 "alla RegExp Perl indicata nella finestra che compare"
 
-#: lib/PACTerminal.pm:2345 lib/PACTerminal.pm:3068
+#: lib/PACTerminal.pm:2336 lib/PACTerminal.pm:3062
 msgid "Find..."
 msgstr "Trova..."
 
-#: lib/PACTerminal.pm:2353 lib/PACTerminal.pm:3074
+#: lib/PACTerminal.pm:2344 lib/PACTerminal.pm:3068
 msgid "Save session log..."
 msgstr "Salva il log della sessione..."
 
-#: lib/PACTerminal.pm:2358 lib/PACTerminal.pm:3079
+#: lib/PACTerminal.pm:2349 lib/PACTerminal.pm:3073
 msgid "Edit session..."
 msgstr "Modifica la sessione..."
 
-#: lib/PACTerminal.pm:2363 lib/PACTerminal.pm:3084
+#: lib/PACTerminal.pm:2354 lib/PACTerminal.pm:3078
 msgid "Temporary tab name change..."
 msgstr "Cambio temporaneo del nome della scheda..."
 
-#: lib/PACTerminal.pm:2371
+#: lib/PACTerminal.pm:2362
 msgid "Set title with guessed hostname"
 msgstr "Imposta il titolo con il nome host indovinato"
 
-#: lib/PACTerminal.pm:2376
+#: lib/PACTerminal.pm:2367
 msgid "Open file manager on current dir"
 msgstr "Apri il file manager nella cartella corrente"
 
-#: lib/PACTerminal.pm:2381
+#: lib/PACTerminal.pm:2372
 msgid "Take Screenshot"
 msgstr "Cattura screenshot"
 
-#: lib/PACTerminal.pm:2398
+#: lib/PACTerminal.pm:2389
 msgid "Open new SFTP window"
 msgstr "Apri una nuova finestra SFTP"
 
-#: lib/PACTerminal.pm:2411
+#: lib/PACTerminal.pm:2402
 msgid "Terminal"
 msgstr "Terminale"
 
-#: lib/PACTerminal.pm:2417
+#: lib/PACTerminal.pm:2408
 msgid "Reset"
 msgstr "Reimposta"
 
-#: lib/PACTerminal.pm:2426
+#: lib/PACTerminal.pm:2417
 msgid "Reset and clear"
 msgstr "Reimposta e pulisci"
 
-#: lib/PACTerminal.pm:2440
+#: lib/PACTerminal.pm:2431
 msgid "Session"
 msgstr "Sessione"
 
-#: lib/PACTerminal.pm:2447
+#: lib/PACTerminal.pm:2438
 msgid "Start programatically string sending"
 msgstr "Avvia l'invio automatico della stringa"
 
-#: lib/PACTerminal.pm:2447
+#: lib/PACTerminal.pm:2438
 msgid "Stop programatically string sending"
 msgstr "Arresta l'invio automatico della stringa"
 
-#: lib/PACTerminal.pm:2448
+#: lib/PACTerminal.pm:2439
 #, perl-format
 msgid "Every: %s seconds"
 msgstr "Ogni: %s secondi"
 
-#: lib/PACTerminal.pm:2462 lib/PACTerminal.pm:3096
+#: lib/PACTerminal.pm:2453 lib/PACTerminal.pm:3090
 msgid "Duplicate connection"
 msgstr "Duplica la connessione"
 
-#: lib/PACTerminal.pm:2470 lib/PACTerminal.pm:3106
+#: lib/PACTerminal.pm:2461 lib/PACTerminal.pm:3100
 msgid "Restart session"
 msgstr "Riavvia la sessione"
 
-#: lib/PACTerminal.pm:2479
+#: lib/PACTerminal.pm:2470
 msgid "Disconnect"
 msgstr "Disconnetti"
 
-#: lib/PACTerminal.pm:2489
+#: lib/PACTerminal.pm:2480
 msgid "Disconnect and restart session"
 msgstr "Disconnetti e riavvia la sessione"
 
-#: lib/PACTerminal.pm:2499 lib/PACTerminal.pm:3109
+#: lib/PACTerminal.pm:2490 lib/PACTerminal.pm:3103
 msgid "Close terminal"
 msgstr "Chiudi il terminale"
 
-#: lib/PACTerminal.pm:2508
+#: lib/PACTerminal.pm:2499
 msgid "Close Other Terminals"
 msgstr "Chiudi gli altri terminali"
 
-#: lib/PACTerminal.pm:2518 lib/PACTerminal.pm:3115
+#: lib/PACTerminal.pm:2509 lib/PACTerminal.pm:3109
 msgid "Close all terminals"
 msgstr "Chiudi tutti i terminali"
 
-#: lib/PACTerminal.pm:2528
+#: lib/PACTerminal.pm:2519
 msgid "Close disconnected terminals"
 msgstr "Chiudi i terminali disconnessi"
 
-#: lib/PACTerminal.pm:2896
+#: lib/PACTerminal.pm:2625
+#, fuzzy
+msgid "Local Forwarding"
+msgstr "Inoltro porte locali"
+
+#: lib/PACTerminal.pm:2626
+#, fuzzy
+msgid "Remote Forwarding"
+msgstr "Inoltro porte remote"
+
+#: lib/PACTerminal.pm:2627
+#, fuzzy
+msgid "Dynamic Forwarding"
+msgstr "Inoltro porte locali"
+
+#: lib/PACTerminal.pm:2890
 msgid "Goto TAB"
 msgstr "Vai alla scheda"
 
-#: lib/PACTerminal.pm:2952
+#: lib/PACTerminal.pm:2946
 msgid "Detach tab to a new window"
 msgstr "Stacca la scheda in una nuova finestra"
 
-#: lib/PACTerminal.pm:2983
+#: lib/PACTerminal.pm:2977
 msgid "Vertically "
 msgstr "In verticale"
 
-#: lib/PACTerminal.pm:2999
+#: lib/PACTerminal.pm:2993
 msgid "Attach Window to main TAB bar"
 msgstr "Aggancia la finestra alla barra delle schede principale"
 
-#: lib/PACTerminal.pm:3059
+#: lib/PACTerminal.pm:3053
 msgid "Cluster Admin..."
 msgstr "Amministrazione cluster..."
 
-#: lib/PACTerminal.pm:3093
+#: lib/PACTerminal.pm:3087
 msgid "New connection"
 msgstr "Nuova connessione"
 
-#: lib/PACTerminal.pm:3103
+#: lib/PACTerminal.pm:3097
 msgid "Disconnect session"
 msgstr "Disconnetti la sessione"
 
-#: lib/PACTerminal.pm:3112
+#: lib/PACTerminal.pm:3106
 msgid "Close other terminals"
 msgstr "Chiudi gli altri terminali"
 
-#: lib/PACTerminal.pm:3371
+#: lib/PACTerminal.pm:3365
 msgid "Enter the new temporal label:"
 msgstr "Inserisci la nuova etichetta temporanea:"
 
-#: lib/PACTerminal.pm:3390
+#: lib/PACTerminal.pm:3384
 msgid "You have disabled logging"
 msgstr "Hai disattivato il log"
 
-#: lib/PACTerminal.pm:3434
+#: lib/PACTerminal.pm:3428
 msgid "Do you want to remove escape sequences from the saved log?"
 msgstr "Vuoi togliere le sequenze escape dal log salvato?"
 
-#: lib/PACTerminal.pm:3438
+#: lib/PACTerminal.pm:3432
 #, perl-format
 msgid "ERROR: Could not open file '%s' for reading!! (%s)"
 msgstr "ERRORE: impossibile aprire in lettura il file '%s'!! (%s)"
 
-#: lib/PACTerminal.pm:3445
+#: lib/PACTerminal.pm:3439
 #, perl-format
 msgid "ERROR: Could not open file '%s' for writting!! (%s)"
 msgstr "ERRORE: impossibile aprire in scrittura il file '%s'!! (%s)"
 
-#: lib/PACTerminal.pm:3468 lib/edit/PACExecEntry.pm:358
+#: lib/PACTerminal.pm:3462 lib/edit/PACExecEntry.pm:358
 #, perl-format
 msgid "Execute <b>'%s'</b> LOCALLY"
 msgstr "Eseguire <b>'%s'</b> IN LOCALE"
 
-#: lib/PACTerminal.pm:3468
+#: lib/PACTerminal.pm:3462
 #, perl-format
 msgid "Execute <b>'%s'</b> REMOTELY"
 msgstr "Eseguire <b>'%s'</b> IN REMOTO"
 
-#: lib/PACTerminal.pm:3474
+#: lib/PACTerminal.pm:3468
 #, perl-format
 msgid "Canceled '<b>%s</b>' execution of '<b>%s</b>'"
 msgstr "Esecuzione '<b>%s</b>' di '<b>%s</b>' annullata"
 
-#: lib/PACTerminal.pm:3489
+#: lib/PACTerminal.pm:3483
 #, perl-format
 msgid ""
 "Please, wait at least <b>%s</b> seconds between Remote Commands Executions"
@@ -2969,7 +2990,7 @@ msgstr ""
 "Attendi almeno <b>%s</b> secondi tra un'esecuzione di comandi remoti e "
 "l'altra"
 
-#: lib/PACTerminal.pm:3495 lib/PACTerminal.pm:3785 lib/PACTerminal.pm:3796
+#: lib/PACTerminal.pm:3489 lib/PACTerminal.pm:3660 lib/PACTerminal.pm:3671
 #, perl-format
 msgid ""
 "ERROR: Could not signal process '%s'\n"
@@ -2980,104 +3001,88 @@ msgstr ""
 "Stato incoerente!\n"
 "Riavvia PAC!!"
 
-#: lib/PACTerminal.pm:3615
-msgid "Executing: "
-msgstr "Esecuzione:"
-
-#: lib/PACTerminal.pm:3652
-msgid "Select local command(s) to execute:"
-msgstr "Seleziona i comandi locali da eseguire:"
-
-#: lib/PACTerminal.pm:3665
-msgid " EXECUTE?"
-msgstr " ESEGUIRE?"
-
-#: lib/PACTerminal.pm:3666
-msgid " LOCAL COMMAND"
-msgstr " COMANDO LOCALE"
-
-#: lib/PACTerminal.pm:3838
+#: lib/PACTerminal.pm:3713
 #, perl-format
 msgid " Select 'expect/command' pairs from '%s' to be executed into '%s': "
 msgstr " Seleziona le coppie 'expect/comando' di '%s' da eseguire in '%s':"
 
-#: lib/PACTerminal.pm:3852
+#: lib/PACTerminal.pm:3727
 msgid " ACTIVE "
 msgstr " ATTIVO"
 
-#: lib/PACTerminal.pm:3853
+#: lib/PACTerminal.pm:3728
 msgid " PATTERN "
 msgstr " PATTERN"
 
-#: lib/PACTerminal.pm:3854
+#: lib/PACTerminal.pm:3729
 msgid " COMMAND "
 msgstr " COMANDO"
 
-#: lib/PACTerminal.pm:3855
+#: lib/PACTerminal.pm:3730
 msgid " RETURN "
 msgstr " INVIO"
 
-#: lib/PACTerminal.pm:3856
+#: lib/PACTerminal.pm:3731
 msgid " ON MATCH "
 msgstr " SE CORRISPONDE"
 
-#: lib/PACTerminal.pm:3857
+#: lib/PACTerminal.pm:3732
 msgid " ON FAIL "
 msgstr " SE FALLISCE"
 
-#: lib/PACTerminal.pm:3858
+#: lib/PACTerminal.pm:3733
 msgid " TIME OUT "
 msgstr " TIMEOUT"
 
-#: lib/PACTerminal.pm:3865
+#: lib/PACTerminal.pm:3740
 msgid "Select All/None"
 msgstr "Seleziona tutti/nessuno"
 
-#: lib/PACTerminal.pm:3872
+#: lib/PACTerminal.pm:3747
 msgid "Change TAB/Window title to: "
 msgstr "Cambia il titolo della scheda/finestra in:"
 
-#: lib/PACTerminal.pm:3880
+#: lib/PACTerminal.pm:3755
 msgid "Send Chain to all connections in cluster"
 msgstr "Invia la catena a tutte le connessioni del cluster"
 
-#: lib/PACTerminal.pm:4241
+#: lib/PACTerminal.pm:4116
 msgid "Find in Terminal"
 msgstr "Trova nel terminale"
 
-#: lib/PACTerminal.pm:4260
+#: lib/PACTerminal.pm:4135
 msgid " Enter Regular Expression to look for: "
 msgstr " Inserisci l'espressione regolare da cercare:"
 
-#: lib/PACTerminal.pm:4278
+#: lib/PACTerminal.pm:4153
 msgid "Case sensitive"
 msgstr "Distingui maiuscole/minuscole"
 
-#: lib/PACTerminal.pm:4300
+#: lib/PACTerminal.pm:4175
 msgid " Lines matching string: "
 msgstr " Righe che corrispondono:"
 
-#: lib/PACTerminal.pm:4313
+#: lib/PACTerminal.pm:4188
 msgid " Line # "
 msgstr " Riga n."
 
-#: lib/PACTerminal.pm:4314
+#: lib/PACTerminal.pm:4189
 msgid " Line contents "
 msgstr " Contenuto della riga"
 
-#: lib/PACTerminal.pm:4367
+#: lib/PACTerminal.pm:4242
 msgid " Contents of current log: "
 msgstr " Contenuto del log attuale:"
 
-#: lib/PACTerminal.pm:4435
+#: lib/PACTerminal.pm:4310
 msgid " PLEASE, WAIT. SEARCHING... "
 msgstr " ATTENDI. RICERCA IN CORSO..."
 
-#: lib/PACTerminal.pm:4436
+#: lib/PACTerminal.pm:4311
 msgid "STOP SEARCH"
 msgstr "FERMA LA RICERCA"
 
-#: lib/PACTerminal.pm:4455
+#: lib/PACTerminal.pm:4330
 #, perl-format
 msgid ""
 " PLEASE, WAIT. Searching... (%d lines matching '%s' so far in %d processed "
@@ -3086,34 +3091,34 @@ msgstr ""
 " ATTENDI. Ricerca in corso... (finora %d righe corrispondono a '%s' su %d "
 "righe esaminate) "
 
-#: lib/PACTerminal.pm:4467
+#: lib/PACTerminal.pm:4342
 #, perl-format
 msgid " SEARCH WAS STOPPED WITH %d LINES MATCHING '%s' SO FAR!! "
 msgstr " RICERCA INTERROTTA: FINORA %d RIGHE CORRISPONDONO A '%s'! "
 
-#: lib/PACTerminal.pm:4472
+#: lib/PACTerminal.pm:4347
 #, perl-format
 msgid " PLEASE, WAIT. Updating... (%d lines matching '%s') "
 msgstr " ATTENDI. Aggiornamento in corso... (%d righe corrispondono a '%s') "
 
-#: lib/PACTerminal.pm:4482
+#: lib/PACTerminal.pm:4357
 #, perl-format
 msgid " %d lines matching '%s': "
 msgstr " %d righe corrispondono a '%s': "
 
-#: lib/PACTerminal.pm:4483
+#: lib/PACTerminal.pm:4358
 msgid "Find"
 msgstr "Trova"
 
-#: lib/PACTerminal.pm:4576
+#: lib/PACTerminal.pm:4451
 msgid "Are you sure you want to close <b>other</b> terminals?"
 msgstr "Vuoi davvero chiudere gli <b>altri</b> terminali?"
 
-#: lib/PACTerminal.pm:4593
+#: lib/PACTerminal.pm:4468
 msgid "Are you sure you want to close <b>all</b> terminals?"
 msgstr "Vuoi davvero chiudere <b>tutti</b> i terminali?"
 
-#: lib/PACTerminal.pm:4658
+#: lib/PACTerminal.pm:4533
 msgid "Show _messages"
 msgstr "Mostra i _messaggi"
 
@@ -3329,72 +3334,72 @@ msgid "User Local variables..."
 msgstr "Variabili locali dell'utente..."
 
 #: lib/edit/PACExecEntry.pm:467 lib/edit/PACExpectEntry.pm:702
-#: lib/edit/PACExpectEntry.pm:819 lib/edit/PACPrePostEntry.pm:328
+#: lib/edit/PACExpectEntry.pm:819 lib/edit/PACPrePostEntry.pm:319
 msgid "UUID"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:468 lib/edit/PACExpectEntry.pm:703
-#: lib/edit/PACExpectEntry.pm:820 lib/edit/PACPrePostEntry.pm:329
+#: lib/edit/PACExpectEntry.pm:820 lib/edit/PACPrePostEntry.pm:320
 msgid "SOCKS5_PORT"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:469 lib/edit/PACExpectEntry.pm:704
-#: lib/edit/PACExpectEntry.pm:821 lib/edit/PACPrePostEntry.pm:330
+#: lib/edit/PACExpectEntry.pm:821 lib/edit/PACPrePostEntry.pm:321
 msgid "TIMESTAMP"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:470 lib/edit/PACExpectEntry.pm:705
-#: lib/edit/PACExpectEntry.pm:822 lib/edit/PACPrePostEntry.pm:331
+#: lib/edit/PACExpectEntry.pm:822 lib/edit/PACPrePostEntry.pm:322
 msgid "DATE_Y"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:471 lib/edit/PACExpectEntry.pm:706
-#: lib/edit/PACExpectEntry.pm:823 lib/edit/PACPrePostEntry.pm:332
+#: lib/edit/PACExpectEntry.pm:823 lib/edit/PACPrePostEntry.pm:323
 msgid "DATE_M"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:472 lib/edit/PACExpectEntry.pm:707
-#: lib/edit/PACExpectEntry.pm:824 lib/edit/PACPrePostEntry.pm:333
+#: lib/edit/PACExpectEntry.pm:824 lib/edit/PACPrePostEntry.pm:324
 msgid "DATE_D"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:473 lib/edit/PACExpectEntry.pm:708
-#: lib/edit/PACExpectEntry.pm:825 lib/edit/PACPrePostEntry.pm:334
+#: lib/edit/PACExpectEntry.pm:825 lib/edit/PACPrePostEntry.pm:325
 msgid "TIME_H"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:474 lib/edit/PACExpectEntry.pm:709
-#: lib/edit/PACExpectEntry.pm:826 lib/edit/PACPrePostEntry.pm:335
+#: lib/edit/PACExpectEntry.pm:826 lib/edit/PACPrePostEntry.pm:326
 msgid "TIME_M"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:475 lib/edit/PACExpectEntry.pm:710
-#: lib/edit/PACExpectEntry.pm:827 lib/edit/PACPrePostEntry.pm:336
+#: lib/edit/PACExpectEntry.pm:827 lib/edit/PACPrePostEntry.pm:327
 msgid "TIME_S"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:478 lib/edit/PACExpectEntry.pm:713
-#: lib/edit/PACExpectEntry.pm:830 lib/edit/PACPrePostEntry.pm:339
+#: lib/edit/PACExpectEntry.pm:830 lib/edit/PACPrePostEntry.pm:330
 msgid "IP"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:479 lib/edit/PACExpectEntry.pm:714
-#: lib/edit/PACExpectEntry.pm:831 lib/edit/PACPrePostEntry.pm:341
+#: lib/edit/PACExpectEntry.pm:831 lib/edit/PACPrePostEntry.pm:332
 msgid "USER"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:480 lib/edit/PACExpectEntry.pm:715
-#: lib/edit/PACPrePostEntry.pm:340
+#: lib/edit/PACPrePostEntry.pm:331
 msgid "PORT"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:481 lib/edit/PACExpectEntry.pm:716
-#: lib/edit/PACExpectEntry.pm:832 lib/edit/PACPrePostEntry.pm:342
+#: lib/edit/PACExpectEntry.pm:832 lib/edit/PACPrePostEntry.pm:333
 msgid "PASS"
 msgstr ""
 
 #: lib/edit/PACExecEntry.pm:482 lib/edit/PACExpectEntry.pm:717
-#: lib/edit/PACExpectEntry.pm:833 lib/edit/PACPrePostEntry.pm:343
+#: lib/edit/PACExpectEntry.pm:833 lib/edit/PACPrePostEntry.pm:334
 msgid "Internal variables..."
 msgstr "Variabili interne..."
 
@@ -3511,23 +3516,24 @@ msgstr ""
 "stato attuale del sistema.\n"
 "Prova a installare il pacchetto che fornisce questa funzionalità."
 
-#: lib/edit/PACPrePostEntry.pm:206 lib/edit/PACPrePostEntry.pm:236
+#: lib/edit/PACPrePostEntry.pm:206 lib/edit/PACPrePostEntry.pm:235
 msgid "Ask: "
 msgstr "Chiedi:"
 
 #: lib/edit/PACPrePostEntry.pm:206 lib/edit/PACPrePostEntry.pm:211
-#: lib/edit/PACPrePostEntry.pm:236 lib/edit/PACPrePostEntry.pm:241
+#: lib/edit/PACPrePostEntry.pm:239
 msgid "NO"
 msgstr "NO"
 
 #: lib/edit/PACPrePostEntry.pm:206 lib/edit/PACPrePostEntry.pm:211
-#: lib/edit/PACPrePostEntry.pm:236 lib/edit/PACPrePostEntry.pm:241
+#: lib/edit/PACPrePostEntry.pm:239
 msgid "YES"
 msgstr "SÌ"
 
-#: lib/edit/PACPrePostEntry.pm:211 lib/edit/PACPrePostEntry.pm:241
-msgid "Default: "
-msgstr "Predefinito:"
+#: lib/edit/PACPrePostEntry.pm:211
+#, fuzzy
+msgid "Wait: "
+msgstr "Attendi"
 
 #: lib/edit/PACTermOpts.pm:132
 msgid ""
@@ -4686,8 +4692,8 @@ msgstr "Incorpora nella scheda(*)"
 #: lib/method/PACMethod_xfreerdp.pm:440
 msgid ""
 "[-X:xid] : Embed RDP window in an Asbru TAB\n"
-"*WARNING*: if embedded windows doesn't fit perfect install Perl module "
-"X11::GUITest"
+"*WARNING*: if embedded windows doesn't fit perfect install Perl module X11::"
+"GUITest"
 msgstr ""
 "[-X:xid] : incorpora la finestra RDP in una scheda di Asbru\n"
 "*ATTENZIONE*: se le finestre incorporate non si adattano bene, installa il "
@@ -5068,15 +5074,15 @@ msgstr "Racchiudi il comando di connessione tra virgolette"
 
 #: res/asbru.glade:1444 res/asbru.glade:1522
 msgid ""
-"If cheked, the resulting connectino command (eg: ssh -L "
-"10123:localhost:10456 -l user1 10.10.10.1) will be surrounded with double "
-"quotes (\"), in order to provide some more compatibility to the \"Prepend "
+"If cheked, the resulting connectino command (eg: ssh -L 10123:"
+"localhost:10456 -l user1 10.10.10.1) will be surrounded with double quotes "
+"(\"), in order to provide some more compatibility to the \"Prepend "
 "command\"  (eg: gksudo requires the given command to be quoted)"
 msgstr ""
-"Se selezionato, il comando di connessione risultante (es.: ssh -L "
-"10123:localhost:10456 -l user1 10.10.10.1) verrà racchiuso tra virgolette "
-"doppie (\"), per una maggiore compatibilità con il \"Comando da premettere\" "
-"(es.: gksudo vuole il comando tra virgolette)"
+"Se selezionato, il comando di connessione risultante (es.: ssh -L 10123:"
+"localhost:10456 -l user1 10.10.10.1) verrà racchiuso tra virgolette doppie "
+"(\"), per una maggiore compatibilità con il \"Comando da premettere\" (es.: "
+"gksudo vuole il comando tra virgolette)"
 
 #: res/asbru.glade:1479
 msgid ""
@@ -5164,7 +5170,9 @@ msgstr ""
 "<USER> -> nome utente del primo salto\n"
 
 #: res/asbru.glade:1810 res/asbru.glade:6232
-msgid "<UUID>_<SOCKS5_PORT>_<NAME>_<DATE_Y><DATE_M><DATE_D>_<TIME_H><TIME_M><TIME_S>.txt"
+msgid ""
+"<UUID>_<SOCKS5_PORT>_<NAME>_<DATE_Y><DATE_M><DATE_D>_<TIME_H><TIME_M><TIME_S>."
+"txt"
 msgstr ""
 
 #: res/asbru.glade:1834 res/asbru.glade:6256
@@ -6352,15 +6360,15 @@ msgstr "Comandi remoti"
 msgid ""
 "<b>Integration of a KeePass database file</b>\n"
 "<small>\n"
-"Ásbrú is using the command line interface of <a href=\"https://"
-"keepassxc.org\">KeePassXC</a>\n"
+"Ásbrú is using the command line interface of <a href=\"https://keepassxc."
+"org\">KeePassXC</a>\n"
 "to read any KeePass database file and use any entry to automate connection "
 "inside Ásbrú.</small>"
 msgstr ""
 "<b>Integrazione di un file di database KeePass</b>\n"
 "<small>\n"
-"Ásbrú usa l'interfaccia a riga di comando di <a href=\"https://"
-"keepassxc.org\">KeePassXC</a>\n"
+"Ásbrú usa l'interfaccia a riga di comando di <a href=\"https://keepassxc."
+"org\">KeePassXC</a>\n"
 "per leggere i file di database KeePass e usarne le voci per automatizzare le "
 "connessioni in Ásbrú.</small>"
 
@@ -6383,3 +6391,22 @@ msgstr "Annulla"
 #: res/asbru.glade:9723
 msgid "Save As"
 msgstr "Salva come"
+
+#, fuzzy
+#~ msgid "Status: "
+#~ msgstr "Stato"
+
+#~ msgid "Executing: "
+#~ msgstr "Esecuzione:"
+
+#~ msgid "Select local command(s) to execute:"
+#~ msgstr "Seleziona i comandi locali da eseguire:"
+
+#~ msgid " EXECUTE?"
+#~ msgstr " ESEGUIRE?"
+
+#~ msgid " LOCAL COMMAND"
+#~ msgstr " COMANDO LOCALE"
+
+#~ msgid "Default: "
+#~ msgstr "Predefinito:"

@@ -2622,9 +2622,12 @@ sub _updateStatus {
             $forward_ports = '';
         }
         if ($$self{_CFG}{defaults}{'forwarding full names'}){
-            $forward_ports =~ s/-L/Local Forwarding:/;
-            $forward_ports =~ s/-R/Remote Forwarding:/;
-            $forward_ports =~ s/-D/Dynamic Forwarding:/;
+            my $lf = _t('Local Forwarding');
+            my $rf = _t('Remote Forwarding');
+            my $df = _t('Dynamic Forwarding');
+            $forward_ports =~ s/-L/${lf}:/;
+            $forward_ports =~ s/-R/${rf}:/;
+            $forward_ports =~ s/-D/${df}:/;
             $forward_ports =~ s/(-L|-R|-D) //g
         }
     }
@@ -2641,7 +2644,7 @@ sub _updateStatus {
     if ($$self{_CLUSTER} ne '') {
         $$self{_GUI}{status}->push(0, "[IN CLUSTER: $$self{_CLUSTER}] - Status: $$self{_LAST_STATUS} $forward_ports");
     } else {
-        $$self{_GUI}{status}->push(0, "Status: $$self{_LAST_STATUS} $forward_ports");
+        $$self{_GUI}{status}->push(0, _t('Status') . ": $$self{_LAST_STATUS} $forward_ports");
     }
 
     if (defined $$self{_GUI}{status}) {
