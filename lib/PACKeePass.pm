@@ -824,6 +824,7 @@ sub _setCapabilities {
             }
         }
     }
+    $$self{kpxc_version} =~ s/^keepassxc-cli[ \t]+//r;
     $c = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} $CLI $$self{kpxc_cli} -h show 2>&1`;
     if ($c =~ /--key-file/) {
         $$self{kpxc_keyfile} = '--key-file';
