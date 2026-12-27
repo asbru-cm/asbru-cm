@@ -84,6 +84,8 @@ jobs:
           mkdocs build --clean
 
       - name: Commit & Push docs
+        env:
+          GITHUB_API_KEY: ${{ secrets.DOCS_GITHUB_API_KEY }}
         run: |
           cd out
           git add -A .
