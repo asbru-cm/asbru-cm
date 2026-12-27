@@ -49,7 +49,7 @@ jobs:
           docker_image: ""
           repack_deb: ""
 
-        # Ubuntu (LTS)
+        # Ubuntu (supported)
         - os: ubuntu
           dist: jammy
           package: deb
@@ -64,13 +64,6 @@ jobs:
           docker_image: ""
           repack_deb: "yes"
 
-        - os: ubuntu
-          dist: resolute
-          package: deb
-          docker_repo: "asbru/asbru-cm"
-          docker_image: ""
-          repack_deb: "yes"
-
         # Enterprise Linux
         - os: el
           dist: "8"
@@ -78,29 +71,10 @@ jobs:
           docker_repo: ""
           docker_image: ""
           repack_deb: ""
-          
-        #AlmaLinux 9 (EL 9 build)
-        - os: almalinux
-          dist: "9"
-          package: rpm
-          
-        - os: almalinux
-          dist: "10"
-          package: rpm
-          docker_repo: "asbru/asbru-cm"
-          docker_image: "almalinux-10"
-          
-          # Fedora
-        - os: fedora
-          dist: "43"
-          package: rpm
-          docker_repo: "asbru/asbru-cm"
-          docker_image: ""
-          repack_deb: ""
 
           # Fedora
         - os: fedora
-          dist: "44"
+          dist: "43"
           package: rpm
           docker_repo: "asbru/asbru-cm"
           docker_image: ""
@@ -127,20 +101,6 @@ jobs:
           package: deb
           docker_repo: ""
           docker_image: "ubuntu-jammy"
-          repack_deb: "yes"
-
-        - os: pop
-          dist: noble
-          package: deb
-          docker_repo: "asbru/asbru-cm"
-          docker_image: "ubuntu-noble"
-          repack_deb: "yes"
-
-        - os: pop
-          dist: resolute
-          package: deb
-          docker_repo: "asbru/asbru-cm"
-          docker_image: "ubuntu-resolute"
           repack_deb: "yes"
 
     env:
@@ -171,7 +131,8 @@ jobs:
       - name: Build packages
         run: ci/build_package.sh
 
-      - name: Upload build artifacts
+      - name: Upload build artifacts (for releases)
+        if: ${{ github.ref_type == 'tag' }}
         uses: actions/upload-artifact@v4
         with:
           name: "${{ matrix.os }}-${{ matrix.dist }}-${{ matrix.package }}"
