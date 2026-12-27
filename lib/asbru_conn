@@ -1679,6 +1679,7 @@ elsif ($METHOD eq 'PACShell') {
 }
 elsif (!$MANUAL) {
     my $end = 0;
+    my $expect_done = 0;
 
     # Expect password/confirmation prompt...
     my ($matched_pattern_position, $error, $successfully_matching_string, $before_match, $after_match) = $EXP->expect($TIMEOUT_CONNECT,
@@ -1849,6 +1850,12 @@ elsif (!$MANUAL) {
                     return 1;
                 }
 
+                # The prompt that brought us here has just been consumed by this very match.
+                # Put the prompt line back in the accumulator so that the first expect
+                # step can match it, instead of waiting for a prompt that will never come again (#1033).
+                my ($prompt_line) = ($EXP->before() // '') =~ /([^\n]*)\z/;
+                $EXP->set_accum($prompt_line . ($EXP->match() // '') . ($EXP->after() // ''));
+
                 $EXP->restart_timeout_upon_receive(1);
                 for(my $i = 0; $i < scalar(@{$$CFG{'environments'}{$UUID}{'expect'}}); $i++) {
                     my $hash = $$CFG{'environments'}{$UUID}{'expect'}[$i];
@@ -1971,12 +1978,16 @@ elsif (!$MANUAL) {
                 }
 
                 $EXP->restart_timeout_upon_receive(0);
+
+                # Inner expects share the error status of $EXP: a timeout handled by an expect step
+                # (on fail: finish or goto) must not be reported as a connection error
+                $expect_done = $CONNECTED;
             }
         }],
 
     ); # EXPECT CLOSE
 
-    if ($end || ! $error) {
+    if ($end || $expect_done || ! $error) {
         if ($CONNECTED) {
             ctrl("TITLE:$TITLE");
             ctrl("CONNECTED");
