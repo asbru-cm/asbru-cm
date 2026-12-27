@@ -3,7 +3,7 @@
 ###############################################################################
 # This file is part of Ásbrú Connection Manager
 #
-# Copyright (C) 2017-2021 Ásbrú Connection Manager team (https://asbru-cm.net)
+# Copyright (C) 2017-2022 Ásbrú Connection Manager team (https://asbru-cm.net)
 # Copyright (C) 2010-2016 David Torrejón Vaquerizas
 #
 # Ásbrú Connection Manager is free software: you can redistribute it and/or
@@ -35,7 +35,7 @@ BEGIN {
         print "Options:\n";
         print "\t--help : show this message\n";
         print "\t--config-dir=path : absolute '/path' or relative 'path' to ~/.config for Ásbrú configuration files/\n";
-        print "\t--temp-dir=path : path to store temporary socket files (default is system temporary directory)\n";
+        print "\t--temp-dir=path : path to store temporary files (default is system temporary directory)\n";
         print "\t--no-backup : do no create alternative config files as a backup (faster shutdown)\n";
         print "\t--start-shell : start a local terminal\n";
         print "\t--password=<pwd> : automatically logon with given password without prompting user\n";
@@ -57,7 +57,8 @@ BEGIN {
         exit 0;
     }
 
-    # Check if user wants to use a different configuration directory
+    # Check if user wants to use a different configuration directory or startup in readonly mode
+    $ENV{"ASBRU_IS_READONLY"} = 0;
     foreach my $arg (@ARGV) {
         if ($arg =~ /^-{1,2}config-dir=\s*(.+)$/i) {
             my $path = $1;
@@ -71,8 +72,10 @@ BEGIN {
             }
         } elsif ($arg =~ /^-{1,2}temp-dir=\s*(.+)$/i) {
             $ENV{"ASBRU_TMP"} = $1;
+        } elsif ($arg =~ /^-{1,2}readonly$/i) {
+            $ENV{"ASBRU_IS_READONLY"} = 1;
         } elsif ($arg !~ /-{1,2}[\w\-]+/i) {
-            print STDERR "INFO: bad start up parameter $arg\n";
+            print "INFO: bad start up parameter $arg\n";
         }
     }
     if (!$ENV{"ASBRU_CFG"}) {
@@ -102,6 +105,7 @@ use YAML qw (LoadFile);
 use PACMain;
 use PACUtils qw (_appName);
 use File::Temp qw (tempdir);
+use Fcntl qw(:flock);
 
 # Standard
 use strict;
@@ -120,18 +124,6 @@ our $CFG_FILE_OLD   = "pac.yml";
 our $CFG_FILE       = "$CFG_DIR/$CFG_FILE_NAME";
 our $BACKUP_DIR     = "bak";
 our $APP_NAME       = PACUtils::_appName();
-# --- i18n pilot: use system locale for UI, keep ASBRU_LANG for terminal encoding ---
-$ENV{'LANG'} ||= $ENV{'LC_ALL'} || 'en_US.UTF-8';
-use POSIX qw(setlocale LC_ALL);
-# --- i18n pilot ---
-use FindBin qw($RealBin);
-use Locale::Messages qw(bindtextdomain textdomain bind_textdomain_codeset);
-bindtextdomain('asbru-cm', "$RealBin/po");
-bind_textdomain_codeset('asbru-cm', 'UTF-8');
-textdomain('asbru-cm');
-# --- end i18n pilot ---
-setlocale(LC_ALL, $ENV{'LANG'} || 'en_US.UTF-8');
-# --- end i18n pilot ---
 our $ASBRU_LANG     = 'en_US.UTF-8'; # no i18n support yet
 our $ASBRU;
 our $VERBOSE        = 0;
@@ -141,7 +133,6 @@ our $VERBOSE        = 0;
 ###################################################################
 
 # START: MAIN program
-# Load PACMain now, so it can read the global $CFG_DIR
 print "INFO: $APP_NAME ($Script) started with PID $$\n";
 $ENV{'VERBOSE'} = 0;
 
@@ -153,8 +144,8 @@ foreach my $arg (@ARGV) {
 }
 
 # Detect language
-# print STDERR "INFO: Language detected : $ENV{'LANG'}, forcing to ${ASBRU_LANG}\n";  # i18n pilot: keep user locale
-# $ENV{'LANG'} = $ASBRU_LANG;  # i18n pilot: keep user locale
+print "INFO: Language detected : $ENV{'LANG'}, forcing to ${ASBRU_LANG}\n";
+$ENV{'LANG'} = $ASBRU_LANG;
 
 # Check for Unity's systray-whitelist presence of 'asbru'
 my $wl = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} gsettings get com.canonical.Unity.Panel systray-whitelist 2>/dev/null`;
@@ -191,22 +182,45 @@ if ($CFG_DIR ne $CFG_DIR_OLD && -e $CFG_DIR_OLD && !-e $CFG_DIR && $CFG_DIR =~ /
     config_migration($CFG_DIR_OLD, $CFG_DIR);
 }
 
+print "INFO: Config directory is '${CFG_DIR}'.\n";
+
 # Create Ásbrú configuration directory (if necessary)
 if (!-d $CFG_DIR) {
     mkdir($CFG_DIR);
 }
 
-# Create all subdirectories
-foreach my $subdir ('autostart','screenshots','session_logs','scripts','tmp','bak') {
-    if (!-d "$CFG_DIR/$subdir") {
-        mkdir("$CFG_DIR/$subdir");
+# Check that the configuration directory is writable (if not, start in readonly mode)
+if (!-w $CFG_DIR && !$ENV{"ASBRU_IS_READONLY"}) {
+    print "WARN: Config direcory '${CFG_DIR}' is not writable, forcing readonly mode.\n";
+    $ENV{"ASBRU_IS_READONLY"} = 1;
+}
+
+# Lock the configuration directory (so that no other instance can run on the same config dir)
+my $lock_file_name = "$CFG_DIR/lock";
+if (!$ENV{"ASBRU_IS_READONLY"}) {
+    # Lock configuration directory
+    open (ASBRU_LOCK_FH, '>>', $lock_file_name) or die "ERROR: Unable to open lock file '$lock_file_name'.";
+    if (!flock(ASBRU_LOCK_FH, LOCK_EX|LOCK_NB)) {
+        print STDERR "WARN: This instance cannot exclusively lock the configuration file, start in readonly mode.\n";
+        $ENV{"ASBRU_IS_READONLY"} = 1;
+    } elsif ($VERBOSE) {
+        print "INFO: Locking configuration file with '$lock_file_name'.\n";
     }
 }
 
-# Copy sample files if they do not exist
-for (my $n = 1; $n < 5; $n++) {
-    if ((!-e "$CFG_DIR/scripts/sample$n.pl") && (-e "$RealBin/res/sample$n.pl")) {
-        copy("$RealBin/res/sample$n.pl", "$CFG_DIR/scripts/");
+# Create all subdirectories
+if (!$ENV{"ASBRU_IS_READONLY"}) {
+    foreach my $subdir ('autostart','screenshots','session_logs','scripts',$BACKUP_DIR) {
+        if (!-d "$CFG_DIR/$subdir") {
+            mkdir("$CFG_DIR/$subdir");
+        }
+    }
+
+    # Copy sample files if they do not exist
+    for (my $n = 1; $n < 5; $n++) {
+        if ((!-e "$CFG_DIR/scripts/sample$n.pl") && (-e "$RealBin/res/sample$n.pl")) {
+            copy("$RealBin/res/sample$n.pl", "$CFG_DIR/scripts/");
+        }
     }
 }
 
@@ -218,7 +232,7 @@ if (!-d $ENV{"ASBRU_TMP"}) {
     mkdir($ENV{"ASBRU_TMP"});
 }
 if ($VERBOSE) {
-    print "INFO: Path for temporary socket files: " . $ENV{"ASBRU_TMP"} . "\n";
+    print "INFO: Path for temporary files: " . $ENV{"ASBRU_TMP"} . "\n";
 }
 
 # Detect desktop
@@ -280,7 +294,7 @@ sub getDesktopEnvironment {
             }
         }
     }
-    print STDERR "INFO: Desktop environment detected : $ENV{'ASBRU_DESKTOP'}\n";
+    print "INFO: Desktop environment detected : $ENV{'ASBRU_DESKTOP'}\n";
 }
 
 sub CheckConfigurationFile {
@@ -333,7 +347,7 @@ sub CheckConfigurationFile {
     }
 
     # Backup file already exists, roll previous backups
-    if (-e "$BACKUP_CFG_FILE.0") {
+    if (!$ENV{"ASBRU_IS_READONLY"} && -e "$BACKUP_CFG_FILE.0") {
         for (my $n=$MAX_BACKUP_FILES-1; $n > 0; $n--) {
             my $p = $n-1; # previous
             if (-e "$BACKUP_CFG_FILE.$p") {
@@ -342,7 +356,9 @@ sub CheckConfigurationFile {
         }
     }
     # Save current known configuration
-    system "$ENV{'ASBRU_ENV_FOR_EXTERNAL'} cp -fp \"$CFG_FILE\" \"$BACKUP_CFG_FILE.0\"";
+    if (!$ENV{"ASBRU_IS_READONLY"}) {
+        system "$ENV{'ASBRU_ENV_FOR_EXTERNAL'} cp -fp \"$CFG_FILE\" \"$BACKUP_CFG_FILE.0\"";
+    }
 }
 
 sub _wPopUP {
@@ -358,7 +374,17 @@ sub _wPopUP {
 }
 
 END {
-    $ENV{"ASBRU_CFG"} = '';
+    # Unset all environment variables
+    delete $ENV{"ASBRU_CFG"};
+    delete $ENV{"ASBRU_TMP"};
+    delete $ENV{"ASBRU_IS_READONLY"};
+    delete $ENV{'ASBRU_ENV_FOR_EXTERNAL'};
+
+    # Release lock file
+    close(ASBRU_LOCK_FH);
+    if (-f $lock_file_name) {
+        unlink($lock_file_name);
+    }
 }
 
 # END: MAIN program

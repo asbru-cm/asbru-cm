@@ -134,11 +134,18 @@ sub set_passive() {
 sub _initGUI {
     my $self = shift;
 
-    $$self{_TRAY} = Gtk3::StatusIcon->new_from_file($TRAYICON) or die __t("ERROR: Could not create tray icon: ") . $!;
-    # Tray available (not Gnome-shell)?
-    $$self{_TRAY}->set_property('tooltip-markup', "<b>$APPNAME</b> (v.$APPVERSION)");
-    $$self{_TRAY}->set_visible($$self{_MAIN}{_CFG}{defaults}{'show tray icon'});
-    $$self{_MAIN}{_CFG}{'tmp'}{'tray available'} = $$self{_TRAY}->is_embedded() ? 1 : 'warning';
+    eval {
+        $$self{_TRAY} = Gtk3::StatusIcon->new_from_file($TRAYICON);
+        $$self{_TRAY}->set_property('tooltip-markup', "<b>$APPNAME</b> (v.$APPVERSION)");
+        $$self{_TRAY}->set_visible($$self{_MAIN}{_CFG}{defaults}{'show tray icon'});
+        $$self{_MAIN}{_CFG}{'tmp'}{'tray available'} = $$self{_TRAY}->is_embedded() ? 1 : 'warning';
+    };
+    if ($@) {
+        if ($$self{_MAIN}{_VERBOSE}) {
+            print STDERR "INFO: Gtk3::StatusIcon not available (deprecated in GTK 3.14+): $@\n";
+        }
+        $$self{_MAIN}{_CFG}{'tmp'}{'tray available'} = 0;
+    }
 
     return 1;
 }
@@ -219,19 +226,19 @@ sub _trayMenu {
 
     my @m;
 
-    push(@m, {label => __t('Local Shell'), stockicon => 'gtk-home', code => sub {$PACMain::FUNCS{_MAIN}{_GUI}{shellBtn}->clicked();}});
+    push(@m, {label => _t('Local Shell'), stockicon => 'gtk-home', code => sub {$PACMain::FUNCS{_MAIN}{_GUI}{shellBtn}->clicked();}});
     push(@m, {separator => 1});
-    push(@m, {label => __t('Clusters'), stockicon => 'asbru-cluster-manager', submenu => _menuClusterConnections});
-    push(@m, {label => __t('Favourites'), stockicon => 'asbru-favourite-on', submenu => _menuFavouriteConnections});
-    push(@m, {label => __t('Connect to'), stockicon => 'asbru-group', submenu => _menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data})});
+    push(@m, {label => _t('Clusters'), stockicon => 'asbru-cluster-manager', submenu => _menuClusterConnections});
+    push(@m, {label => _t('Favourites'), stockicon => 'asbru-favourite-on', submenu => _menuFavouriteConnections});
+    push(@m, {label => _t('Connect to'), stockicon => 'asbru-group', submenu => _menuAvailableConnections($PACMain::FUNCS{_MAIN}{_GUI}{treeConnections}{data})});
     push(@m, {separator => 1});
-    push(@m, {label => __t('Preferences...'), stockicon => 'gtk-preferences', code => sub {$$self{_MAIN}{_CONFIG}->show();}});
-    push(@m, {label => __t('Clusters...'), stockicon => 'gtk-justify-fill', code => sub {$$self{_MAIN}{_CLUSTER}->show();}});
-    push(@m, {label => __t('PCC'), stockicon => 'gtk-justify-fill', code => sub {$$self{_MAIN}{_PCC}->show();}});
-    push(@m, {label => __t('Show Window'), stockicon => 'gtk-home', code => sub {$$self{_MAIN}->_showConnectionsList();}});
+    push(@m, {label => _t('Preferences...'), stockicon => 'gtk-preferences', code => sub {$$self{_MAIN}{_CONFIG}->show();}});
+    push(@m, {label => _t('Clusters...'), stockicon => 'gtk-justify-fill', code => sub {$$self{_MAIN}{_CLUSTER}->show();}});
+    push(@m, {label => _t('PCC'), stockicon => 'gtk-justify-fill', code => sub {$$self{_MAIN}{_PCC}->show();}});
+    push(@m, {label => _t('Show Window'), stockicon => 'gtk-home', code => sub {$$self{_MAIN}->_showConnectionsList();}});
     push(@m, {separator => 1});
-    push(@m, {label => __t('About'), stockicon => 'gtk-about', code => sub {$$self{_MAIN}->_showAboutWindow();}});
-    push(@m, {label => __t('Exit'), stockicon => 'gtk-quit', code => sub {$$self{_MAIN}->_quitProgram();}});
+    push(@m, {label => _t('About'), stockicon => 'gtk-about', code => sub {$$self{_MAIN}->_showAboutWindow();}});
+    push(@m, {label => _t('Exit'), stockicon => 'gtk-quit', code => sub {$$self{_MAIN}->_quitProgram();}});
 
     _wPopUpMenu(\@m, $event, 'below calling widget');
 

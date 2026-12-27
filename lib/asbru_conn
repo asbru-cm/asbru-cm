@@ -42,9 +42,10 @@ use IO::Socket::INET;
 use Encode;
 use PACKeePass;
 use PACUtils;
+use PACWayland;
 use POSIX qw(strftime);
 
-use Gtk3 '-init';
+use Gtk3;
 
 binmode STDOUT;
 binmode STDERR;
@@ -62,7 +63,7 @@ my $SCRIPTS_DIR = "$CFG_DIR/scripts";
 my @CMD;
 my $CFG_FILE;
 my $CFG;
-my $IS_CLUSTER;
+my $IS_CLUSTER = 0;
 my $UUID;
 my $GETCMD = 0;
 my $CONNECTED = 0;
@@ -127,8 +128,10 @@ $SIG{'QUIT'} = \&__disconnect;
 # Retrieve command line options
 $CFG_FILE = shift;
 $UUID = shift or die "$COLOR{'err'}ERROR: You must provide a profile to connect to!!$COLOR{'norm'}";
-$IS_CLUSTER = shift // 0;
-$GETCMD = shift // 0;
+if ($UUID ne '__PAC_SHELL__') {
+    $IS_CLUSTER = shift // 0;
+    $GETCMD = shift // 0;
+}
 
 # Load the 'freezed' configuration
 $CFG = retrieve($CFG_FILE) or die "ERROR: Could not load config file '$CFG_FILE': $!";
@@ -179,12 +182,19 @@ my $TMP_UUID = $$CFG{'tmp'}{'uuid'};
 my $LOG_FILE = $$CFG{'tmp'}{'log file'};
 my $SOCK_FILE = $$CFG{'tmp'}{'socket'};
 my $SOCK_EXEC_FILE = $$CFG{'tmp'}{'socket exec'};
-my $REMOVE_CTRL_CHARS = $$CFG{'environments'}{$UUID}{'save session logs'} ? $$CFG{'environments'}{$UUID}{'remove control chars'} : $$CFG{'defaults'}{'remove control chars'};
+my $LOG_ENABLED = $$CFG{'environments'}{$UUID}{'save session logs'} ? $$CFG{'environments'}{$UUID}{'save session logs'} : $$CFG{'defaults'}{'save session logs'};
+my $REMOVE_CTRL_CHARS = $$CFG{'environments'}{$UUID}{'remove control chars'} ? $$CFG{'environments'}{$UUID}{'remove control chars'} : $$CFG{'defaults'}{'remove control chars'};
 my $LOG_TIMESTAMP = $$CFG{'environments'}{$UUID}{'log timestamp'} ? $$CFG{'environments'}{$UUID}{'log timestamp'} : $$CFG{'defaults'}{'log timestamp'};
+my $MFA_ENABLED = $$CFG{'environments'}{$UUID}{'mfa enabled'} // 0;
+my $MFA_PROMPT = encode('utf8', $$CFG{'environments'}{$UUID}{'mfa prompt'} // 'verification code');
 my $LPORT;
 
 if (!$RESTART && $IS_CLUSTER) {
     $RESTART = 2;
+}
+
+if (!$LOG_FILE) {
+    $LOG_ENABLED = 0;
 }
 
 # Checks that session ID is still known in 'environements' ; otherwise abort immediately
@@ -452,6 +462,11 @@ sub subst {
         my $output = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} $var 2>&1`;
         chomp $output;
         $string =~ s/<CMD:\Q$var\E>/$output/g;
+    }
+
+    while ($string =~ /<<ASK_PASS>>/go) {
+        my $text = wEnterValue('<b>Manual Password requested</b>', "Password", '', 0) // '';
+        $string =~ s/<<ASK_PASS>>/$text/g;
     }
 
     return wantarray ? ($string, $pos) : $string;
@@ -768,16 +783,26 @@ sub _setProxy {
         if ($AUTH eq 'publickey') {
             $user = $PASSPHRASE_USER;
         }
-        if (-e "/etc/ssh/ssh_config") {
-            open (SSHC,"<:utf8","/etc/ssh/ssh_config");
+        my @CONFIGS = (
+            "$ENV{HOME}/.ssh/ssh_config.d/asbru/${UUID}_config",
+            "$ENV{HOME}/.ssh/ssh_config.d/asbru/config",
+            "/etc/ssh/ssh_config",
+        );
+        my $load = '';
+        foreach my $conf (@CONFIGS) {
+            if (-e $conf) {
+                $load = $conf;
+                last;
+            }
+        }
+        if ($load) {
+            open (SSHC,"<:utf8",$load);
             while (my $l = <SSHC>) {
-                $l =~ s/\n//g;
+                $l =~ s/\n|\r//g;
                 $l =~ s/^[\t ]+//;
                 if (!$l) {
                     next;
                 } elsif ($l =~ /^#/) {
-                    next;
-                } elsif ($l =~ /^Host \*/) {
                     next;
                 }
                 $ssh_config .= "$l\n";
@@ -805,7 +830,7 @@ sub _setProxy {
         $proxy_port = $$CFG{'environments'}{$UUID}{'jump port'};
         $proxy_user = $$CFG{'environments'}{$UUID}{'jump user'};
         $proxy_pass = $$CFG{'environments'}{$UUID}{'jump pass'};
-        open(CFG,">:utf8","$CFG_DIR/tmp/$UUID.conf");
+        open(CFG,">:utf8","${ENV{'ASBRU_TMP'}}/$UUID.conf");
         print CFG qq"Host *\n$ssh_config\nProtocol 2\nCompression yes\nTCPKeepAlive yes\nServerAliveInterval 60\nPreferredAuthentications publickey,hostbased,keyboard-interactive,password\n";
         print CFG qq"\nHost jumpserver\nHostName $proxy_ip\nPort $proxy_port\nUser $proxy_user\n";
         if ($$CFG{'environments'}{$UUID}{'jump key'}) {
@@ -831,7 +856,7 @@ sub _setProxy {
             $proxy_port = $$CFG{'defaults'}{'jump port'};
             $proxy_user = $$CFG{'defaults'}{'jump user'};
             $proxy_pass = $$CFG{'defaults'}{'jump pass'};
-            open(CFG,">:utf8","$CFG_DIR/tmp/$UUID.conf");
+            open(CFG,">:utf8","${ENV{'ASBRU_TMP'}}/$UUID.conf");
             print CFG qq"Host *\n$ssh_config\nProtocol 2\nCompression yes\nTCPKeepAlive yes\nServerAliveInterval 60\nPreferredAuthentications publickey,hostbased,keyboard-interactive,password\n";
             print CFG qq"\nHost jumpserver\nHostName $proxy_ip\nPort $proxy_port\nUser $proxy_user\n";
             if ($$CFG{'defaults'}{'jump key'}) {
@@ -888,20 +913,20 @@ sub _openSshTunnel {
     $LPORT = _getLocalPort($PORT);
 
     if ($GETCMD) {
-        $proxy_get .= "\nssh -F \"$CFG_DIR/tmp/$uuid.conf\" -S \"$TMP_DIR/$uuid.ctl\" -f -N -T -M -L $LPORT:$IP:$PORT jumpserver";
+        $proxy_get .= "\nssh -F \"$TMP_DIR/$uuid.conf\" -S \"$TMP_DIR/$uuid.ctl\" -f -N -T -M -L $LPORT:$IP:$PORT jumpserver";
         return 0;
     }
     $proxy_jump = 2;
 
     if (-e "$TMP_DIR/$uuid.ctl") {
         # Avoid open a second terminal with the same UUID
-        my $check = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} ssh -F \"$CFG_DIR/tmp/$uuid.conf\" -S \"$TMP_DIR/$uuid.ctl\" -T -O check jumpserver 2>&1`;
+        my $check = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} ssh -F \"$TMP_DIR/$uuid.conf\" -S \"$TMP_DIR/$uuid.ctl\" -T -O check jumpserver 2>&1`;
         if ($check =~ /=\d+/) {
             die "$COLOR{'err'}Can not duplicate VNC/RDP connections$COLOR{'norm'}\nConfigure a different second connection.\n\n";
         }
     }
     # Start SSH tunnel
-    system "$ENV{'ASBRU_ENV_FOR_EXTERNAL'} ssh -F \"$CFG_DIR/tmp/$uuid.conf\" -S \"$TMP_DIR/$uuid.ctl\" -f -N -T -M -L $LPORT:$IP:$PORT jumpserver";
+    system "$ENV{'ASBRU_ENV_FOR_EXTERNAL'} ssh -F \"$TMP_DIR/$uuid.conf\" -S \"$TMP_DIR/$uuid.ctl\" -f -N -T -M -L $LPORT:$IP:$PORT jumpserver";
     $IP = '127.0.0.1';
     $PORT = $LPORT;
 }
@@ -1049,16 +1074,17 @@ sub askPassword {
 # Place any thing that has to be done before a hard_close; and finally do the hard_close
 sub _hardClose {
     my ($EXP, $uuid)  = @_;
-    my $pipe = $ENV{"ASBRU_TMP"}."/pipe_$uuid";
-    my $sock = $ENV{"ASBRU_TMP"}."/$uuid.ctl";
-    my $cmd_file = "$CFG_DIR/tmp/cmd_$uuid.run";
+    my $TMP_DIR = $ENV{"ASBRU_TMP"};
+    my $pipe = "$TMP_DIR/pipe_$uuid";
+    my $sock = "$TMP_DIR/$uuid.ctl";
+    my $cmd_file = "$TMP_DIR/cmd_$uuid.run";
 
     if (-e $cmd_file) {
         unlink($cmd_file);
     }
 
     if ($proxy_jump == 2 && -e $sock) {
-        system "$ENV{'ASBRU_ENV_FOR_EXTERNAL'} ssh -F \"$CFG_DIR/tmp/$uuid.conf\" -S \"$sock\" -T -O exit jumpserver";
+        system "$ENV{'ASBRU_ENV_FOR_EXTERNAL'} ssh -F \"$TMP_DIR/$uuid.conf\" -S \"$sock\" -T -O exit jumpserver";
     }
     if (-e $pipe) {
         unlink($pipe);
@@ -1070,14 +1096,6 @@ sub _hardClose {
         $EXP->hard_close();
     }
     return 0;
-}
-
-sub logTime {
-    my $t = encode('utf8',strftime "%Y-%m-%d %H:%M:%S", localtime());
-    print LOG "$t : $_[0]";
-    if ($_[0] !~ /\n|\r$/) {
-        print LOG "\n";
-    }
 }
 
 # If we want a perfect fit of an embedded RDP tab, we can use X11::GUITest if available
@@ -1130,9 +1148,9 @@ if (defined $METHOD) {
             if ($$CFG{'environments'}{$UUID}{'pseudo jump'}) {
                 # Pseudo jump, connect to the first server and then we will send the second connection command over the second server
                 $connection_cmd2 = $connection_cmd;
-                $connection_cmd = "$METHOD -F \"$CFG_DIR/tmp/$UUID.conf\" $CONNECT_OPTS jumpserver";
+                $connection_cmd = "$METHOD -F \"${ENV{'ASBRU_TMP'}}/$UUID.conf\" $CONNECT_OPTS jumpserver";
             } else {
-                $connection_cmd = "$METHOD -F \"$CFG_DIR/tmp/$UUID.conf\" $CONNECT_OPTS -J jumpserver server";
+                $connection_cmd = "$METHOD -F \"${ENV{'ASBRU_TMP'}}/$UUID.conf\" $CONNECT_OPTS -J jumpserver server";
             }
         }
         $connection_txt = $connection_cmd;
@@ -1161,7 +1179,7 @@ if (defined $METHOD) {
             $key = '-o "PreferredAuthentications=password,keyboard-interactive"';
         }
         if ($proxy_jump) {
-            $connection_cmd = "$METHOD -F \"$CFG_DIR/tmp/$UUID.conf\" $CONNECT_OPTS -o Proxyjump=jumpserver server";
+            $connection_cmd = "$METHOD -F \"${ENV{'ASBRU_TMP'}}/$UUID.conf\" $CONNECT_OPTS -o Proxyjump=jumpserver server";
         } else {
             $connection_cmd = "$METHOD $key -P $PORT $CONNECT_OPTS " . ($USER ? "$USER@" : '') . "$IP";
         }
@@ -1202,6 +1220,23 @@ if (defined $METHOD) {
         $HIDE_TERMINAL = 1;
         $METHOD = $1;
         _setProxy('RDP');
+
+        # Wayland: auto-upgrade rdesktop → xfreerdp for reliable embedding.
+        # rdesktop's -X flag is X11-only and fragile under Xwayland.
+        my $_rdp_wayland_upgrade = PACWayland::rdp_client_for_wayland($METHOD);
+        if ($_rdp_wayland_upgrade ne $METHOD) {
+            if ($DEBUG) {
+                print "$COLOR{'log'}INFO: Wayland session — upgrading RDP client: $METHOD → $_rdp_wayland_upgrade$COLOR{'norm'}\n";
+            }
+            $METHOD = $_rdp_wayland_upgrade;
+        }
+
+        # XID safety: guard against impossible geometry (Xwayland timing issues)
+        if (defined $$CFG{'tmp'}{'xid'}) {
+            $$CFG{'tmp'}{'width'}  = 1024 if ($$CFG{'tmp'}{'width'}  // 0) < 200;
+            $$CFG{'tmp'}{'height'} = 768  if ($$CFG{'tmp'}{'height'} // 0) < 150;
+        }
+
         if ((defined $$CFG{'tmp'}{'xid'}) && ($METHOD eq 'rdesktop')) {
             if ($module_guitest eq 'Y') {
                 my ($xpos, $ypos, $Xwidth, $Xheight, $borderWidth, $_screen) = GetWindowPos($$CFG{'tmp'}{'xid'});
@@ -1210,8 +1245,10 @@ if (defined $METHOD) {
                     $$CFG{'tmp'}{'height'} = $Xheight;
                 }
             }
-            $connection_cmd = "$METHOD -X $$CFG{'tmp'}{'xid'} -g $$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $CONNECT_OPTS" . ($MANUAL ? '' : " -u $USER -p -") . " $IP:$PORT";
-            $connection_txt = "$METHOD -X $$CFG{'tmp'}{'xid'} -g $$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $CONNECT_OPTS" . ($MANUAL ? '' : " -u $USER -p -") . " $IP:$PORT";
+            # Extra Wayland/Xwayland performance flags for rdesktop
+            my $_rdp_wayland_extra = PACWayland::wayland_rdesktop_opts();
+            $connection_cmd = "$METHOD -X $$CFG{'tmp'}{'xid'} -g $$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $_rdp_wayland_extra $CONNECT_OPTS" . ($MANUAL ? '' : " -u $USER -p -") . " $IP:$PORT";
+            $connection_txt = "$METHOD -X $$CFG{'tmp'}{'xid'} -g $$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $_rdp_wayland_extra $CONNECT_OPTS" . ($MANUAL ? '' : " -u $USER -p -") . " $IP:$PORT";
         } elsif ((defined $$CFG{'tmp'}{'xid'}) && ($METHOD =~ /^.*freerdp$/)) {
             if ($module_guitest eq 'Y') {
                 my ($xpos, $ypos, $Xwidth, $Xheight, $borderWidth, $_screen) = GetWindowPos($$CFG{'tmp'}{'xid'});
@@ -1228,8 +1265,11 @@ if (defined $METHOD) {
             if ($$CFG{'tmp'}{'height'} <= 1) {
                 $$CFG{'tmp'}{'height'} = 768;
             }
-            $connection_cmd = "$METHOD /parent-window:$$CFG{'tmp'}{'xid'} /size:$$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $CONNECT_OPTS" . ($MANUAL ? '' : " /u:'$USER' /p:'$PASS'") . " /v:$IP:$PORT";
-            $connection_txt = "$METHOD /parent-window:$$CFG{'tmp'}{'xid'} /size:$$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $CONNECT_OPTS" . ($MANUAL ? '' : " /u:'$USER' /p:'<<hidden_password>>'") . " /v:$IP:$PORT";
+            # /wm-class gives each session a unique X11 class name so multiple
+            # simultaneous RDP windows can be identified without XID collisions
+            my $_wm_class = "/wm-class:asbru-rdp-$UUID";
+            $connection_cmd = "$METHOD /parent-window:$$CFG{'tmp'}{'xid'} $_wm_class /size:$$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $CONNECT_OPTS" . ($MANUAL ? '' : " /u:'$USER' /p:'$PASS'") . " /v:$IP:$PORT";
+            $connection_txt = "$METHOD /parent-window:$$CFG{'tmp'}{'xid'} $_wm_class /size:$$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $CONNECT_OPTS" . ($MANUAL ? '' : " /u:'$USER' /p:'<<hidden_password>>'") . " /v:$IP:$PORT";
         } elsif (defined $$CFG{'tmp'}{'xid'}) {
             $connection_cmd = "$METHOD /parent-window:$$CFG{'tmp'}{'xid'} /size:$$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $CONNECT_OPTS" . ($MANUAL ? '' : " /u:'$USER' /p:'$PASS'") . " /v:$IP:$PORT";
             $connection_txt = "$METHOD /parent-window:$$CFG{'tmp'}{'xid'} /size:$$CFG{'tmp'}{'width'}x$$CFG{'tmp'}{'height'} $CONNECT_OPTS" . ($MANUAL ? '' : " /u:'$USER' /p:'<<hidden_password>>'") . " /v:$IP:$PORT";
@@ -1263,7 +1303,7 @@ if (defined $METHOD) {
         }
         _setProxy($method);
         if ($method eq 'TigerVNC') {
-            my $pfile = "$CFG_DIR/tmp/asbru_conn_{$$}_$UUID";
+            my $pfile = "${ENV{'ASBRU_TMP'}}/asbru_conn_{$$}_$UUID";
             system("$ENV{'ASBRU_ENV_FOR_EXTERNAL'} echo \"" . _doShellEscape($PASS) . "\" | vncpasswd -f > \"$pfile\"");
             if (defined $$CFG{'tmp'}{'xid'}) {
                 $connection_cmd = "$vncviewer_cmd $CONNECT_OPTS -PasswordFile=\"$pfile\" -Parent=$$CFG{'tmp'}{'xid'} $IP:$PORT";
@@ -1360,23 +1400,11 @@ if ($GETCMD) {
     exit 0;
 }
 
-# Set log file
-# Only if the target directory is writable; if not writable, we can silently ignore the erroneous log file since the warning has already been raised in the main application
-
-if (open(LOG,">:raw",$LOG_FILE)) {
-    if ($LOG_TIMESTAMP) {
-        $EXP->log_file(\&logTime);
-    } else {
-        close LOG;
-        $EXP->log_file($LOG_FILE);
-    }
-} else {
-    print "\n$COLOR{'err'}ERROR: could not open log file :$LOG_FILE$COLOR{'norm'}\n(check path and permissions)\n\n";
-}
+open_log_file();
 
 # Prepare command file that is only accessible to the user
 my $do_connection_cmd = $connection_cmd;
-my $cmd_file = "$CFG_DIR/tmp/cmd_${UUID}_" . int(rand(123456789)) . ".run";
+my $cmd_file = "${ENV{'ASBRU_TMP'}}/cmd_${UUID}_" . int(rand(123456789)) . ".run";
 if ($METHOD ne 'PACShell') {
     if (open(my $CMD, ">:utf8", $cmd_file)) {
         chmod(0400, $CMD);
@@ -1679,6 +1707,7 @@ elsif ($METHOD eq 'PACShell') {
 }
 elsif (!$MANUAL) {
     my $end = 0;
+    my $return = $METHOD eq 'telnet' ? "\r" : "\n";  # which return caracter to use
 
     # Expect password/confirmation prompt...
     my ($matched_pattern_position, $error, $successfully_matching_string, $before_match, $after_match) = $EXP->expect($TIMEOUT_CONNECT,
@@ -1782,7 +1811,7 @@ elsif (!$MANUAL) {
             $USER_COUNT++;
             $USER = subst($USER);
             ctrl("LOGIN:$USER");
-            send_slow($EXP, "$USER\n");
+            send_slow($EXP, "${USER}${return}");
             exp_continue();
         }],
 
@@ -1807,7 +1836,7 @@ elsif (!$MANUAL) {
                 if ($password) {
                     $EXP->log_stdout(0);
                     $password = subst($password);
-                    send_slow($EXP, "$password\n", 'hide');
+                    send_slow($EXP, "${password}${return}", 'hide');
                     $EXP->log_stdout(1);
                     ctrl("PASSWORD:" . __t('Sent (not shown)'));
                     if (!$proxy_jump) {
@@ -1825,6 +1854,23 @@ elsif (!$MANUAL) {
                 _hardClose($EXP, $UUID);
             }
         }],
+
+        # Found MFA/verification code prompt (if enabled)
+        ($MFA_ENABLED ? (
+            [$MFA_PROMPT, sub {
+                my $mfa_code = wEnterValue('<b>MFA Code Required</b>', "Enter your MFA verification code", '', 0);
+                if (defined $mfa_code) {
+                    $EXP->log_stdout(0);
+                    send_slow($EXP, "$mfa_code\n", 'hide');
+                    $EXP->log_stdout(1);
+                    ctrl("MFA:Sent (not shown)");
+                    exp_continue();
+                } else {
+                    ctrl("CLOSE:MFA:MFA code input cancelled by user");
+                    _hardClose($EXP, $UUID);
+                }
+            }]
+        ) : ()),
 
         # Found user prompt
         [$COMMAND_PROMPT, sub {
@@ -2248,6 +2294,7 @@ if ($CONNECTED) {
     if ($IS_CLUSTER && ($RESTART == 2)) {
         $RESTART = 0;
     }
+    $EXP->slave->clone_winsize_from(\*STDIN);
     $EXP->interact(\*STDIN, "__PAC__STOP__${UUID}__${$}__");
 }
 
@@ -2271,9 +2318,38 @@ ctrl("DISCONNECTED");
 
 exit 0;
 
+sub logTime {
+    my $t = encode('utf8',strftime "%Y-%m-%d %H:%M:%S", localtime());
+    print LOG "$t : $_[0]";
+    if ($_[0] !~ /\n|\r$/) {
+        print LOG "\n";
+    }
+}
+
+sub open_log_file {
+    if (!$LOG_ENABLED) {
+        return 1;
+    }
+    # Set log file
+    # Only if the target directory is writable; if not writable, we can silently ignore the erroneous log file since the warning has already been raised in the main application
+    if (open(LOG,">>:raw",$LOG_FILE)) {
+        if ($LOG_TIMESTAMP) {
+            $EXP->log_file(\&logTime);
+        } else {
+            close LOG;
+            $EXP->log_file($LOG_FILE);
+        }
+    } else {
+        print "\n$COLOR{'err'}ERROR: could not open log file :$LOG_FILE$COLOR{'norm'}\n(check path and permissions)\n\n";
+    }
+}
+
 sub close_log_file {
     my $line;
 
+    if (!$LOG_ENABLED) {
+        return 1;
+    }
     if ($LOG_TIMESTAMP) {
         close LOG;
     }

@@ -180,22 +180,45 @@ sub ListKeyBindings {
     my ($self, $window) = @_;
     my $cfg = $self->{cfg};
     my $kbs = $$cfg{$window};
-    my %W = (treeFavourites => __t('Favourites Tree'), treeHistory => __t('History Tree'), treeClusters => __t('Clusters Tree'), treeConnections => __t('Connections Tree'), pactabs => __t('Tabs'), pacmain => __t('Main Window'), terminal => __t('Terminal'));
-    $window = $W{$window} // $window;
-    my $list = '<b>' . __t('Keybindings for : ') . $window . "</b>\n\n<span font_family='monospace'>";
+    my $list = "<b>Keybindings for : $window</b>\n\n<span font_family='monospace'>";
     my $tab = '';
 
+    # List global system key bindings
     foreach my $kb (sort keys %$kbs) {
         if ($kb =~ /^undef-/) {
             next;
         }
-        $list .= sprintf("<b>%-20s</b>$tab\t%s\n", $kb, __t($$kbs{$kb}[2]));
+        $list .= $self->_getKeyBindingsLine($tab, $kb, $$kbs{$kb}[2]);
+    }
+    # If inside the context of a terminal, look at the keybindings associated with
+    # the global & connection specific commands (both local and global)
+    if ($window eq 'terminal') {
+        my $hk = $self->{hotkey};
+        foreach my $kb (sort keys %$hk) {
+            if ($kb =~ /^undef-/) {
+                next;
+            }
+            foreach my $keymask (sort keys %{ $$hk{$kb} }) {
+                if ($kb eq 'terminal' and scalar(@{$$hk{$kb}{$keymask}}) > 0) {
+                    $list .= $self->_getKeyBindingsLine($tab, $keymask, $$hk{$kb}{$keymask}[1]);
+                } elsif ($keymask eq 'terminal') {
+                    foreach my $conkeymask (sort keys %{ $$hk{$kb}{$keymask} }) {
+                        if (scalar(@{$$hk{$kb}{$keymask}{$conkeymask}}) > 0) {
+                            $list .= $self->_getKeyBindingsLine($tab, $conkeymask, $$hk{$kb}{$keymask}{$conkeymask}[1]);
+                        }
+                    }
+                }
+            }
+        }
     }
     return "$list</span>";
 }
 
 sub GetAccelerator {
-    my ($self, $window, $action) = @_;
+    my $self = shift;
+    my $window = shift;
+    my $action = shift;
+    my $style = shift // 1;
     my $cfg = $self->{cfg};
     my $kbs = $$cfg{$window};
     my $acc = '';
@@ -209,19 +232,22 @@ sub GetAccelerator {
             if ($kb =~ /^undef-/) {
                 next;
             }
-            if ($kb =~ /Ctrl/) {
-                $acc .= '<control>';
+            if ($style == 1) {
+                if ($kb =~ /Ctrl/) {
+                    $acc .= '<control>';
+                }
+                if ($kb =~ /Alt/) {
+                    $acc .= '<alt>';
+                }
+                if ($kb =~ /Shift/) {
+                    $acc .= '<shift>';
+                } elsif ($key =~ /\+\p{Uppercase}/) {
+                    $acc .= '<shift>';
+                }
+                $acc .= $key;
+            } else {
+                $acc = $self->stringifyKeybind($kb);
             }
-            if ($kb =~ /Alt/) {
-                $acc .= '<alt>';
-            }
-            if ($kb =~ /Shift/) {
-                $acc .= '<shift>';
-            }
-            if ($key =~ /[A-Z]/) {
-                $acc .= '<shift>';
-            }
-            $acc .= $key;
             last;
         }
     }
@@ -243,9 +269,10 @@ sub LoadHotKeys {
     foreach my $w (@what) {
         foreach my $hash (@{$$CFG{$w}}) {
             if ($$hash{keybind}) {
+                my $des = $$hash{description} // $w;
                 my $lf  = $$hash{intro} && $w ne 'local commands' ? "\n" : '';
                 my $ask = $$hash{confirm} ? "?" : '';
-                $self->RegisterHotKey('terminal', $$hash{keybind}, "HOTKEY_CMD:$w", "$ask$$hash{txt}$lf", $uuid);
+                $self->RegisterHotKey('terminal', $$hash{keybind}, "HOTKEY_CMD:$des", "$ask$$hash{txt}$lf", $uuid);
             }
         }
     }
@@ -346,7 +373,7 @@ sub update {
             if ($kb =~ /^undef-/) {
                 $kb = '';
             }
-            push(@{$$self{frame}{keylist}{'data'}}, {value => ["<b>" . __t($$wk{$k}[0]) . "</b>", __t($$wk{$k}[2]), $self->stringifyKeybind($kb), $$wk{$k}[1], $w], children => []});
+            push(@{$$self{frame}{keylist}{'data'}}, {value => ["<b>$$wk{$k}[0]</b>", $$wk{$k}[2], $self->stringifyKeybind($kb), $$wk{$k}[1], $w], children => []});
         }
     }
 }
@@ -475,61 +502,76 @@ sub _getDefaultConfig {
     my $cfg;
 
     #      app_window_name  keybind       User window name     action                  user description
-    $$cfg{'treeFavourites'}{'Alt+e'}   = [__t('Favourites Tree'),  'edit_node',            __t('Edit selected node')];
-    $$cfg{'treeFavourites'}{'Alt+F'}   = [__t('Favourites Tree'),  'del_favourite',        __t('Remove connection from favourites')];
-    $$cfg{'treeHistory'}{'Alt+e'}      = [__t('History Tree'),     'edit_node',            __t('Edit selected node')];
-    $$cfg{'treeClusters'}{'Alt+e'}     = [__t('Clusters Tree'),    'edit_node',            __t('Edit selected node')];
-    $$cfg{'treeConnections'}{'Alt+e'}  = [__t('Connections Tree'), 'edit_node',            __t('Edit selected node')];
-    $$cfg{'treeConnections'}{'Alt+f'}  = [__t('Connections Tree'), 'add_favourite',        __t('Add connection to favourites')];
-    $$cfg{'treeConnections'}{'Alt+F'}  = [__t('Connections Tree'), 'del_favourite',        __t('Remove connection from favourites')];
-    $$cfg{'treeConnections'}{'Ctrl+f'} = [__t('Connections Tree'), 'find',                 __t('Find in connection tree')];
-    $$cfg{'treeConnections'}{'Ctrl+r'} = [__t('Connections Tree'), 'expand_all',           __t('Expand tree completely')];
-    $$cfg{'treeConnections'}{'Ctrl+t'} = [__t('Connections Tree'), 'collaps_all',          __t('Collapse tree completely')];
-    $$cfg{'treeConnections'}{'Ctrl+d'} = [__t('Connections Tree'), 'clone',                __t('Clone connection')];
-    $$cfg{'treeConnections'}{'Ctrl+c'} = [__t('Connections Tree'), 'copy',                 __t('Copy node')];
-    $$cfg{'treeConnections'}{'Ctrl+x'} = [__t('Connections Tree'), 'cut',                  __t('Cut node')];
-    $$cfg{'treeConnections'}{'Ctrl+v'} = [__t('Connections Tree'), 'paste',                __t('Paste node')];
-    $$cfg{'treeConnections'}{'Alt+r'}  = [__t('Connections Tree'), 'protection',           __t('Toggle protection')];
-    $$cfg{'treeConnections'}{'F2'}     = [__t('Connections Tree'), 'rename',               __t('Rename node')];
-    $$cfg{'treeConnections'}{'Alt+c'}  = [__t('Connections Tree'), 'connect_node',         __t('Connect selected node')];
-    $$cfg{'pactabs'}{'Ctrl+F4'}        = [__t('Tabs'),              'close',               __t('Close current Tab')];
-    $$cfg{'pactabs'}{'Ctrl+Tab'}       = [__t('Tabs'),              'last',                __t('Last focused Tab')];
-    $$cfg{'pactabs'}{'Ctrl+Page_Down'} = [__t('Tabs'),              'next',                __t('Next Tab')];
-    $$cfg{'pactabs'}{'Ctrl+Page_Up'}   = [__t('Tabs'),              'previous',            __t('Previous Tab')];
-    $$cfg{'pactabs'}{'undef-infotab'}  = [__t('Tabs'),              'infotab',             __t('Got to Info Tab')];
-    $$cfg{'pacmain'}{'Ctrl+f'}         = [__t('Main Window'),       'find',                __t('Find in connection tree')];
-    $$cfg{'pacmain'}{'Ctrl+q'}         = [__t('Main Window'),       'quit',                __t('Exit Ásbrú')];
-    $$cfg{'pacmain'}{'Ctrl+T'}         = [__t('Main Window'),       'localshell',          __t('Open a local shell')];
-    $$cfg{'pacmain'}{'Alt+n'}          = [__t('Main Window'),       'showconnections',     __t('Show/Hide connections list')];
-    $$cfg{'terminal'}{'F11'}           = [__t('Terminal'),          'fullscreen',          __t('Go full screen')];
-    $$cfg{'terminal'}{'Ctrl+Return'}   = [__t('Terminal'),          'start',               __t('Start Terminal')];
-    $$cfg{'terminal'}{'AltCtrl+x'}     = [__t('Terminal'),          'reset',               __t('Reset Terminal')];
-    $$cfg{'terminal'}{'AltCtrl+X'}     = [__t('Terminal'),          'reset-clear',         __t('Reset Terminal and Clear window')];
-    $$cfg{'terminal'}{'CtrlAlt+r'}     = [__t('Terminal'),          'remove_from_cluster', __t('Remove terminal from cluster')];
-    $$cfg{'terminal'}{'Ctrl+C'}        = [__t('Terminal'),          'copy',                __t('Copy selection to clipboard')];
-    $$cfg{'terminal'}{'Ctrl+V'}        = [__t('Terminal'),          'paste',               __t('Paste clipboard into terminal')];
-    $$cfg{'terminal'}{'Ctrl+Insert'}   = [__t('Terminal'),          'copy',                __t('Copy selection to clipboard')];
-    $$cfg{'terminal'}{'Shift+Insert'}  = [__t('Terminal'),          'paste-primary',       __t('Paste selection into terminal')];
-    $$cfg{'terminal'}{'Ctrl+p'}        = [__t('Terminal'),          'paste-passwd',        __t('Paste terminal password')];
-    $$cfg{'terminal'}{'Ctrl+b'}        = [__t('Terminal'),          'paste-delete',        __t('Paste and regex delete')];
-    $$cfg{'terminal'}{'Ctrl+g'}        = [__t('Terminal'),          'hostname',            __t('Guess hostname')];
-    $$cfg{'terminal'}{'Ctrl+w'}        = [__t('Terminal'),          'close',               __t('Close Terminal')];
-    $$cfg{'terminal'}{'Ctrl+W'}        = [__t('Terminal'),          'disconnect',          __t('Disconnect Terminal')];
-    $$cfg{'terminal'}{'Ctrl+q'}        = [__t('Terminal'),          'quit',                __t('Exit Ásbrú')];
-    $$cfg{'terminal'}{'Ctrl+f'}        = [__t('Terminal'),          'find',                __t('Find in connection tree')];
-    $$cfg{'terminal'}{'CtrlShift+F4'}  = [__t('Terminal'),          'closealltabs',        __t('Close all tabs')];
-    $$cfg{'terminal'}{'Ctrl+N'}        = [__t('Terminal'),          'close-disconected',   __t('Close disconnected sessions')];
-    $$cfg{'terminal'}{'Ctrl+D'}        = [__t('Terminal'),          'duplicate',           __t('Duplicate connection')];
-    $$cfg{'terminal'}{'Ctrl+R'}        = [__t('Terminal'),          'restart',             __t('Restart connection (close and start)')];
-    $$cfg{'terminal'}{'Ctrl+I'}        = [__t('Terminal'),          'infotab',             __t('Show the Info tab')];
-    $$cfg{'terminal'}{'Ctrl+F3'}       = [__t('Terminal'),          'find-terminal',       __t('Find Terminal')];
-    $$cfg{'terminal'}{'Alt+n'}         = [__t('Terminal'),          'showconnections',     __t('Show/Hide connections list')];
-    $$cfg{'terminal'}{'Alt+e'}         = [__t('Terminal'),          'edit_node',           __t('Edit connection')];
-    $$cfg{'terminal'}{'Ctrl+plus'}     = [__t('Terminal'),          'zoomin',              __t('Zoom in text')];
-    $$cfg{'terminal'}{'Ctrl+minus'}    = [__t('Terminal'),          'zoomout',             __t('Zoom out text')];
-    $$cfg{'terminal'}{'Ctrl+0'}        = [__t('Terminal'),          'zoomreset',           __t('Zoom reset text')];
-    $$cfg{'terminal'}{'Ctrl+ampersand'}= [__t('Terminal'),          'cisco',               __t('Send Cisco interrupt keypress')];
-    $$cfg{'terminal'}{'AltCtrl+s'}     = [__t('Terminal'),          'sftp',                __t('Open SFTP session')];
+    $$cfg{'treeFavourites'}{'Alt+e'}   = ['Favourites Tree',   'edit_node',           'Edit selected node'];
+    $$cfg{'treeFavourites'}{'Alt+F'}   = ['Favourites Tree',   'del_favourite',       'Remove connection from favourites'];
+    $$cfg{'treeFavourites'}{'Alt+i'}   = ['Favourites Tree',   'up',                  'up'];
+    $$cfg{'treeFavourites'}{'Alt+k'}   = ['Favourites Tree',   'down',                'down'];
+    $$cfg{'treeHistory'}{'Alt+e'}      = ['History Tree',      'edit_node',           'Edit selected node'];
+    $$cfg{'treeHistory'}{'Alt+i'}      = ['History Tree',      'up',                  'up'];
+    $$cfg{'treeHistory'}{'Alt+k'}      = ['History Tree',      'down',                'down'];
+    $$cfg{'treeClusters'}{'Alt+e'}     = ['Clusters Tree',     'edit_node',           'Edit selected node'];
+    $$cfg{'treeClusters'}{'Alt+i'}     = ['Clusters Tree',     'up',                  'up'];
+    $$cfg{'treeClusters'}{'Alt+k'}     = ['Clusters Tree',     'down',                'down'];
+    $$cfg{'treeConnections'}{'Alt+e'}  = ['Connections Tree',  'edit_node',           'Edit selected node'];
+    $$cfg{'treeConnections'}{'Alt+f'}  = ['Connections Tree',  'add_favourite',       'Add connection to favourites'];
+    $$cfg{'treeConnections'}{'Alt+F'}  = ['Connections Tree',  'del_favourite',       'Remove connection from favourites'];
+    $$cfg{'treeConnections'}{'Ctrl+f'} = ['Connections Tree',  'find',                'Find in connection tree'];
+    $$cfg{'treeConnections'}{'Ctrl+r'} = ['Connections Tree',  'expand_all',          'Expand tree completely'];
+    $$cfg{'treeConnections'}{'Ctrl+t'} = ['Connections Tree',  'collaps_all',         'Collapse tree completely'];
+    $$cfg{'treeConnections'}{'Ctrl+d'} = ['Connections Tree',  'clone',               'Clone connection'];
+    $$cfg{'treeConnections'}{'Ctrl+c'} = ['Connections Tree',  'copy',                'Copy node'];
+    $$cfg{'treeConnections'}{'Ctrl+x'} = ['Connections Tree',  'cut',                 'Cut node'];
+    $$cfg{'treeConnections'}{'Ctrl+v'} = ['Connections Tree',  'paste',               'Paste node'];
+    $$cfg{'treeConnections'}{'Alt+r'}  = ['Connections Tree',  'protection',          'Toggle protection'];
+    $$cfg{'treeConnections'}{'F2'}     = ['Connections Tree',  'rename',              'Rename node'];
+    $$cfg{'treeConnections'}{'Alt+c'}  = ['Connections Tree',  'connect_node',        'Connect selected node'];
+    $$cfg{'treeConnections'}{'Alt+j'}  = ['Connections Tree',  'left',                'left'];
+    $$cfg{'treeConnections'}{'Alt+l'}  = ['Connections Tree',  'right',               'right'];
+    $$cfg{'treeConnections'}{'Alt+i'}  = ['Connections Tree',  'up',                  'up'];
+    $$cfg{'treeConnections'}{'Alt+k'}  = ['Connections Tree',  'down',                'down'];
+    $$cfg{'treeConnections'}{'Alt+a'}  = ['Connections Tree',  'previous',            'Previous Connection List'];
+    $$cfg{'treeConnections'}{'Alt+s'}  = ['Connections Tree',  'next',                'Next Connection List'];
+    $$cfg{'pactabs'}{'Ctrl+F4'}        = ['Tabs',              'close',               'Close current Tab'];
+    $$cfg{'pactabs'}{'Ctrl+Tab'}       = ['Tabs',              'last',                'Last focused Tab'];
+    $$cfg{'pactabs'}{'Ctrl+Page_Down'} = ['Tabs',              'next',                'Next Tab'];
+    $$cfg{'pactabs'}{'Ctrl+Page_Up'}   = ['Tabs',              'previous',            'Previous Tab'];
+    $$cfg{'pactabs'}{'undef-infotab'}  = ['Tabs',              'infotab',             'Got to Info Tab'];
+    $$cfg{'pacmain'}{'Ctrl+f'}         = ['Main Window',       'find',                'Find in connection tree'];
+    $$cfg{'pacmain'}{'Ctrl+q'}         = ['Main Window',       'quit',                'Exit Ásbrú'];
+    $$cfg{'pacmain'}{'Ctrl+T'}         = ['Main Window',       'localshell',          'Open a local shell'];
+    $$cfg{'pacmain'}{'Alt+n'}          = ['Main Window',       'showconnections',     'Show/Hide connections list'];
+    $$cfg{'pacmain'}{'Alt+a'}          = ['Main Window',       'previous',            'Previous Connection List'];
+    $$cfg{'pacmain'}{'Alt+s'}          = ['Main Window',       'next',                'Next Connection List'];
+    $$cfg{'terminal'}{'F11'}           = ['Terminal',          'fullscreen',          'Go full screen'];
+    $$cfg{'terminal'}{'Ctrl+Return'}   = ['Terminal',          'start',               'Start Terminal'];
+    $$cfg{'terminal'}{'AltCtrl+x'}     = ['Terminal',          'reset',               'Reset Terminal'];
+    $$cfg{'terminal'}{'AltCtrl+X'}     = ['Terminal',          'reset-clear',         'Reset Terminal and Clear window'];
+    $$cfg{'terminal'}{'CtrlAlt+r'}     = ['Terminal',          'remove_from_cluster', 'Remove terminal from cluster'];
+    $$cfg{'terminal'}{'Ctrl+C'}        = ['Terminal',          'copy',                'Copy selection to clipboard'];
+    $$cfg{'terminal'}{'Ctrl+V'}        = ['Terminal',          'paste',               'Paste clipboard into terminal'];
+    $$cfg{'terminal'}{'Ctrl+Insert'}   = ['Terminal',          'copy',                'Copy selection to clipboard'];
+    $$cfg{'terminal'}{'Shift+Insert'}  = ['Terminal',          'paste-primary',       'Paste selection into terminal'];
+    $$cfg{'terminal'}{'Ctrl+p'}        = ['Terminal',          'paste-passwd',        'Paste terminal password'];
+    $$cfg{'terminal'}{'Ctrl+b'}        = ['Terminal',          'paste-delete',        'Paste and regex delete'];
+    $$cfg{'terminal'}{'Ctrl+g'}        = ['Terminal',          'hostname',            'Guess hostname'];
+    $$cfg{'terminal'}{'Ctrl+w'}        = ['Terminal',          'close',               'Close Terminal'];
+    $$cfg{'terminal'}{'Ctrl+W'}        = ['Terminal',          'disconnect',          'Disconnect Terminal'];
+    $$cfg{'terminal'}{'Ctrl+q'}        = ['Terminal',          'quit',                'Exit Ásbrú'];
+    $$cfg{'terminal'}{'Ctrl+f'}        = ['Terminal',          'find',                'Find in connection tree'];
+    $$cfg{'terminal'}{'CtrlShift+F4'}  = ['Terminal',          'closealltabs',        'Close all tabs'];
+    $$cfg{'terminal'}{'Ctrl+N'}        = ['Terminal',          'close-disconected',   'Close disconnected sessions'];
+    $$cfg{'terminal'}{'Ctrl+D'}        = ['Terminal',          'duplicate',           'Duplicate connection'];
+    $$cfg{'terminal'}{'Ctrl+R'}        = ['Terminal',          'restart',             'Restart connection (close and start)'];
+    $$cfg{'terminal'}{'Ctrl+I'}        = ['Terminal',          'infotab',             'Show the Info tab'];
+    $$cfg{'terminal'}{'Ctrl+F3'}       = ['Terminal',          'find-terminal',       'Find Terminal'];
+    $$cfg{'terminal'}{'Alt+n'}         = ['Terminal',          'showconnections',     'Show/Hide connections list'];
+    $$cfg{'terminal'}{'Alt+e'}         = ['Terminal',          'edit_node',           'Edit connection'];
+    $$cfg{'terminal'}{'Ctrl+plus'}     = ['Terminal',          'zoomin',              'Zoom in text'];
+    $$cfg{'terminal'}{'Ctrl+minus'}    = ['Terminal',          'zoomout',             'Zoom out text'];
+    $$cfg{'terminal'}{'Ctrl+0'}        = ['Terminal',          'zoomreset',           'Zoom reset text'];
+    $$cfg{'terminal'}{'Ctrl+ampersand'}= ['Terminal',          'cisco',               'Send Cisco interrupt keypress'];
+    $$cfg{'terminal'}{'AltCtrl+s'}     = ['Terminal',          'sftp',                'Open SFTP session'];
+    $$cfg{'terminal'}{'Ctrl+E'}        = ['Terminal',          'rename-tab',          'Rename a terminal session'];
 
     return $cfg;
 }
@@ -547,13 +589,13 @@ sub _buildGUI {
     $$self{frame} = \%w;
     $w{vbox}->pack_start($w{hbox}, 0, 1, 0);
 
-    $w{btnreset} = Gtk3::Button->new(__t('Set default values'));
+    $w{btnreset} = Gtk3::Button->new(_t('Set default values'));
     $w{hbox}->pack_start($w{btnreset}, 0, 0, 0);
 
     $w{help} = Gtk3::LinkButton->new('https://docs.asbru-cm.net/Manual/Preferences/KeyBindings/');
     $w{help}->set_halign('GTK_ALIGN_END');
     $w{help}->set_label('');
-    $w{help}->set_tooltip_text(__t('Open Online Help'));
+    $w{help}->set_tooltip_text(_t('Open Online Help'));
     $w{help}->set_always_show_image(1);
     $w{help}->set_image(Gtk3::Image->new_from_stock('asbru-help', 'button'));
     $w{hbox}->pack_start($w{help}, 1, 1, 0);
@@ -564,9 +606,9 @@ sub _buildGUI {
     $w{vbox}->pack_start($w{scroll}, 1, 1, 1);
 
     $w{keylist} = PACTree->new(
-        __t('Window')   => 'markup',
-        __t('Action')   => 'text',
-        __t('Keybind')  => 'text',
+        'Window'   => 'markup',
+        'Action'   => 'text',
+        'Keybind'  => 'text',
         'kbaction' => 'hidden',
         'pacwin'   => 'hidden',
     );
@@ -585,7 +627,7 @@ sub _buildGUI {
     $c->set_alignment(0.5, 0.5);
 
     $w{btnreset}->signal_connect('clicked' => sub {
-        if (!_wConfirm($self->{parent}, __t("Reset all keybindings to there default values?"))) {
+        if (!_wConfirm($self->{parent}, _t("Reset all keybindings to there default values?"))) {
             return 1;
         }
         delete $self->{cfg};
@@ -635,7 +677,7 @@ sub _updateKeyBinding {
     }
 
     if ($$cfg{$window}{$keynew}) {
-        _wMessage($self->{parent}, "<i>$keynew</i> already in use by\n\n<b>$$cfg{$window}{$keynew}[0]</b> : $$cfg{$window}{$keynew}[2]");
+        _wMessage($self->{parent}, sprintf(_t("<i>%s</i> already in use by\n\n<b>%s</b> : %s"), $keynew, $$cfg{$window}{$keynew}[0], $$cfg{$window}{$keynew}[2]));
         return 0;
     } elsif (!$undef) {
         my ($free, $msg) = $self->HotKeyIsFree('terminal', $keynew, '', 1);
@@ -658,11 +700,11 @@ sub _updateKeyBinding {
                 }
 
                 if ($w lt $window) {
-                    $warning = sprintf(__t("This keybind will not be available when <b>%s</b> is visible."), $$cfg{$w}{$keynew}[0]);
+                    $warning = "This keybind will not be available when <b>$$cfg{$w}{$keynew}[0]</b> is visible.";
                 } else {
-                    $warning = sprintf(__t("This keybind will not be available for window <b>%s</b>\nwhen <b>%s</b> is visible."), $$cfg{$w}{$keynew}[0], $other);
+                    $warning = "This keybind will not be available for window <b>$$cfg{$w}{$keynew}[0]</b>\nwhen <b>$other</b> is visible.";
                 }
-                _wMessage($self->{parent}, "<i>" . $self->stringifyKeybind($keynew) . "</i> used in\n\n<b>$$cfg{$w}{$keynew}[0]</b> : $$cfg{$w}{$keynew}[2]\n\n$warning");
+                _wMessage($self->{parent}, sprintf(_t("<i>%s</i> used in\n\n<b>%s</b> : %s"), $self->stringifyKeybind($keynew), $$cfg{$w}{$keynew}[0], $$cfg{$w}{$keynew}[2]) . "\n\n$warning");
             }
         }
     }
@@ -677,6 +719,13 @@ sub _updateKeyBinding {
         $keynew = '';
     }
     $model->set_value($model->get_iter($path), 2, Glib::Object::Introspection::GValueWrapper->new('Glib::String', $self->stringifyKeybind($keynew)));
+}
+
+# Prepare a line to be added to the list of key bindings
+sub _getKeyBindingsLine {
+    my ($self, $tab, $keymask, $cmd) = @_;
+    $cmd =~ s/HOTKEY_CMD://;
+    return sprintf("<b>%-25s</b>$tab\t%s\n", $self->stringifyKeybind($keymask), $cmd);
 }
 
 # END: Private Methods
