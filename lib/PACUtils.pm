@@ -2712,18 +2712,17 @@ sub _updateSSHToIPv6 {
 sub _cipherCFG {
     my $cfg = shift;
 
-    if (!$CIPHER->salt()) {
-        $CIPHER->salt(pack('Q',$SALT));
-    }
     foreach my $var (keys %{$$cfg{'defaults'}{'global variables'}}) {
         if ($$cfg{'defaults'}{'global variables'}{$var}{'hidden'} eq '1') {
-            $$cfg{'defaults'}{'global variables'}{$var}{'value'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'defaults'}{'global variables'}{$var}{'value'}));
+            $$cfg{'defaults'}{'global variables'}{$var}{'value'} = _cipherValue($$cfg{'defaults'}{'global variables'}{$var}{'value'});
         }
     }
     if (defined $$cfg{'defaults'}{'keepass'}) {
-        $$cfg{'defaults'}{'keepass'}{'password'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'defaults'}{'keepass'}{'password'}));
+        $$cfg{'defaults'}{'keepass'}{'password'} = _cipherValue($$cfg{'defaults'}{'keepass'}{'password'});
     }
-    $$cfg{'defaults'}{'sudo password'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'defaults'}{'sudo password'}));
+    foreach my $key ('sudo password', 'jump pass', 'proxy pass') {
+        $$cfg{'defaults'}{$key} = _cipherValue($$cfg{'defaults'}{$key});
+    }
 
     foreach my $uuid (keys %{$$cfg{'environments'}}) {
         if ($uuid =~ /^HASH/go) {
@@ -2734,18 +2733,19 @@ sub _cipherCFG {
             delete $$cfg{'environments'}{$uuid}{'pass'};
             next;
         }
-        $$cfg{'environments'}{$uuid}{'pass'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'environments'}{$uuid}{'pass'}));
-        $$cfg{'environments'}{$uuid}{'passphrase'} = $CIPHER->encrypt_hex(encode('UTF-8',$$cfg{'environments'}{$uuid}{'passphrase'}));
+        foreach my $key ('pass', 'passphrase', 'jump pass', 'proxy pass') {
+            $$cfg{'environments'}{$uuid}{$key} = _cipherValue($$cfg{'environments'}{$uuid}{$key});
+        }
 
         foreach my $hash (@{$$cfg{'environments'}{$uuid}{'expect'}}) {
             if ($$hash{'hidden'} eq '1') {
-                $$hash{'send'} = $CIPHER->encrypt_hex(encode('UTF-8',$$hash{'send'}));
+                $$hash{'send'} = _cipherValue($$hash{'send'});
             }
         }
 
         foreach my $hash (@{$$cfg{'environments'}{$uuid}{'variables'}}) {
             if ($$hash{'hide'} eq '1') {
-                $$hash{'txt'} = $CIPHER->encrypt_hex(encode('UTF-8',$$hash{'txt'}));
+                $$hash{'txt'} = _cipherValue($$hash{'txt'});
             }
         }
     }
@@ -2753,31 +2753,60 @@ sub _cipherCFG {
     return 1;
 }
 
+# Cipher one secret value. Empty or undefined values are kept as they are.
+sub _cipherValue {
+    my $value = shift;
+
+    if (!defined $value || $value eq '') {
+        return $value;
+    }
+    if (!$CIPHER->salt()) {
+        $CIPHER->salt(pack('Q',$SALT));
+    }
+    return $CIPHER->encrypt_hex(encode('UTF-8',$value));
+}
+
+# Decipher one secret value written by _cipherValue.
+# A value is only deciphered when it has the format produced by encrypt_hex (hex of the
+# "Salted__" header, or "RandomIV" for very old files, followed by the data). Anything else
+# is returned unchanged: it is already deciphered, or it comes from an older configuration
+# that stored it in clear text (jump pass, proxy pass).
+# With $as_bytes the value is returned as UTF-8 bytes instead of a character string.
+sub _decipherValue {
+    my $value = shift;
+    my $as_bytes = shift // 0;
+
+    if (!defined $value || $value !~ /^(?:53616c7465645f5f|52616e646f6d4956)(?:[0-9a-f]{2})+$/) {
+        return $value;
+    }
+    if (!$CIPHER->salt()) {
+        $CIPHER->salt(pack('Q',$SALT));
+    }
+    my $clear = eval { $CIPHER->decrypt_hex($value) };
+    if (!defined $clear) {
+        return $value;
+    }
+    return $as_bytes ? $clear : decode('UTF-8',$clear);
+}
+
 sub _decipherCFG {
     my $cfg = shift;
     my $single_uuid = shift // 0;
 
-    if (!$CIPHER->salt()) {
-        $CIPHER->salt(pack('Q',$SALT));
-    }
     if (! $single_uuid) {
         foreach my $var (keys %{$$cfg{'defaults'}{'global variables'}}) {
             if ($$cfg{'defaults'}{'global variables'}{$var}{'hidden'} eq '1') {
-                eval {
-                    $$cfg{'defaults'}{'global variables'}{$var}{'value'} = decode('UTF-8',$CIPHER->decrypt_hex($$cfg{'defaults'}{'global variables'}{$var}{'value'}));
-                };
+                $$cfg{'defaults'}{'global variables'}{$var}{'value'} = _decipherValue($$cfg{'defaults'}{'global variables'}{$var}{'value'});
             }
         }
     }
 
     if (defined $$cfg{'defaults'}{'keepass'}) {
-        eval {
-            $$cfg{'defaults'}{'keepass'}{'password'} = decode('UTF-8',$CIPHER->decrypt_hex($$cfg{'defaults'}{'keepass'}{'password'}));
-        };
+        $$cfg{'defaults'}{'keepass'}{'password'} = _decipherValue($$cfg{'defaults'}{'keepass'}{'password'});
     }
-    eval {
-        $$cfg{'defaults'}{'sudo password'} = decode('UTF-8',$CIPHER->decrypt_hex($$cfg{'defaults'}{'sudo password'}));
-    };
+    foreach my $key ('sudo password', 'jump pass', 'proxy pass') {
+        $$cfg{'defaults'}{$key} = _decipherValue($$cfg{'defaults'}{$key});
+    }
 
     foreach my $uuid (keys %{$$cfg{'environments'}}) {
         if (($single_uuid) && ($single_uuid ne $uuid)) {
@@ -2788,22 +2817,20 @@ sub _decipherCFG {
             delete $$cfg{'environments'}{$uuid}{'pass'};
             next;
         }
-        eval {$$cfg{'environments'}{$uuid}{'pass'} = decode('UTF-8',$CIPHER->decrypt_hex($$cfg{'environments'}{$uuid}{'pass'}));};
-        eval {$$cfg{'environments'}{$uuid}{'passphrase'} = decode('UTF-8',$CIPHER->decrypt_hex($$cfg{'environments'}{$uuid}{'passphrase'}));};
+        foreach my $key ('pass', 'passphrase', 'jump pass', 'proxy pass') {
+            $$cfg{'environments'}{$uuid}{$key} = _decipherValue($$cfg{'environments'}{$uuid}{$key});
+        }
 
+        # Hidden 'expect' and 'variables' values are used as UTF-8 bytes
         foreach my $hash (@{$$cfg{'environments'}{$uuid}{'expect'}}) {
             if ($$hash{'hidden'} eq '1') {
-                eval {
-                    $$hash{'send'} = $CIPHER->decrypt_hex(encode('UTF-8',$$hash{'send'}));
-                };
+                $$hash{'send'} = _decipherValue($$hash{'send'}, 1);
             }
         }
 
         foreach my $hash (@{$$cfg{'environments'}{$uuid}{'variables'}}) {
             if ($$hash{'hide'} eq '1') {
-                eval {
-                    $$hash{'txt'} = $CIPHER->decrypt_hex(encode('UTF-8',$$hash{'txt'}));
-                };
+                $$hash{'txt'} = _decipherValue($$hash{'txt'}, 1);
             }
         }
     }
