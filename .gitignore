@@ -3,3 +3,6 @@
 lib/lib
 lib/res
 .vscode
+/out
+/local
+/build

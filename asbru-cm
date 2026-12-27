@@ -93,6 +93,49 @@ BEGIN {
     if (!defined($ENV{'ASBRU_ENV_FOR_EXTERNAL'})) {
         $ENV{'ASBRU_ENV_FOR_EXTERNAL'} = "";
     }
+
+    # macOS: native Quartz GTK backend, Homebrew paths, xdg-open shim
+    if ($^O eq 'darwin') {
+        # VTE crashes when it starts a terminal if the limit of open files is very high or
+        # unlimited (some shells set it): start again with a sane limit. Not needed from Finder.
+        if (!$ENV{'ASBRU_MAC_ULIMIT'}) {
+            chomp(my $limit = `ulimit -Sn`);
+            if ($limit eq 'unlimited' || ($limit =~ /^\d+$/ && $limit > 10240)) {
+                $ENV{'ASBRU_MAC_ULIMIT'} = 1;
+                exec('/bin/sh', '-c', 'ulimit -Sn 10240; exec "$@"', 'sh', $^X, $0, @ARGV);
+            }
+        }
+        delete $ENV{'ASBRU_MAC_ULIMIT'};
+
+        require FindBin;
+        my $bin = $FindBin::RealBin;
+        # VNC viewers installed as app bundles (RealVNC "VNC Viewer", TigerVNC cask)
+        my @vnc = grep { -x "$_/vncviewer" } map { "$_/Contents/MacOS" }
+            ('/Applications/VNC Viewer.app', glob('/Applications/TigerVNC*.app'));
+        # keepassxc-cli lives inside the KeePassXC app bundle
+        push(@vnc, '/Applications/KeePassXC.app/Contents/MacOS') if -x '/Applications/KeePassXC.app/Contents/MacOS/keepassxc-cli';
+        $ENV{'PATH'} = join(':', "$bin/utils/macos", '/opt/homebrew/bin', '/usr/local/bin', $ENV{'PATH'}, @vnc);
+        $ENV{'GDK_BACKEND'} //= 'quartz';
+        $ENV{'GI_TYPELIB_PATH'} //= '/opt/homebrew/lib/girepository-1.0:/usr/local/lib/girepository-1.0';
+        $ENV{'XDG_DATA_DIRS'} //= '/opt/homebrew/share:/usr/local/share';
+
+        # Hand commands to an already running instance BEFORE any GTK module is
+        # loaded: initializing GTK would show a "perl" icon in the Dock
+        my $msg;
+        foreach my $arg (@ARGV) {
+            if    ($arg eq '--start-shell')        { $msg = 'start-shell|'; }
+            elsif ($arg eq '--quick-conn')         { $msg = 'quick-conn|'; }
+            elsif ($arg =~ /^--start-uuid=(.+)$/)  { $msg = "start-uuid|$1"; }
+            elsif ($arg =~ /^--edit-uuid=(.+)$/)   { $msg = "edit-uuid|$1"; }
+        }
+        if ($msg) {
+            require "$bin/lib/PACMacOS.pm";
+            if (PACMacOS::macSendToInstance($ENV{'ASBRU_CFG'}, $msg)) {
+                print "INFO: Ásbrú is already running, message sent.\n";
+                exit 0;
+            }
+        }
+    }
 }
 
 ###################################################################
@@ -150,8 +193,8 @@ my $locale = setlocale(LC_MESSAGES);
 # Dummy language token to detect if a translation file is actually loaded
 # For any language file, this token MUST be translated to something
 ;
-printf("INFO: Language set in environement: $ENV{'LANG'}, locale in use: $locale, language token: %s.\n", _t('LANGUAGE TOKEN'));
-my $token_translated = Locale::gettext::dgettext($PACUtils::TEXT_DOMAIN, 'LANGUAGE TOKEN');
+printf("INFO: Language set in environement: " . ($ENV{'LANG'} // 'none') . ", locale in use: $locale, language token: %s.\n", _t('LANGUAGE TOKEN'));
+my $token_translated = _t('LANGUAGE TOKEN');
 if ($token_translated eq 'LANGUAGE TOKEN') {
     print "INFO: No translation available for this locale, fallback to ${ASBRU_LANG}.\n";
     $ENV{'LANG'} = $ASBRU_LANG;
