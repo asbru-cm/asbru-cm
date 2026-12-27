@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: asbru-cm 6.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/asbru-cm/asbru-cm/issues\n"
-"POT-Creation-Date: 2026-12-26 21:34+0100\n"
+"POT-Creation-Date: 2026-12-27 13:28+0100\n"
 "PO-Revision-Date: 2026-12-13 15:12+0100\n"
 "Last-Translator: Gaëtan Frenoy <info@asbru-cm.net>\n"
 "Language-Team: Ásbrú Connection Manager team (https://asbru-cm.net)\n"
@@ -20,6 +20,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: asbru-cm:153
+msgid "LANGUAGE TOKEN"
+msgstr "fr"
 
 #: lib/PACCluster.pm:118
 #, perl-format
@@ -32,8 +36,8 @@ msgid "My Connections"
 msgstr "Mes connexions"
 
 #: lib/PACCluster.pm:260
-msgid "<b>RUNNING CLUSTERS </b>"
-msgstr "<b>CLUSTERS EN EXÉCUTION </b>"
+msgid "RUNNING CLUSTERS"
+msgstr "CLUSTERS EN EXÉCUTION"
 
 #: lib/PACCluster.pm:271
 msgid " Unclustered Terminals"
@@ -45,7 +49,7 @@ msgstr "<b>Terminaux en cluster</b>"
 
 #: lib/PACCluster.pm:284
 msgid "Opened Terminal(s):"
-msgstr "Terminal(s) ouvert(s) :"
+msgstr "Terminaux ouverts :"
 
 #: lib/PACCluster.pm:286 lib/PACCluster.pm:365 lib/PACTerminal.pm:2647
 msgid "Status"
@@ -60,72 +64,68 @@ msgid ""
 "Add to\n"
 "Cluster"
 msgstr ""
-"Ajouter à\n"
-"Cluster"
+"Ajouter au\n"
+"cluster"
 
 #: lib/PACCluster.pm:308 lib/PACCluster.pm:426
 msgid ""
 "Del from\n"
 "Cluster"
 msgstr ""
-"Supprimer de\n"
-"Cluster"
+"Supprimer du\n"
+"cluster"
 
-#: lib/PACCluster.pm:319
-msgid " Active Clusters"
+#: lib/PACCluster.pm:319 lib/PACCluster.pm:322
+msgid "Active Clusters"
 msgstr "Clusters actifs"
 
-#: lib/PACCluster.pm:322
-msgid " <b>Active Clusters</b> "
-msgstr "<b>Clusters actifs</b>"
-
-#: lib/PACCluster.pm:348 lib/PACCluster.pm:471
+#: lib/PACCluster.pm:348
 msgid " Terminals"
 msgstr "Terminaux"
 
 #: lib/PACCluster.pm:351
-msgid " <b>Terminals in selected Cluster</b> "
-msgstr "<b>Terminaux dans le cluster sélectionné</b>"
+msgid "Terminals in selected Cluster"
+msgstr "Terminaux dans le cluster sélectionné"
 
 #: lib/PACCluster.pm:363 lib/PACCluster.pm:486
 msgid "Terminal(s) in cluster:"
-msgstr "Terminal(s) en cluster :"
+msgstr "Terminaux dans le cluster :"
 
 #: lib/PACCluster.pm:369 lib/PACCluster.pm:491
 msgid "List of connections included in the selected cluster above"
 msgstr "Liste des connexions incluses dans le cluster sélectionné ci-dessus"
 
 #: lib/PACCluster.pm:378
-msgid "<b>Saved Clusters </b>"
-msgstr "<b>Clusters enregistrés </b>"
+msgid "Saved Clusters"
+msgstr "Clusters enregistrés"
 
-#: lib/PACCluster.pm:437
-msgid " Configured Clusters"
+#: lib/PACCluster.pm:437 lib/PACCluster.pm:440
+msgid "Configured Clusters"
 msgstr "Clusters configurés"
-
-#: lib/PACCluster.pm:440
-msgid " <b>Configured Clusters</b> "
-msgstr "<b>Clusters configurés</b>"
 
 #: lib/PACCluster.pm:463 lib/PACCluster.pm:519
 msgid "Rename"
-msgstr "Rebaptiser"
+msgstr "Renommer"
+
+#: lib/PACCluster.pm:471
+msgid "Terminals"
+msgstr "Terminaux"
 
 #: lib/PACCluster.pm:474
-msgid " <b>Terminals in selected cluster</b> "
-msgstr "<b>Terminaux du cluster sélectionné</b>"
+msgid "Terminals in selected cluster"
+msgstr "Terminaux du cluster sélectionné"
 
 #: lib/PACCluster.pm:498
-msgid "<b>Auto Clusters </b>"
-msgstr "<b>Clusters automatiques </b>"
+msgid "Auto Clusters"
+msgstr "Clusters automatiques"
 
 #: lib/PACCluster.pm:532
 msgid "AUTOCLUSTER"
 msgstr "AUTOCLUSTER"
 
 #: lib/PACCluster.pm:543
-msgid " <b>Auto Matching Properties</b> "
-msgstr "<b>Propriétés de correspondance automatique</b>"
+msgid "Auto Matching Properties"
+msgstr "Propriétés de correspondance automatique"
 
 #: lib/PACCluster.pm:545
 msgid ""
@@ -135,11 +135,11 @@ msgid ""
 "conn.*\\d{1,3}$\n"
 "or any other Perl RegExp"
 msgstr ""
-"Ces entrées acceptent les expressions régulières, telles que :\n"
+"Ces entrées acceptent des expressions régulières, telles que :\n"
 "^server\\d \n"
-"or\n"
+"ou\n"
 "conn *\\d{1,3}$\n"
-"ou toute autre Perl RegExp"
+"ou toute autre RegExp en Perl"
 
 #: lib/PACCluster.pm:551
 msgid "Name"
@@ -737,7 +737,7 @@ msgstr "Gérer les clusters"
 #: lib/PACMain.pm:709 lib/PACMain.pm:773 lib/PACTray.pm:231
 #: lib/PACTrayUnity.pm:167
 msgid "Clusters"
-msgstr "Groupes"
+msgstr "Clusters"
 
 #: lib/PACMain.pm:742
 msgid "Start interactive search for connections"
@@ -1973,7 +1973,7 @@ msgstr ""
 "NON RECOMMANDÉ !!"
 
 #: lib/PACScripts.pm:672
-#, fuzzy, perl-format, perl-brace-format
+#, perl-format, perl-brace-format
 msgid "Run Config sanity check($COMMON{sanity}(\\%cfg) )"
 msgstr ""
 "Exécutez la vérification de l'intégrité de la configuration ($COMMON{sanity}"
@@ -2849,7 +2849,7 @@ msgstr "Changement temporaire du nom de l'onglet"
 
 #: lib/PACTerminal.pm:2362
 msgid "Set title with guessed hostname"
-msgstr "Définir le titre avec le nom d'hôte deviné"
+msgstr "Définir le titre avec un nom d'hôte deviné"
 
 #: lib/PACTerminal.pm:2367
 msgid "Open file manager on current dir"
@@ -3563,9 +3563,8 @@ msgid "YES"
 msgstr "OUI"
 
 #: lib/edit/PACPrePostEntry.pm:211
-#, fuzzy
 msgid "Wait: "
-msgstr "Attendez"
+msgstr "Attendre: "
 
 #: lib/edit/PACTermOpts.pm:132
 msgid ""
@@ -6432,22 +6431,3 @@ msgstr "Défaire"
 #: res/asbru.glade:9723
 msgid "Save As"
 msgstr "Enregistrer sous"
-
-#, fuzzy
-#~ msgid "Status: "
-#~ msgstr "Statut"
-
-#~ msgid "Executing: "
-#~ msgstr "Exécution :"
-
-#~ msgid "Select local command(s) to execute:"
-#~ msgstr "Sélectionnez la ou les commandes locales à exécuter :"
-
-#~ msgid " EXECUTE?"
-#~ msgstr "EXÉCUTER?"
-
-#~ msgid " LOCAL COMMAND"
-#~ msgstr "COMMANDE LOCALE"
-
-#~ msgid "Default: "
-#~ msgstr "Défaut:"

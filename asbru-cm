@@ -103,8 +103,10 @@ use lib "$RealBin/lib", "$RealBin/lib/ex", "$RealBin/lib/edit";
 use File::Copy;
 use YAML qw (LoadFile);
 use PACMain;
-use PACUtils qw (_appName);
+use POSIX qw(LC_MESSAGES setlocale);
+use PACUtils qw (_appName _t);
 use File::Temp qw (tempdir);
+use File::Spec;
 use Fcntl qw(:flock);
 
 # Standard
@@ -124,7 +126,7 @@ our $CFG_FILE_OLD   = "pac.yml";
 our $CFG_FILE       = "$CFG_DIR/$CFG_FILE_NAME";
 our $BACKUP_DIR     = "bak";
 our $APP_NAME       = PACUtils::_appName();
-our $ASBRU_LANG     = 'en_US.UTF-8'; # no i18n support yet
+our $ASBRU_LANG     = 'en_US.UTF-8'; # default language
 our $ASBRU;
 our $VERBOSE        = 0;
 # END: Define GLOBAL variables
@@ -144,8 +146,16 @@ foreach my $arg (@ARGV) {
 }
 
 # Detect language
-print "INFO: Language detected : $ENV{'LANG'}, forcing to ${ASBRU_LANG}\n";
-$ENV{'LANG'} = $ASBRU_LANG;
+my $locale = setlocale(LC_MESSAGES);
+# Dummy language token to detect if a translation file is actually loaded
+# For any language file, this token MUST be translated to something
+;
+printf("INFO: Language set in environement: $ENV{'LANG'}, locale in use: $locale, language token: %s.\n", _t('LANGUAGE TOKEN'));
+my $token_translated = Locale::gettext::dgettext($PACUtils::TEXT_DOMAIN, 'LANGUAGE TOKEN');
+if ($token_translated eq 'LANGUAGE TOKEN') {
+    print "INFO: No translation available for this locale, fallback to ${ASBRU_LANG}.\n";
+    $ENV{'LANG'} = $ASBRU_LANG;
+}
 
 # Check for Unity's systray-whitelist presence of 'asbru'
 my $wl = `$ENV{'ASBRU_ENV_FOR_EXTERNAL'} gsettings get com.canonical.Unity.Panel systray-whitelist 2>/dev/null`;

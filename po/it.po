@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: asbru-cm 6.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/asbru-cm/asbru-cm/issues\n"
-"POT-Creation-Date: 2026-12-26 21:34+0100\n"
+"POT-Creation-Date: 2026-12-27 13:28+0100\n"
 "PO-Revision-Date: 2026-11-05 09:00+0100\n"
 "Last-Translator: Michele Salerno <mikysal78@gmail.com>\n"
 "Language-Team: Ásbrú Connection Manager team (https://asbru-cm.net)\n"
@@ -21,6 +21,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: asbru-cm:153
+msgid "LANGUAGE TOKEN"
+msgstr "it"
 
 #: lib/PACCluster.pm:118
 #, perl-format
@@ -33,8 +37,8 @@ msgid "My Connections"
 msgstr "Le mie connessioni"
 
 #: lib/PACCluster.pm:260
-msgid "<b>RUNNING CLUSTERS </b>"
-msgstr "<b>CLUSTER IN ESECUZIONE </b>"
+msgid "RUNNING CLUSTERS"
+msgstr "CLUSTER IN ESECUZIONE"
 
 #: lib/PACCluster.pm:271
 msgid " Unclustered Terminals"
@@ -72,21 +76,17 @@ msgstr ""
 "Togli dal\n"
 "cluster"
 
-#: lib/PACCluster.pm:319
-msgid " Active Clusters"
-msgstr " Cluster attivi"
+#: lib/PACCluster.pm:319 lib/PACCluster.pm:322
+msgid "Active Clusters"
+msgstr "Cluster attivi"
 
-#: lib/PACCluster.pm:322
-msgid " <b>Active Clusters</b> "
-msgstr " <b>Cluster attivi</b>"
-
-#: lib/PACCluster.pm:348 lib/PACCluster.pm:471
+#: lib/PACCluster.pm:348
 msgid " Terminals"
 msgstr " Terminali"
 
 #: lib/PACCluster.pm:351
-msgid " <b>Terminals in selected Cluster</b> "
-msgstr " <b>Terminali nel cluster selezionato</b>"
+msgid "Terminals in selected Cluster"
+msgstr "Terminali nel cluster selezionato"
 
 #: lib/PACCluster.pm:363 lib/PACCluster.pm:486
 msgid "Terminal(s) in cluster:"
@@ -97,36 +97,36 @@ msgid "List of connections included in the selected cluster above"
 msgstr "Elenco delle connessioni incluse nel cluster selezionato qui sopra"
 
 #: lib/PACCluster.pm:378
-msgid "<b>Saved Clusters </b>"
-msgstr "<b>Cluster salvati </b>"
+msgid "Saved Clusters"
+msgstr "Cluster salvati"
 
-#: lib/PACCluster.pm:437
-msgid " Configured Clusters"
-msgstr " Cluster configurati"
-
-#: lib/PACCluster.pm:440
-msgid " <b>Configured Clusters</b> "
-msgstr " <b>Cluster configurati</b>"
+#: lib/PACCluster.pm:437 lib/PACCluster.pm:440
+msgid "Configured Clusters"
+msgstr "Cluster configurati"
 
 #: lib/PACCluster.pm:463 lib/PACCluster.pm:519
 msgid "Rename"
 msgstr "Rinomina"
 
+#: lib/PACCluster.pm:471
+msgid "Terminals"
+msgstr "Terminali"
+
 #: lib/PACCluster.pm:474
-msgid " <b>Terminals in selected cluster</b> "
-msgstr " <b>Terminali nel cluster selezionato</b>"
+msgid "Terminals in selected cluster"
+msgstr "Terminali nel cluster selezionato"
 
 #: lib/PACCluster.pm:498
-msgid "<b>Auto Clusters </b>"
-msgstr "<b>Cluster automatici </b>"
+msgid "Auto Clusters"
+msgstr "Clusters automaticos"
 
 #: lib/PACCluster.pm:532
 msgid "AUTOCLUSTER"
-msgstr "CLUSTER AUTOMATICO"
+msgstr "CLUSTER AUTOMATICI"
 
 #: lib/PACCluster.pm:543
-msgid " <b>Auto Matching Properties</b> "
-msgstr " <b>Proprietà di corrispondenza automatica</b>"
+msgid "Auto Matching Properties"
+msgstr "Proprietà di corrispondenza automatica"
 
 #: lib/PACCluster.pm:545
 msgid ""
@@ -6391,22 +6391,3 @@ msgstr "Annulla"
 #: res/asbru.glade:9723
 msgid "Save As"
 msgstr "Salva come"
-
-#, fuzzy
-#~ msgid "Status: "
-#~ msgstr "Stato"
-
-#~ msgid "Executing: "
-#~ msgstr "Esecuzione:"
-
-#~ msgid "Select local command(s) to execute:"
-#~ msgstr "Seleziona i comandi locali da eseguire:"
-
-#~ msgid " EXECUTE?"
-#~ msgstr " ESEGUIRE?"
-
-#~ msgid " LOCAL COMMAND"
-#~ msgstr " COMANDO LOCALE"
-
-#~ msgid "Default: "
-#~ msgstr "Predefinito:"

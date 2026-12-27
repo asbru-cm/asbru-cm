@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: asbru-cm 6.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/asbru-cm/asbru-cm/issues\n"
-"POT-Creation-Date: 2026-12-26 21:37+0100\n"
+"POT-Creation-Date: 2026-12-27 13:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,10 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: asbru-cm:153
+msgid "LANGUAGE TOKEN"
+msgstr ""
 
 #: lib/PACCluster.pm:118
 #, perl-format
@@ -28,7 +32,7 @@ msgid "My Connections"
 msgstr ""
 
 #: lib/PACCluster.pm:260
-msgid "<b>RUNNING CLUSTERS </b>"
+msgid "RUNNING CLUSTERS"
 msgstr ""
 
 #: lib/PACCluster.pm:271
@@ -63,20 +67,16 @@ msgid ""
 "Cluster"
 msgstr ""
 
-#: lib/PACCluster.pm:319
-msgid " Active Clusters"
+#: lib/PACCluster.pm:319 lib/PACCluster.pm:322
+msgid "Active Clusters"
 msgstr ""
 
-#: lib/PACCluster.pm:322
-msgid " <b>Active Clusters</b> "
-msgstr ""
-
-#: lib/PACCluster.pm:348 lib/PACCluster.pm:471
+#: lib/PACCluster.pm:348
 msgid " Terminals"
 msgstr ""
 
 #: lib/PACCluster.pm:351
-msgid " <b>Terminals in selected Cluster</b> "
+msgid "Terminals in selected Cluster"
 msgstr ""
 
 #: lib/PACCluster.pm:363 lib/PACCluster.pm:486
@@ -88,27 +88,27 @@ msgid "List of connections included in the selected cluster above"
 msgstr ""
 
 #: lib/PACCluster.pm:378
-msgid "<b>Saved Clusters </b>"
+msgid "Saved Clusters"
 msgstr ""
 
-#: lib/PACCluster.pm:437
-msgid " Configured Clusters"
-msgstr ""
-
-#: lib/PACCluster.pm:440
-msgid " <b>Configured Clusters</b> "
+#: lib/PACCluster.pm:437 lib/PACCluster.pm:440
+msgid "Configured Clusters"
 msgstr ""
 
 #: lib/PACCluster.pm:463 lib/PACCluster.pm:519
 msgid "Rename"
 msgstr ""
 
+#: lib/PACCluster.pm:471
+msgid "Terminals"
+msgstr ""
+
 #: lib/PACCluster.pm:474
-msgid " <b>Terminals in selected cluster</b> "
+msgid "Terminals in selected cluster"
 msgstr ""
 
 #: lib/PACCluster.pm:498
-msgid "<b>Auto Clusters </b>"
+msgid "Auto Clusters"
 msgstr ""
 
 #: lib/PACCluster.pm:532
@@ -116,7 +116,7 @@ msgid "AUTOCLUSTER"
 msgstr ""
 
 #: lib/PACCluster.pm:543
-msgid " <b>Auto Matching Properties</b> "
+msgid "Auto Matching Properties"
 msgstr ""
 
 #: lib/PACCluster.pm:545

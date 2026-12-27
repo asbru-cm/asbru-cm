@@ -257,7 +257,7 @@ sub _initGUI {
 
     my $tablbl1 = Gtk3::HBox->new(0, 0);
     my $lbl1 = Gtk3::Label->new;
-    $lbl1->set_markup(_t('<b>RUNNING CLUSTERS </b>'));
+    $lbl1->set_markup(sprintf('<b>%s</b>', _t('RUNNING CLUSTERS')));
     $tablbl1->pack_start($lbl1, 0, 1, 0);
     $tablbl1->pack_start(Gtk3::Image->new_from_stock('asbru-terminal-ok-small', 'menu'), 0, 1, 0);
     $tablbl1->show_all;
@@ -316,10 +316,10 @@ sub _initGUI {
     my $vbox3 = Gtk3::VBox->new(0, 0);
     $hbox1->pack_start($vbox3, 1, 1, 0);
 
-    my $frame1 = Gtk3::Frame->new(_t(' Active Clusters'));
+    my $frame1 = Gtk3::Frame->new(' ' . _t('Active Clusters'));
     $vbox3->pack_start($frame1, 0, 1, 0);
     my $frame1lbl = Gtk3::Label->new();
-    $frame1lbl->set_markup(_t(' <b>Active Clusters</b> '));
+    $frame1lbl->set_markup(sprintf(' <b>%s</b> ', _t('Active Clusters')));
     $frame1->set_label_widget($frame1lbl);
 
     my $vbox4 = Gtk3::VBox->new(0, 0);
@@ -348,7 +348,7 @@ sub _initGUI {
     my $frame2 = Gtk3::Frame->new(_t(' Terminals'));
     $vbox3->pack_start($frame2, 1, 1, 0);
     my $frame2lbl = Gtk3::Label->new();
-    $frame2lbl->set_markup(_t(' <b>Terminals in selected Cluster</b> '));
+    $frame2lbl->set_markup(sprintf(' <b>%s</b>', _t('Terminals in selected Cluster')));
     $frame2->set_label_widget($frame2lbl);
 
     my $vbox5 = Gtk3::VBox->new(0, 0);
@@ -375,7 +375,7 @@ sub _initGUI {
 
     my $tablbl2 = Gtk3::HBox->new(0, 0);
     my $lbl2 = Gtk3::Label->new;
-    $lbl2->set_markup(_t('<b>Saved Clusters </b>'));
+    $lbl2->set_markup(sprintf('<b>%s</b>', _t('Saved Clusters')));
     $tablbl2->pack_start($lbl2, 0, 1, 0);
     $tablbl2->pack_start(Gtk3::Image->new_from_stock('asbru-cluster-manager', 'menu'), 0, 1, 0);
     $tablbl2->show_all;
@@ -434,10 +434,10 @@ sub _initGUI {
     my $vbox3clu = Gtk3::VBox->new(0, 0);
     $hboxclu->pack_start($vbox3clu, 0, 1, 0);
 
-    my $frame1clu = Gtk3::Frame->new(_t(' Configured Clusters'));
+    my $frame1clu = Gtk3::Frame->new(' ' . _t('Configured Clusters'));
     $vbox3clu->pack_start($frame1clu, 0, 1, 0);
     my $frame1lblclu = Gtk3::Label->new;
-    $frame1lblclu->set_markup(_t(' <b>Configured Clusters</b> '));
+    $frame1lblclu->set_markup(sprintf(' <b>%s</b>', _t('Configured Clusters')));
     $frame1clu->set_label_widget($frame1lblclu);
 
     my $vbox4clu = Gtk3::VBox->new(0, 0);
@@ -468,10 +468,10 @@ sub _initGUI {
     $$self{_WINDOWCLUSTER}{delCluster1}->set('can-focus' => 0);
     $$self{_WINDOWCLUSTER}{delCluster1}->set_sensitive(0);
 
-    my $frame2clu = Gtk3::Frame->new(_t(' Terminals'));
+    my $frame2clu = Gtk3::Frame->new(' ' . _t('Terminals'));
     $vbox3clu->pack_start($frame2clu, 1, 1, 0);
     my $frame2lblclu = Gtk3::Label->new;
-    $frame2lblclu->set_markup(_t(' <b>Terminals in selected cluster</b> '));
+    $frame2lblclu->set_markup(sprintf(' <b>%s</b> ', _t('Terminals in selected cluster')));
     $frame2clu->set_label_widget($frame2lblclu);
 
     my $vbox5clu = Gtk3::VBox->new(0, 0);
@@ -495,7 +495,7 @@ sub _initGUI {
     # Add an "autocluster" tab
     my $tablbl3 = Gtk3::HBox->new(0, 0);
     my $lbl3 = Gtk3::Label->new;
-    $lbl3->set_markup(_t('<b>Auto Clusters </b>'));
+    $lbl3->set_markup(sprintf('<b>%s</b>', _t('Auto Clusters')));
     $tablbl3->pack_start($lbl3, 0, 1, 0);
     $tablbl3->pack_start(Gtk3::Image->new_from_stock('asbru-cluster-manager2', 'menu'), 0, 1, 0);
     $tablbl3->show_all;
@@ -540,7 +540,7 @@ sub _initGUI {
     my $frameac = Gtk3::Frame->new;
     $hboxautoclu->pack_start($frameac, 1, 1, 0);
     my $frameaclbl = Gtk3::Label->new;
-    $frameaclbl->set_markup(_t(' <b>Auto Matching Properties</b> '));
+    $frameaclbl->set_markup(sprintf('<b>%s</b>', _t('Auto Matching Properties')));
     $frameac->set_label_widget($frameaclbl);
     $frameac->set_tooltip_text(_t("These entries accept Regular Expressions,like:\n^server\\d+\nor\nconn.*\\d{1,3}\$\nor any other Perl RegExp"));
 
