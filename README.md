@@ -71,6 +71,21 @@ To do so, execute the following commands:
   ````
   sudo apt-get install asbru-cm
   ````
+
+-NetBSD
+  Ásbrú Connection Manager can be installed in one of 2 ways (preferred way is with pkgin)
+
+  ````
+  pkgin install asbru-cm
+  ````
+
+  It can also be compiled from pkgsrc
+
+  ````
+  cd /usr/pkgsrc/net/asbru-cm
+  make install
+  ````
+
   
 - Windows
 
